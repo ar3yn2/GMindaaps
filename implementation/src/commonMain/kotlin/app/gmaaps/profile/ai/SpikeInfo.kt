@@ -1,8 +1,8 @@
-﻿package app.aaps.profile.ai
+﻿package app.gmaaps.profile.ai
 
-import app.aaps.core.data.model.BS
-import app.aaps.core.data.model.CA
-import app.aaps.core.data.model.GV
+import app.gmaaps.core.data.model.BS
+import app.gmaaps.core.data.model.CA
+import app.gmaaps.core.data.model.GV
 import kotlin.math.abs
 
 /**
@@ -95,3 +95,4 @@ data class SpikeInfo(
         }
     }
 }
+

@@ -1,8 +1,8 @@
-package app.aaps.profile.ai
+﻿package app.gmaaps.profile.ai
 
-import app.aaps.core.data.model.BS
-import app.aaps.core.data.model.CA
-import app.aaps.core.data.model.GV
+import app.gmaaps.core.data.model.BS
+import app.gmaaps.core.data.model.CA
+import app.gmaaps.core.data.model.GV
 import kotlinx.serialization.Serializable
 
 /**
@@ -20,9 +20,9 @@ data class AnalysisResult(
     val cvPercent: Double,
     
     // ==================== TIR / TAR / TBR ====================
-    val tirPercent: Float,
-    val tbrPercent: Float,
-    val tarPercent: Float,
+    val tirPercent: Double,
+    val tbrPercent: Double,
+    val tarPercent: Double,
     
     // ==================== Bolus ? Carbs ====================
     val totalBoluses: Int,
@@ -37,7 +37,7 @@ data class AnalysisResult(
     val minGlucose: Double,
     
     // ==================== ???????? CGM ====================
-    val cgmCoveragePercent: Float,
+    val cgmCoveragePercent: Double,
     val totalBgReadingsCount: Int,
     
     // ==================== ???????? ====================
@@ -82,4 +82,5 @@ data class AnalysisResult(
                cvPercent < 50.0
     }
 }
+
 

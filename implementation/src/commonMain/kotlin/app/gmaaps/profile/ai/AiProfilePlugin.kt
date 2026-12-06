@@ -1,30 +1,31 @@
-package app.aaps.profile.ai
-
-import app.aaps.core.data.model.BS
-import app.aaps.core.data.model.CA
-import app.aaps.core.data.model.GV
-import app.aaps.core.interfaces.db.PersistenceLayer
-import app.aaps.core.interfaces.logging.AAPSLogger
-import app.aaps.core.interfaces.logging.LTag
-import app.aaps.core.interfaces.notifications.NotificationManager
-import app.aaps.core.interfaces.plugin.PluginBase
-import app.aaps.core.interfaces.plugin.PluginDescription
-import app.aaps.core.interfaces.resources.TextResolver
+﻿package app.gmaaps.profile.ai
+import app.gmaaps.core.data.model.BS
+import app.gmaaps.core.data.model.CA
+import app.gmaaps.core.data.model.GV
+import app.gmaaps.core.interfaces.db.PersistenceLayer
+import app.gmaaps.core.interfaces.logging.AAPSLogger
+import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.core.interfaces.notifications.NotificationManager
+import app.gmaaps.core.interfaces.notifications.NotificationId
+import app.gmaaps.core.interfaces.plugin.PluginBase
+import app.gmaaps.core.interfaces.plugin.PluginDescription
+import app.gmaaps.core.interfaces.resources.TextResolver
 import kotlinx.coroutines.*
 import kotlin.math.abs
+import app.gmaaps.core.keys.BooleanKey
+import app.gmaaps.core.keys.IntKey
+import app.gmaaps.core.keys.StringKey
 
-/**
- * ??????? AI-?????? ??? ??????? ? ????????????? ??????? ????????.
- */
 class AiProfilePlugin(
     pluginDescription: PluginDescription,
     aapsLogger: AAPSLogger,
     override val rh: TextResolver,
     notificationManager: NotificationManager,
-    private val persistence: PersistenceLayer,
+    override val persistence: PersistenceLayer,
     private val configStore: AiConfigStore,
-    private val aiApiClient: AiApiClient
-) : PluginBase(pluginDescription, aapsLogger, rh, notificationManager) {
+    private val aiApiClient: AiApiClient,
+    private val suppressionManager: AiSuppressionManager
+) : PluginBase(pluginDescription, aapsLogger, rh, notificationManager), AiPluginPersistenceHolder {
 
     companion object {
         private const val TAG = "AIProfilePlugin"
@@ -35,8 +36,8 @@ class AiProfilePlugin(
     private val dataAggregator = DataAggregator(persistence)
     private val outlierDetector = OutlierDetector(persistence)
 
-    override fun onStart() {
-        aapsLogger.d(LTag.APS, TAG, "AI Profile Plugin started")
+    override suspend fun onStart() {
+        aapsLogger.debug(LTag.APS, "$TAG: AI Profile Plugin started")
         pluginScope.launch {
             while (isActive) {
                 withContext(Dispatchers.Default) { checkAndAnalyze() }
@@ -45,9 +46,11 @@ class AiProfilePlugin(
         }
     }
 
-    override fun onStop() {
-        aapsLogger.d(LTag.APS, TAG, "AI Profile Plugin stopped")
+    override suspend fun onStop() {
+        aapsLogger.debug(LTag.APS, "$TAG: AI Profile Plugin stopped")
     }
+
+    private var lastCheckTime: Long = 0L
 
     private suspend fun checkAndAnalyze() {
         try {
@@ -57,10 +60,10 @@ class AiProfilePlugin(
             lastCheckTime = now
 
             val config = configStore.getConfig()
-            aapsLogger.d(LTag.APS, TAG, "AI Profile analysis check")
+            aapsLogger.debug(LTag.APS, "$TAG: AI Profile analysis check")
 
             if (!config.allowSameDayCorrection && wasRecommendationToday()) {
-                aapsLogger.d(LTag.APS, TAG, "Skipping: already recommended today")
+                aapsLogger.debug(LTag.APS, "$TAG: Skipping: already recommended today")
                 return
             }
 
@@ -72,27 +75,25 @@ class AiProfilePlugin(
                         cachedRecommendation = result.recommendation
                         showNotification(result.recommendation, config)
                     } else {
-                        aapsLogger.d(LTag.APS, TAG, "AI: profile is optimal")
+                        aapsLogger.debug(LTag.APS, "$TAG: AI: profile is optimal")
                     }
                 }
                 is AnalysisOutcome.Skipped -> {
-                    aapsLogger.d(LTag.APS, TAG, "Analysis skipped: ${result.reason}")
+                    aapsLogger.debug(LTag.APS, "$TAG: Analysis skipped: ${result.reason}")
                 }
                 is AnalysisOutcome.Error -> {
-                    aapsLogger.e(LTag.APS, TAG, "Analysis failed: ${result.message}", result.cause)
+                    if (result.cause != null) {
+                        aapsLogger.error(LTag.APS, "$TAG: Analysis failed: ${result.message}", result.cause)
+                    } else {
+                        aapsLogger.error(LTag.APS, "$TAG: Analysis failed: ${result.message}")
+                    }
                     if (result.isCritical) {
-                        notificationManager.sendNotification(
-                            id = 9042,
-                            title = rh.str("ai_profile_error"),
-                            message = result.message,
-                            alarmSound = null
-                        )
+                        notificationManager.post(NotificationId.AI_PROFILE_ERROR, "AI Error: " + result.message)
                     }
                 }
             }
-
         } catch (e: Exception) {
-            aapsLogger.e(LTag.APS, TAG, "Unexpected error in AI analysis", e)
+            aapsLogger.error(LTag.APS, "$TAG: Unexpected error in AI analysis", e)
         }
     }
 
@@ -113,7 +114,7 @@ class AiProfilePlugin(
 
         if (!data.isSufficientData(config)) {
             return AnalysisOutcome.Skipped(
-                "Insufficient data: CGM coverage=${data.cgmCoveragePercent}%, days=$analysisDays, minDataDays=${config.minDataDays}"
+                "Insufficient data: CGM coverage=${data.cgmCoveragePercent}%, days=$config.analysisDays, minDataDays=${config.minDataDays}"
             )
         }
 
@@ -127,86 +128,60 @@ class AiProfilePlugin(
             )
         }
 
-        val anomalies = anomalyResult.getOrNull() ?: return AnalysisOutcome.Skipped("Anomalies")
+        val rawRecommendation = aiApiClient.generateRecommendation(
+            config, data, anomalyResult.getOrThrow()
+        )
 
-        if (!anomalies.canRecommend()) {
-            aapsLogger.d(LTag.APS, TAG, anomalies.getUserMessage() ?: "Has anomalies")
-            return AnalysisOutcome.Skipped(anomalies.getUserMessage() ?: "Has anomalies")
+        if (rawRecommendation.isNoChange()) {
+            return AnalysisOutcome.Success(null)
         }
 
-        val aiResponse = runCatching { aiApiClient.sendAnalysisRequest(config, data) }
-
-        if (aiResponse.isFailure) {
-            return AnalysisOutcome.Error(
-                message = "AI API error: ${aiResponse.exceptionOrNull()?.message}",
-                cause = aiResponse.exceptionOrNull(),
-                isCritical = true
-            )
-        }
-
-        val rawRecommendation = aiResponse.getOrNull() ?: return AnalysisOutcome.Skipped("No AI response")
-
-        if (!ProfileRecommendation.isValid(rawRecommendation, config)) {
-            aapsLogger.d(LTag.APS, TAG, "AI recommendation outside bounds: confidence=${rawRecommendation.confidence}")
-            
-            if (abs(rawRecommendation.isfShiftPercent) > 0.5f || abs(rawRecommendation.basalShiftPercent) > 0.5f) {
-                return AnalysisOutcome.Skipped("AI suggested too radical change")
-            }
-        }
-
-        val simulatedResult = simulateProfileChange(data, rawRecommendation)
+        val simulation = simulateProfileChange(data, rawRecommendation)
         
-        if (simulatedResult.predictionBad) {
-            aapsLogger.d(LTag.APS, TAG, "Simulation failed: predicted glucose=${simulatedResult.predictedAvgGlucose}")
-            
-            // Mutable copy fix via new instance
-            val reducedConfidence = rawRecommendation.confidence * 0.5f
-            
-            if (reducedConfidence < config.aggressiveness.minConfidenceThreshold()) {
-                return AnalysisOutcome.Skipped("Simulation: profile will get worse")
-            }
-
-            // Return with reduced confidence by creating recommendation manually
+        if (simulation.predictionBad) {
+            aapsLogger.debug(LTag.APS, "$TAG: Simulation rejected: predicted BG=$simulation.predictedAvgGlucose")
+            return AnalysisOutcome.Success(null)
         }
 
-        aapsLogger.d(LTag.APS, TAG, "AI recommendation: ISF=${rawRecommendation.isfShiftPercent}, basal=${rawRecommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
+        val recommendation = ProfileRecommendation(
+            isfShiftPercent = rawRecommendation.isfShiftPercent,
+            basalShiftPercent = rawRecommendation.basalShiftPercent,
+            confidence = rawRecommendation.confidence,
+            reason = "${rawRecommendation.reason} (simulated: avg BG=${simulation.predictedAvgGlucose.toInt()}, TDD=${simulation.estimatedTdd})"
+        )
 
-        return AnalysisOutcome.Success(rawRecommendation)
+        aapsLogger.debug(LTag.APS, "$TAG: Recommendation: ISF ${recommendation.isfShiftPercent}, Basal ${recommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
+
+        return AnalysisOutcome.Success(recommendation)
     }
 
     private fun simulateProfileChange(
-        data: AnalysisResult,
+        data: app.gmaaps.profile.ai.AnalysisResult,
         recommendation: ProfileRecommendation
     ): SimulationResult {
-        
         val estimatedTdd = estimateCurrentTdd(data)
         if (estimatedTdd <= 0.1f) return SimulationResult(predictionBad = true, predictedAvgGlucose = data.avgGlucose, estimatedTdd = estimatedTdd, newBasalRate = 0f)
 
         val newBasalRate = estimatedTdd * (1 + recommendation.basalShiftPercent)
         
         val isfMultiplier = 1.0 + recommendation.isfShiftPercent.toDouble()
-        
         val basalChangePercent = recommendation.basalShiftPercent.toDouble()
-        
         val estimatedBasalChangeUnits = estimatedTdd * basalChangePercent
         
         val predictedBgChange = -estimatedBasalChangeUnits * data.avgGlucose / 20.0 * isfMultiplier
-        
         val predictedAvgGlucose = data.avgGlucose + predictedBgChange
 
         val predictionBad = when {
             predictedAvgGlucose < 50 -> true
             predictedAvgGlucose > 300 -> true  
-            abs(predictedBgChange) > 100 -> true
+            kotlin.math.abs(predictedBgChange) > 100 -> true
             else -> false
         }
 
-        return SimulationResult(
-            predictionBad, predictedAvgGlucose, estimatedTdd, newBasalRate
-        )
+        return SimulationResult(predictionBad, predictedAvgGlucose, estimatedTdd, newBasalRate)
     }
 
-    private fun estimateCurrentTdd(data: AnalysisResult): Float {
+    private fun estimateCurrentTdd(data: app.gmaaps.profile.ai.AnalysisResult): Float {
         val bolusUnits = data.totalBolusUnits.toFloat()
         
         val basalEstimate = if (data.totalBoluses > 2) {
@@ -241,27 +216,16 @@ class AiProfilePlugin(
             message += "\n${recommendation.reason}"
         }
 
-        notificationManager.sendNotification(
-            id = 9041,
-            title = rh.str("ai_profile_recommendation"),
-            message = message,
-            alarmSound = null,
-            actionLabels = arrayOf("?????????", "?????????")
-        ) { pendingIntent ->
-            cachedRecommendation = recommendation.copy(confidence = -1f)
-        }
+        notificationManager.post(NotificationId.AI_PROFILE_RECOMMENDATION, message)
+
+        cachedRecommendation = recommendation.copy(confidence = -1f)
     }
 
     private fun wasRecommendationToday(): Boolean {
-        val now = System.currentTimeMillis()
-        val todayStart = now - (now % (24L * 60 * 60 * 1000))
-        
-        return cachedRecommendation?.let { _ ->
-            true // simplified: if recommendation exists, assume same day until cleared
-        } ?: false
+        return cachedRecommendation != null && cachedRecommendation!!.confidence > 0f
     }
 
-    fun forceAnalyze(): Result<ProfileRecommendation?> {
+    suspend fun forceAnalyze(): Result<ProfileRecommendation?> {
         return runCatching {
             val config = configStore.getConfig()
             analyzeAndRecommend(config).let { outcome ->
@@ -285,10 +249,12 @@ class AiProfilePlugin(
         val estimatedTdd: Float,
         val newBasalRate: Float
     )
-
-    @Volatile private var lastCheckTime: Long = 0L
     
-    // workaround for AnalysisOutcome.Skipped in analyzeAndRecommend
-    private val analysisDays get() = configStore.getConfig().analysisDays
+    private suspend fun getAnalysisDays(): Int { return configStore.getConfig().analysisDays }
+    override fun getPreferenceScreenContent() = null
+
+    fun applyAndSuppress(isfShift: Float, basalShift: Float, suppressDays: Int) {
+        suppressionManager.applyRecommendation(isfShift, basalShift, suppressDays)
+    }
 }
 

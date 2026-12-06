@@ -1,9 +1,9 @@
-package app.aaps.profile.ai
+﻿package app.gmaaps.profile.ai
 
 import kotlinx.serialization.Serializable
 
 /**
- * ???????????? AI-??????????? ???????.
+ * Aggressiveness preset that limits how far the AI may shift profile parameters.
  */
 enum class AiAggressiveness {
     CALM,
@@ -47,7 +47,13 @@ data class AiProfileConfig(
     val spikeLookbackMinutes: Int = 90,
     val minDataDays: Int = 3,
     val updateIntervalHours: Int = 24,
-    val allowSameDayCorrection: Boolean = false
+    val allowSameDayCorrection: Boolean = false,
+    val useHoursMode: Boolean = false,
+    val analysisHours: Int = 24,
+    val autoSwitchProfiles: Boolean = false,
+    val profileAutoApprove: Boolean = true,
+    val profileSwitchIntervalMinutes: Int = 60,
+    val activeProfile: String = "Default",
 ) {
     companion object {
         fun defaultConfig(): AiProfileConfig = AiProfileConfig()
@@ -64,4 +70,7 @@ data class AiProfileConfig(
             kotlinx.serialization.json.Json.encodeToString(serializer(), config)
     }
 }
+
+
+
 
