@@ -15,7 +15,7 @@ plugins {
 // move, and AAPT keeps resolving them on Android exactly as before.
 val generateUiStrings = tasks.register<GenerateKeyStringsTask>("generateUiStrings") {
     resDir.set(layout.projectDirectory.dir("src/androidMain/res"))
-    packageName.set("app.aaps.ui")
+    packageName.set("app.gmaaps.ui")
     owner.set("ui")
     objectName.set("UiStrings")
     idsObjectName.set("UiStringIds")
@@ -28,7 +28,7 @@ val generateUiStrings = tasks.register<GenerateKeyStringsTask>("generateUiString
 
 kotlin {
     android {
-        namespace = "app.aaps.ui"
+        namespace = "app.gmaaps.ui"
         compileSdk = Versions.compileSdk
         minSdk = Versions.minSdk
         androidResources { enable = true }
@@ -75,6 +75,7 @@ kotlin {
                 implementation(project(":core:keys"))
                 implementation(project(":core:objects"))
                 implementation(project(":core:ui"))
+                implementation(project(":implementation"))
 
                 api(libs.jetbrains.compose.runtime)
                 api(libs.jetbrains.compose.foundation)
@@ -155,4 +156,5 @@ kotlin {
         }
     }
 }
+
 
