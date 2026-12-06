@@ -1,9 +1,9 @@
-package app.aaps.workflow
+﻿package app.gmaaps.workflow
 
-import app.aaps.core.interfaces.iob.IobCobCalculator
-import app.aaps.core.interfaces.overview.OverviewData
-import app.aaps.core.interfaces.overview.graph.OverviewDataCache
-import app.aaps.core.interfaces.workflow.CalculationSignalsEmitter
+import app.gmaaps.core.interfaces.iob.IobCobCalculator
+import app.gmaaps.core.interfaces.overview.OverviewData
+import app.gmaaps.core.interfaces.overview.graph.OverviewDataCache
+import app.gmaaps.core.interfaces.workflow.CalculationSignalsEmitter
 
 /**
  * The input of one calculation chain.
@@ -31,3 +31,4 @@ class PostCalculationData(
     val signals: CalculationSignalsEmitter,
     val runLoopAndWidgetPhase: Boolean
 )
+

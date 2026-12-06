@@ -1,12 +1,12 @@
-package app.aaps.workflow
+﻿package app.gmaaps.workflow
 
-import app.aaps.core.interfaces.logging.AAPSLogger
-import app.aaps.core.interfaces.logging.LTag
-import app.aaps.core.interfaces.workflow.CalculationWorkflow.Companion.HISTORY_CALCULATION
-import app.aaps.core.interfaces.workflow.CalculationWorkflow.Companion.MAIN_CALCULATION
-import app.aaps.core.interfaces.workflow.CalculationWorkflow.Companion.UPDATE_PREDICTIONS
-import app.aaps.workflow.WorkflowChainData.Companion.GEN_KEY
-import app.aaps.workflow.WorkflowChainData.Companion.JOB_KEY
+import app.gmaaps.core.interfaces.logging.AAPSLogger
+import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow.Companion.HISTORY_CALCULATION
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow.Companion.MAIN_CALCULATION
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow.Companion.UPDATE_PREDICTIONS
+import app.gmaaps.workflow.WorkflowChainData.Companion.GEN_KEY
+import app.gmaaps.workflow.WorkflowChainData.Companion.JOB_KEY
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -144,3 +144,4 @@ class WorkflowChainData(
         const val GEN_KEY = "gen"
     }
 }
+

@@ -1,15 +1,15 @@
-package app.aaps.workflow
+﻿package app.gmaaps.workflow
 
-import app.aaps.core.interfaces.iob.IobCobCalculator
-import app.aaps.core.interfaces.logging.AAPSLogger
-import app.aaps.core.interfaces.logging.LTag
-import app.aaps.core.interfaces.overview.OverviewData
-import app.aaps.core.interfaces.overview.graph.OverviewDataCache
-import app.aaps.core.interfaces.utils.DateUtil
-import app.aaps.core.interfaces.workflow.CalculationSignalsEmitter
-import app.aaps.core.interfaces.workflow.CalculationWorkflow
-import app.aaps.core.interfaces.workflow.CalculationWorkflow.Companion.MAIN_CALCULATION
-import app.aaps.core.interfaces.workflow.CalculationWorkflow.Companion.UPDATE_PREDICTIONS
+import app.gmaaps.core.interfaces.iob.IobCobCalculator
+import app.gmaaps.core.interfaces.logging.AAPSLogger
+import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.core.interfaces.overview.OverviewData
+import app.gmaaps.core.interfaces.overview.graph.OverviewDataCache
+import app.gmaaps.core.interfaces.utils.DateUtil
+import app.gmaaps.core.interfaces.workflow.CalculationSignalsEmitter
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow.Companion.MAIN_CALCULATION
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow.Companion.UPDATE_PREDICTIONS
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -120,3 +120,4 @@ class CalculationWorkflowImpl(
         }
     }
 }
+

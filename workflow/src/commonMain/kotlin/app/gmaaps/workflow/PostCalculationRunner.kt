@@ -1,22 +1,22 @@
-package app.aaps.workflow
+﻿package app.gmaaps.workflow
 
-import app.aaps.core.data.configuration.Constants
-import app.aaps.core.data.model.SourceSensor
-import app.aaps.core.data.time.T
-import app.aaps.core.interfaces.aps.Loop
-import app.aaps.core.interfaces.configuration.Config
-import app.aaps.core.interfaces.iob.IobCobCalculator
-import app.aaps.core.interfaces.logging.AAPSLogger
-import app.aaps.core.interfaces.nsclient.ProcessedDeviceStatusData
-import app.aaps.core.interfaces.overview.graph.BgDataPoint
-import app.aaps.core.interfaces.overview.graph.BgRange
-import app.aaps.core.interfaces.overview.graph.BgType
-import app.aaps.core.interfaces.profile.ProfileUtil
-import app.aaps.core.interfaces.widget.WidgetUpdater
-import app.aaps.core.interfaces.workflow.CalculationWorkflow
-import app.aaps.core.keys.UnitDoubleKey
-import app.aaps.core.keys.interfaces.Preferences
-import app.aaps.core.objects.workflow.WorkOutcome
+import app.gmaaps.core.data.configuration.Constants
+import app.gmaaps.core.data.model.SourceSensor
+import app.gmaaps.core.data.time.T
+import app.gmaaps.core.interfaces.aps.Loop
+import app.gmaaps.core.interfaces.configuration.Config
+import app.gmaaps.core.interfaces.iob.IobCobCalculator
+import app.gmaaps.core.interfaces.logging.AAPSLogger
+import app.gmaaps.core.interfaces.nsclient.ProcessedDeviceStatusData
+import app.gmaaps.core.interfaces.overview.graph.BgDataPoint
+import app.gmaaps.core.interfaces.overview.graph.BgRange
+import app.gmaaps.core.interfaces.overview.graph.BgType
+import app.gmaaps.core.interfaces.profile.ProfileUtil
+import app.gmaaps.core.interfaces.widget.WidgetUpdater
+import app.gmaaps.core.interfaces.workflow.CalculationWorkflow
+import app.gmaaps.core.keys.UnitDoubleKey
+import app.gmaaps.core.keys.interfaces.Preferences
+import app.gmaaps.core.objects.workflow.WorkOutcome
 import dev.zacsweers.metro.Inject
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -74,7 +74,7 @@ class PostCalculationRunner(
      * replaced by a chain started by another database change before it reaches this runner, and the
      * replacement must not lose the pending BG trigger (issue #5066).
      *
-     * [app.aaps.core.interfaces.aps.Loop.lastBgTriggeredRun] is written before the call and never
+     * [app.gmaaps.core.interfaces.aps.Loop.lastBgTriggeredRun] is written before the call and never
      * reset, so each BG timestamp can drive at most one automatic loop run.
      */
     private suspend fun invokeLoop() {
@@ -144,3 +144,4 @@ class PostCalculationRunner(
     }
 
 }
+

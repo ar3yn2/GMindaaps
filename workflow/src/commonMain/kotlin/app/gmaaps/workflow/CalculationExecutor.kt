@@ -1,4 +1,4 @@
-package app.aaps.workflow
+﻿package app.gmaaps.workflow
 
 import kotlin.time.Duration
 
@@ -49,3 +49,4 @@ interface CalculationExecutor {
      */
     suspend fun awaitIdle(job: String, timeout: Duration): Boolean
 }
+

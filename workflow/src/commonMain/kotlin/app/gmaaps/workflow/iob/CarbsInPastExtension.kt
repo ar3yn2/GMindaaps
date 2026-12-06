@@ -1,12 +1,12 @@
-package app.aaps.workflow.iob
+﻿package app.gmaaps.workflow.iob
 
-import app.aaps.core.data.model.CA
-import app.aaps.core.interfaces.aps.AutosensData
-import app.aaps.core.interfaces.logging.AAPSLogger
-import app.aaps.core.interfaces.logging.LTag
-import app.aaps.core.interfaces.utils.DateUtil
-import app.aaps.core.keys.DoubleKey
-import app.aaps.core.keys.interfaces.Preferences
+import app.gmaaps.core.data.model.CA
+import app.gmaaps.core.interfaces.aps.AutosensData
+import app.gmaaps.core.interfaces.logging.AAPSLogger
+import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.core.interfaces.utils.DateUtil
+import app.gmaaps.core.keys.DoubleKey
+import app.gmaaps.core.keys.interfaces.Preferences
 
 fun fromCarbs(
     t: CA,
@@ -31,3 +31,4 @@ fun fromCarbs(
     }
     return AutosensData.CarbsInPast(time, carbs, min5minCarbImpact, remaining)
 }
+

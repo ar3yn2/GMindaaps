@@ -1,6 +1,6 @@
-package app.aaps.workflow
+﻿package app.gmaaps.workflow
 
-import app.aaps.core.interfaces.logging.AAPSLogger
+import app.gmaaps.core.interfaces.logging.AAPSLogger
 import kotlinx.coroutines.CoroutineScope
 import kotlin.time.Duration
 
@@ -53,3 +53,4 @@ class LazyCalculationExecutor(
 
     override suspend fun awaitIdle(job: String, timeout: Duration): Boolean = delegate.awaitIdle(job, timeout)
 }
+

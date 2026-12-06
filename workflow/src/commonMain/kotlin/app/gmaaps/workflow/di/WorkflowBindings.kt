@@ -1,8 +1,8 @@
-package app.aaps.workflow.di
+﻿package app.gmaaps.workflow.di
 
-import app.aaps.core.interfaces.workflow.CalculationSignals
-import app.aaps.core.interfaces.workflow.CalculationSignalsEmitter
-import app.aaps.core.objects.workflow.CalculationSignalsImpl
+import app.gmaaps.core.interfaces.workflow.CalculationSignals
+import app.gmaaps.core.interfaces.workflow.CalculationSignalsEmitter
+import app.gmaaps.core.objects.workflow.CalculationSignalsImpl
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
@@ -27,3 +27,4 @@ object WorkflowBindings {
     @Provides fun mainSignals(impl: CalculationSignalsImpl): CalculationSignals = impl
     @Provides fun mainSignalsEmitter(impl: CalculationSignalsImpl): CalculationSignalsEmitter = impl
 }
+
