@@ -1,6 +1,6 @@
-package app.aaps.appshell.navigation
+package app.gmaaps.appshell.navigation
 
-import app.aaps.core.ui.compose.ScreenMode
+import app.gmaaps.core.ui.compose.ScreenMode
 
 /**
  * Navigation routes for the Compose-based main activity.
@@ -118,12 +118,14 @@ sealed class AppRoute(val route: String) {
 
     data object SiteLocationPicker : AppRoute("siteLocationPicker/{siteTypeOrdinal}") {
 
-        fun createRoute(siteType: app.aaps.core.data.model.TE.Type) = "siteLocationPicker/${siteType.ordinal}"
+        fun createRoute(siteType: app.gmaaps.core.data.model.TE.Type) = "siteLocationPicker/${siteType.ordinal}"
     }
 
     data object FoodManagement : AppRoute("food_management")
     data object SiteRotationManagement : AppRoute("siteRotationManagement")
     data object SetupWizard : AppRoute("setup_wizard")
     data object AuthorizedClients : AppRoute("authorized_clients")
+    data object AiChat : AppRoute("ai_chat")
     data object PairWithMaster : AppRoute("pair_with_master")
 }
+

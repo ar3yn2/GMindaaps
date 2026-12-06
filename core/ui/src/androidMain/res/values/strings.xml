@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="error_field_must_not_be_empty">The field must not be empty</string>
     <string name="error_mustbe4hexadidits">Must be 4 characters of ABCDEF0123456789</string>
@@ -1205,4 +1205,24 @@
     <string name="units_sec">sec</string>
     <string name="units_years">y</string>
     <string name="prefs_range_title">Range for visualization</string>
+
+    <string name="ai_chat_analyze_now">Analyze Now</string>
+    <string name="ai_chat_view_suppressions">View Suppressions</string>
+    <string name="ai_chat_title">AI Assistant</string>
+    <string name="ai_chat_connection_connected">Connected to AI API</string>
+    <string name="ai_chat_connection_disconnected">Disconnected from AI API - using local heuristic</string>
+    <string name="ai_chat_analysis_success">Analysis completed - profile looks good</string>
+    <string name="ai_chat_insufficient_data">Not enough data for analysis yet (need at least {0} days)</string>
+    <string name="ai_chat_recommendation_new">New recommendation from AI Profile Analyzer</string>
+    <string name="ai_chat_isf_change">ISF change: {0}</string>
+    <string name="ai_chat_basal_change">Basal change: {0}</string>
+    <string name="ai_chat_apply">Apply</string>
+    <string name="ai_chat_reject">Reject</string>
+    <string name="ai_chat_suppress_days">Suppress for how many days?</string>
+    <string name="ai_chat_applied_success">Recommendation applied - will not suggest again for {0} days</string>
+    <string name="ai_chat_rejected">Recommendation rejected</string>
+    <string name="ai_suppress_title">Suppress recommendation</string>
+    <string name="nav_ai_chat_desc">AI chat for recommendations and analysis messages</string>
+    <string name="ai_profile_analyzer">AI Profile Analyzer</string>
+    <string name="ai_profile_recommendation">AI Profile Recommendation</string>
 </resources>

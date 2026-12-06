@@ -1,9 +1,10 @@
-package app.aaps.appshell.navigation
+﻿package app.gmaaps.appshell.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import app.gmaaps.ui.compose.ai.AiChatScreen
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Settings
@@ -31,93 +32,93 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.savedstate.read
-import app.aaps.core.data.model.TE
-import app.aaps.core.data.time.T
-import app.aaps.core.interfaces.configuration.ConfigBuilder
-import app.aaps.core.interfaces.constraints.Objectives
-import app.aaps.core.interfaces.db.PersistenceLayer
-import app.aaps.core.interfaces.maintenance.PrefsFileInfo
-import app.aaps.core.interfaces.navigation.ElementType
-import app.aaps.core.interfaces.plugin.ActivePlugin
-import app.aaps.core.interfaces.plugin.PermissionGroup
-import app.aaps.core.interfaces.plugin.PluginBase
-import app.aaps.core.interfaces.plugin.PluginPermissions
-import app.aaps.core.interfaces.protection.ProtectionCheck
-import app.aaps.core.interfaces.resources.TextResolver
-import app.aaps.core.interfaces.rx.bus.RxBus
-import app.aaps.core.interfaces.rx.events.EventShowSnackbar
-import app.aaps.core.keys.BooleanKey
-import app.aaps.core.keys.BooleanNonKey
-import app.aaps.core.keys.IntKey
-import app.aaps.core.keys.StringKey
-import app.aaps.core.keys.interfaces.Preferences
-import app.aaps.core.keys.interfaces.TextRef
-import app.aaps.core.keys.interfaces.VisibilityContext
-import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.ui.compose.ComposablePluginContent
-import app.aaps.core.ui.compose.ScreenMode
-import app.aaps.core.ui.compose.ToolbarConfig
-import app.aaps.core.ui.compose.metroViewModel
-import app.aaps.core.ui.compose.navigation.LocalPluginNavigationRequest
-import app.aaps.core.ui.compose.navigation.NavigationRequest
-import app.aaps.core.ui.compose.preference.PluginPreferencesScreen
-import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
-import app.aaps.core.ui.compose.siteRotation.SiteLocationPickerScreen
-import app.aaps.core.ui.compose.stringResource
-import app.aaps.core.ui.search.SearchableItem
-import app.aaps.core.ui.search.SearchableProvider
-import app.aaps.plugins.automation.AutomationRuntime
-import app.aaps.plugins.configuration.setupwizard.SWDefinition
-import app.aaps.plugins.configuration.setupwizard.SetupWizardScreen
-import app.aaps.plugins.main.MainStrings
-import app.aaps.plugins.sync.nsclientV3.clientcontrol.compose.AuthorizedClientsScreen
-import app.aaps.plugins.sync.nsclientV3.clientcontrol.compose.PairWithMasterScreen
-import app.aaps.ui.compose.calibrationDialog.CalibrationDialogScreen
-import app.aaps.ui.compose.carbsDialog.CarbsDialogScreen
-import app.aaps.ui.compose.careDialog.CareDialogScreen
-import app.aaps.ui.compose.configuration.ConfigurationScreen
-import app.aaps.ui.compose.configuration.ConfigurationViewModel
-import app.aaps.ui.compose.extendedBolusDialog.ExtendedBolusDialogScreen
-import app.aaps.ui.compose.fillDialog.FillDialogScreen
-import app.aaps.ui.compose.foodManagement.FoodManagementViewModel
-import app.aaps.ui.compose.history.HistoryScreen
-import app.aaps.ui.compose.insulinDialog.InsulinDialogScreen
-import app.aaps.ui.compose.insulinManagement.InsulinManagementScreen
-import app.aaps.ui.compose.insulinManagement.InsulinManagementViewModel
-import app.aaps.ui.compose.maintenance.ImportSettingsScreen
-import app.aaps.ui.compose.maintenance.ImportSource
-import app.aaps.ui.compose.maintenance.ImportViewModel
-import app.aaps.ui.compose.overview.chips.ChipsViewModel
-import app.aaps.ui.compose.preferences.AllPreferencesScreen
-import app.aaps.ui.compose.preferences.PreferenceScreenView
-import app.aaps.ui.compose.profileHelper.ProfileHelperScreen
-import app.aaps.ui.compose.profileManagement.ProfileActivationScreen
-import app.aaps.ui.compose.profileManagement.ProfileEditorScreen
-import app.aaps.ui.compose.profileManagement.ProfileManagementScreen
-import app.aaps.ui.compose.profileManagement.viewmodels.ProfileEditorViewModel
-import app.aaps.ui.compose.profileManagement.viewmodels.ProfileHelperViewModel
-import app.aaps.ui.compose.profileManagement.viewmodels.ProfileManagementViewModel
-import app.aaps.ui.compose.quickLaunch.QuickLauchConfigScreen
-import app.aaps.ui.compose.quickLaunch.QuickLaunchConfigViewModel
-import app.aaps.ui.compose.quickWizard.QuickWizardManagementScreen
-import app.aaps.ui.compose.quickWizard.viewmodels.QuickWizardManagementViewModel
-import app.aaps.ui.compose.runningMode.RunningModeManagementViewModel
-import app.aaps.ui.compose.runningMode.RunningModeScreen
-import app.aaps.ui.compose.scenes.SceneListScreen
-import app.aaps.ui.compose.scenes.wizard.SceneWizardScreen
-import app.aaps.ui.compose.siteRotationDialog.SiteRotationManagementScreen
-import app.aaps.ui.compose.siteRotationDialog.viewModels.SiteRotationManagementViewModel
-import app.aaps.ui.compose.stats.StatsScreen
-import app.aaps.ui.compose.stats.viewmodels.StatsViewModel
-import app.aaps.ui.compose.tempBasalDialog.TempBasalDialogScreen
-import app.aaps.ui.compose.tempTarget.TempTargetManagementScreen
-import app.aaps.ui.compose.tempTarget.TempTargetManagementViewModel
-import app.aaps.ui.compose.treatmentDialog.TreatmentDialogScreen
-import app.aaps.ui.compose.treatments.TreatmentsScreen
-import app.aaps.ui.compose.treatments.viewmodels.TreatmentsViewModel
-import app.aaps.ui.compose.wizardDialog.WizardDialogScreen
-import app.aaps.ui.search.BuiltInSearchables
+import app.gmaaps.core.data.model.TE
+import app.gmaaps.core.data.time.T
+import app.gmaaps.core.interfaces.configuration.ConfigBuilder
+import app.gmaaps.core.interfaces.constraints.Objectives
+import app.gmaaps.core.interfaces.db.PersistenceLayer
+import app.gmaaps.core.interfaces.maintenance.PrefsFileInfo
+import app.gmaaps.core.interfaces.navigation.ElementType
+import app.gmaaps.core.interfaces.plugin.ActivePlugin
+import app.gmaaps.core.interfaces.plugin.PermissionGroup
+import app.gmaaps.core.interfaces.plugin.PluginBase
+import app.gmaaps.core.interfaces.plugin.PluginPermissions
+import app.gmaaps.core.interfaces.protection.ProtectionCheck
+import app.gmaaps.core.interfaces.resources.TextResolver
+import app.gmaaps.core.interfaces.rx.bus.RxBus
+import app.gmaaps.core.interfaces.rx.events.EventShowSnackbar
+import app.gmaaps.core.keys.BooleanKey
+import app.gmaaps.core.keys.BooleanNonKey
+import app.gmaaps.core.keys.IntKey
+import app.gmaaps.core.keys.StringKey
+import app.gmaaps.core.keys.interfaces.Preferences
+import app.gmaaps.core.keys.interfaces.TextRef
+import app.gmaaps.core.keys.interfaces.VisibilityContext
+import app.gmaaps.core.ui.CoreUiStrings
+import app.gmaaps.core.ui.compose.AapsTopAppBar
+import app.gmaaps.core.ui.compose.ComposablePluginContent
+import app.gmaaps.core.ui.compose.ScreenMode
+import app.gmaaps.core.ui.compose.ToolbarConfig
+import app.gmaaps.core.ui.compose.metroViewModel
+import app.gmaaps.core.ui.compose.navigation.LocalPluginNavigationRequest
+import app.gmaaps.core.ui.compose.navigation.NavigationRequest
+import app.gmaaps.core.ui.compose.preference.PluginPreferencesScreen
+import app.gmaaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.gmaaps.core.ui.compose.siteRotation.SiteLocationPickerScreen
+import app.gmaaps.core.ui.compose.stringResource
+import app.gmaaps.core.ui.search.SearchableItem
+import app.gmaaps.core.ui.search.SearchableProvider
+import app.gmaaps.plugins.automation.AutomationRuntime
+import app.gmaaps.plugins.configuration.setupwizard.SWDefinition
+import app.gmaaps.plugins.configuration.setupwizard.SetupWizardScreen
+import app.gmaaps.plugins.main.MainStrings
+import app.gmaaps.plugins.sync.nsclientV3.clientcontrol.compose.AuthorizedClientsScreen
+import app.gmaaps.plugins.sync.nsclientV3.clientcontrol.compose.PairWithMasterScreen
+import app.gmaaps.ui.compose.calibrationDialog.CalibrationDialogScreen
+import app.gmaaps.ui.compose.carbsDialog.CarbsDialogScreen
+import app.gmaaps.ui.compose.careDialog.CareDialogScreen
+import app.gmaaps.ui.compose.configuration.ConfigurationScreen
+import app.gmaaps.ui.compose.configuration.ConfigurationViewModel
+import app.gmaaps.ui.compose.extendedBolusDialog.ExtendedBolusDialogScreen
+import app.gmaaps.ui.compose.fillDialog.FillDialogScreen
+import app.gmaaps.ui.compose.foodManagement.FoodManagementViewModel
+import app.gmaaps.ui.compose.history.HistoryScreen
+import app.gmaaps.ui.compose.insulinDialog.InsulinDialogScreen
+import app.gmaaps.ui.compose.insulinManagement.InsulinManagementScreen
+import app.gmaaps.ui.compose.insulinManagement.InsulinManagementViewModel
+import app.gmaaps.ui.compose.maintenance.ImportSettingsScreen
+import app.gmaaps.ui.compose.maintenance.ImportSource
+import app.gmaaps.ui.compose.maintenance.ImportViewModel
+import app.gmaaps.ui.compose.overview.chips.ChipsViewModel
+import app.gmaaps.ui.compose.preferences.AllPreferencesScreen
+import app.gmaaps.ui.compose.preferences.PreferenceScreenView
+import app.gmaaps.ui.compose.profileHelper.ProfileHelperScreen
+import app.gmaaps.ui.compose.profileManagement.ProfileActivationScreen
+import app.gmaaps.ui.compose.profileManagement.ProfileEditorScreen
+import app.gmaaps.ui.compose.profileManagement.ProfileManagementScreen
+import app.gmaaps.ui.compose.profileManagement.viewmodels.ProfileEditorViewModel
+import app.gmaaps.ui.compose.profileManagement.viewmodels.ProfileHelperViewModel
+import app.gmaaps.ui.compose.profileManagement.viewmodels.ProfileManagementViewModel
+import app.gmaaps.ui.compose.quickLaunch.QuickLauchConfigScreen
+import app.gmaaps.ui.compose.quickLaunch.QuickLaunchConfigViewModel
+import app.gmaaps.ui.compose.quickWizard.QuickWizardManagementScreen
+import app.gmaaps.ui.compose.quickWizard.viewmodels.QuickWizardManagementViewModel
+import app.gmaaps.ui.compose.runningMode.RunningModeManagementViewModel
+import app.gmaaps.ui.compose.runningMode.RunningModeScreen
+import app.gmaaps.ui.compose.scenes.SceneListScreen
+import app.gmaaps.ui.compose.scenes.wizard.SceneWizardScreen
+import app.gmaaps.ui.compose.siteRotationDialog.SiteRotationManagementScreen
+import app.gmaaps.ui.compose.siteRotationDialog.viewModels.SiteRotationManagementViewModel
+import app.gmaaps.ui.compose.stats.StatsScreen
+import app.gmaaps.ui.compose.stats.viewmodels.StatsViewModel
+import app.gmaaps.ui.compose.tempBasalDialog.TempBasalDialogScreen
+import app.gmaaps.ui.compose.tempTarget.TempTargetManagementScreen
+import app.gmaaps.ui.compose.tempTarget.TempTargetManagementViewModel
+import app.gmaaps.ui.compose.treatmentDialog.TreatmentDialogScreen
+import app.gmaaps.ui.compose.treatments.TreatmentsScreen
+import app.gmaaps.ui.compose.treatments.viewmodels.TreatmentsViewModel
+import app.gmaaps.ui.compose.wizardDialog.WizardDialogScreen
+import app.gmaaps.ui.search.BuiltInSearchables
 import kotlinx.coroutines.launch
 import kotlin.time.Clock
 
@@ -151,7 +152,7 @@ fun NavGraphBuilder.appNavGraph(
     treatmentsViewModel: TreatmentsViewModel,
     statsViewModel: StatsViewModel,
     siteRotationManagementViewModel: SiteRotationManagementViewModel,
-    graphViewModel: app.aaps.ui.compose.overview.graphs.GraphViewModel,
+    graphViewModel: app.gmaaps.ui.compose.overview.graphs.GraphViewModel,
     chipsViewModel: ChipsViewModel,
     // Dependencies
     swDefinition: SWDefinition,
@@ -535,6 +536,12 @@ fun NavGraphBuilder.appNavGraph(
         )
     }
 
+    composable(AppRoute.AiChat.route) {
+        AiChatScreen(
+            onBackClick = { navController.safePopBackStack() }
+        )
+    }
+
     composable(AppRoute.Preferences.route) {
         AllPreferencesScreen(
             activePlugin = activePlugin,
@@ -642,7 +649,7 @@ fun NavGraphBuilder.appNavGraph(
         val typeOrdinal = backStackEntry.intArgOrNull("typeOrdinal") ?: return@composable
         val configState by configurationViewModel.uiState.collectAsStateWithLifecycle()
         val category = configState.categories.find { it.type.ordinal == typeOrdinal }
-        app.aaps.ui.compose.configuration.PluginCategoryScreen(
+        app.gmaaps.ui.compose.configuration.PluginCategoryScreen(
             category = category,
             hardwarePumpConfirmation = configState.hardwarePumpConfirmation,
             pluginSwitchConfirmation = configState.pluginSwitchConfirmation,
@@ -717,7 +724,7 @@ fun NavGraphBuilder.appNavGraph(
         }
         SiteLocationPickerScreen(
             siteType = siteType,
-            bodyType = app.aaps.core.ui.compose.siteRotation.BodyType.fromPref(
+            bodyType = app.gmaaps.core.ui.compose.siteRotation.BodyType.fromPref(
                 preferences.get(IntKey.SiteRotationUserProfile)
             ),
             onClose = { navController.safePopBackStack() },
@@ -734,7 +741,7 @@ fun NavGraphBuilder.appNavGraph(
 
     composable(AppRoute.FoodManagement.route) {
         val foodManagementViewModel: FoodManagementViewModel = metroViewModel()
-        app.aaps.ui.compose.foodManagement.FoodManagementScreen(
+        app.gmaaps.ui.compose.foodManagement.FoodManagementScreen(
             viewModel = foodManagementViewModel,
             onNavigateBack = { navController.safePopBackStack() },
             onNavigateToWizard = { carbs, name ->
@@ -1023,3 +1030,4 @@ internal fun findNestedPreferenceScreen(screen: PreferenceSubScreenDef, key: Str
     }
     return null
 }
+
