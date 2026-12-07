@@ -1,13 +1,13 @@
-package app.aaps.core.keys
+﻿package app.gmaaps.core.keys
 
-import app.aaps.core.keys.interfaces.BooleanPreferenceKey
-import app.aaps.core.keys.interfaces.ElementVisibility
-import app.aaps.core.keys.interfaces.IntPreferenceKey
-import app.aaps.core.keys.interfaces.PreferenceEnabledCondition
-import app.aaps.core.keys.interfaces.SyncChannel
-import app.aaps.core.keys.interfaces.SyncDirection
-import app.aaps.core.keys.interfaces.SyncSpec
-import app.aaps.core.keys.interfaces.TextRef
+import app.gmaaps.core.keys.interfaces.BooleanPreferenceKey
+import app.gmaaps.core.keys.interfaces.ElementVisibility
+import app.gmaaps.core.keys.interfaces.IntPreferenceKey
+import app.gmaaps.core.keys.interfaces.PreferenceEnabledCondition
+import app.gmaaps.core.keys.interfaces.SyncChannel
+import app.gmaaps.core.keys.interfaces.SyncDirection
+import app.gmaaps.core.keys.interfaces.SyncSpec
+import app.gmaaps.core.keys.interfaces.TextRef
 
 enum class IntKey(
     override val key: String,
@@ -446,7 +446,22 @@ enum class IntKey(
         ),
         sync = SyncSpec(SyncChannel.Cold, SyncDirection.Bidirectional)
     ),
+    AiAnalysisDays(key = "ai_analysis_days", defaultValue = 7, min = 3, max = 90, title = KeysStrings.pref_title_ai_analysis_days),
+
+    AiSpikeThreshold(key = "ai_spike_threshold", defaultValue = 30, min = 15, max = 60, title = KeysStrings.pref_title_ai_spike_threshold),
+
+    AiMaxSpikesPerDay(key = "ai_max_spikes_per_day", defaultValue = 2, min = 1, max = 5, title = KeysStrings.pref_title_ai_max_spikes_per_day),
+
+    AiUpdateIntervalHours(key = "ai_update_interval_hours", defaultValue = 24, min = 12, max = 72, title = KeysStrings.pref_title_ai_update_interval_hours),
+    AiAnalysisHours(key = "ai_analysis_hours", defaultValue = 24, min = 1, max = 72, title = KeysStrings.pref_title_ai_analysis_hours),
+
+    AiMinCoveragePercent(key = "ai_min_coverage_percent", defaultValue = 80, min = 50, max = 99, title = KeysStrings.pref_title_ai_min_coverage_percent),
+
+    AiSpikeLookbackMinutes(key = "ai_spike_lookback_minutes", defaultValue = 90, min = 30, max = 180, title = KeysStrings.pref_title_ai_spike_lookback_minutes),
+
+    AiMinDataDays(key = "ai_min_data_days", defaultValue = 3, min = 1, max = 14, title = KeysStrings.pref_title_ai_min_data_days),
     ;
 
     override val entries: Map<Int, TextRef> = entriesRefs
 }
+

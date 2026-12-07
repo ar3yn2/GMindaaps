@@ -1,4 +1,4 @@
-package app.aaps.ui.search
+﻿package app.gmaaps.ui.search
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Key
@@ -6,32 +6,33 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TipsAndUpdates
 import androidx.compose.material.icons.outlined.Palette
-import app.aaps.core.interfaces.InterfacesStrings
-import app.aaps.core.interfaces.configuration.Config
-import app.aaps.core.interfaces.insulin.InsulinManager
-import app.aaps.core.interfaces.profile.ProfileFunction
-import app.aaps.core.interfaces.resources.TextResolver
-import app.aaps.core.keys.BooleanKey
-import app.aaps.core.keys.DoubleKey
-import app.aaps.core.keys.IntKey
-import app.aaps.core.keys.StringKey
-import app.aaps.core.keys.UnitDoubleKey
-import app.aaps.core.keys.interfaces.withChangeGuard
-import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.icons.IcBolus
-import app.aaps.core.ui.compose.icons.IcCalculator
-import app.aaps.core.ui.compose.icons.IcCannulaChange
-import app.aaps.core.ui.compose.icons.IcCarbs
-import app.aaps.core.ui.compose.icons.IcCgmInsert
-import app.aaps.core.ui.compose.icons.IcPluginAutomation
-import app.aaps.core.ui.compose.icons.IcPluginMaintenance
-import app.aaps.core.ui.compose.icons.IcPumpBattery
-import app.aaps.core.ui.compose.icons.IcPumpCartridge
-import app.aaps.core.ui.compose.icons.IcSiteRotation
-import app.aaps.core.ui.compose.icons.Pump
-import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
-import app.aaps.core.ui.search.SearchableItem
-import app.aaps.core.ui.search.SearchableProvider
+import app.gmaaps.core.interfaces.InterfacesStrings
+import app.gmaaps.core.interfaces.configuration.Config
+import app.gmaaps.core.interfaces.insulin.InsulinManager
+import app.gmaaps.core.interfaces.profile.ProfileFunction
+import app.gmaaps.core.interfaces.resources.TextResolver
+import app.gmaaps.core.keys.BooleanKey
+import app.gmaaps.core.keys.interfaces.PreferenceItem
+import app.gmaaps.core.keys.DoubleKey
+import app.gmaaps.core.keys.IntKey
+import app.gmaaps.core.keys.StringKey
+import app.gmaaps.core.keys.UnitDoubleKey
+import app.gmaaps.core.keys.interfaces.withChangeGuard
+import app.gmaaps.core.ui.CoreUiStrings
+import app.gmaaps.core.ui.compose.icons.IcBolus
+import app.gmaaps.core.ui.compose.icons.IcCalculator
+import app.gmaaps.core.ui.compose.icons.IcCannulaChange
+import app.gmaaps.core.ui.compose.icons.IcCarbs
+import app.gmaaps.core.ui.compose.icons.IcCgmInsert
+import app.gmaaps.core.ui.compose.icons.IcPluginAutomation
+import app.gmaaps.core.ui.compose.icons.IcPluginMaintenance
+import app.gmaaps.core.ui.compose.icons.IcPumpBattery
+import app.gmaaps.core.ui.compose.icons.IcPumpCartridge
+import app.gmaaps.core.ui.compose.icons.IcSiteRotation
+import app.gmaaps.core.ui.compose.icons.Pump
+import app.gmaaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.gmaaps.core.ui.search.SearchableItem
+import app.gmaaps.core.ui.search.SearchableProvider
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoSet
 import dev.zacsweers.metro.Inject
@@ -83,6 +84,7 @@ class BuiltInSearchables(
                     else null
                 },
                 BooleanKey.OverviewKeepScreenOn,
+                BooleanKey.GeneralOLED,
                 StringKey.GeneralPatientName,
             ),
             icon = Icons.Default.Settings
@@ -340,6 +342,32 @@ class BuiltInSearchables(
         icon = IcPluginAutomation
     )
 
+
+    /**
+     * AI Profile Analyzer settings — accessible from search and preferences.
+     * Groups all AI-related keys into one screen so the user can configure API URL,
+     * API Key, aggressiveness, hours mode, analysis window, etc. from a single place.
+     */
+    val aiSettings = PreferenceSubScreenDef(
+        key = "ai_settings",
+        title = CoreUiStrings.ai_profile_analyzer,
+        items = listOf<PreferenceItem>(
+            StringKey.AiApiUrl,
+            StringKey.AiApiKey,
+            StringKey.AiAggressiveness,
+            BooleanKey.AiProfileEnabled,
+            IntKey.AiAnalysisDays,
+            IntKey.AiSpikeThreshold,
+            IntKey.AiMaxSpikesPerDay,
+            IntKey.AiUpdateIntervalHours,
+            IntKey.AiAnalysisHours,
+            IntKey.AiMinCoveragePercent,
+            IntKey.AiSpikeLookbackMinutes,
+            IntKey.AiMinDataDays,
+            BooleanKey.AiAllowSameDayCorrection,
+        ),
+    )
+
     override fun getSearchableItems(): List<SearchableItem> = buildList {
         // Main preference screens (shown in AllPreferencesScreen)
         add(SearchableItem.Category(general))
@@ -356,7 +384,7 @@ class BuiltInSearchables(
         add(SearchableItem.Category(fillButtons))
         add(SearchableItem.Category(insulinButtons))
         add(SearchableItem.Category(carbsButtons))
-        // Status lights as 4 individually-searchable groups (parent `statusLights` is just the
+        // Status lights as 4 individually-searchable groups (parent statusLights is just the
         // bottom-sheet container).
         add(SearchableItem.Category(statusLightsCannula))
         add(SearchableItem.Category(statusLightsInsulin))
@@ -364,6 +392,7 @@ class BuiltInSearchables(
         add(SearchableItem.Category(statusLightsPump))
         add(SearchableItem.Category(treatmentButtons))
         add(SearchableItem.Category(wizardSettings))
+        add(SearchableItem.Category(aiSettings))
         add(SearchableItem.Category(siteRotation))
     }
 }

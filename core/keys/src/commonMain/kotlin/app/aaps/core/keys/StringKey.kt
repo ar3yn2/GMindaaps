@@ -1,14 +1,14 @@
-package app.aaps.core.keys
+﻿package app.gmaaps.core.keys
 
-import app.aaps.core.keys.interfaces.BooleanPreferenceKey
-import app.aaps.core.keys.interfaces.ElementVisibility
-import app.aaps.core.keys.interfaces.PreferenceEnabledCondition
-import app.aaps.core.keys.interfaces.StringPreferenceKey
-import app.aaps.core.keys.interfaces.StringValidator
-import app.aaps.core.keys.interfaces.SyncChannel
-import app.aaps.core.keys.interfaces.SyncDirection
-import app.aaps.core.keys.interfaces.SyncSpec
-import app.aaps.core.keys.interfaces.TextRef
+import app.gmaaps.core.keys.interfaces.BooleanPreferenceKey
+import app.gmaaps.core.keys.interfaces.ElementVisibility
+import app.gmaaps.core.keys.interfaces.PreferenceEnabledCondition
+import app.gmaaps.core.keys.interfaces.StringPreferenceKey
+import app.gmaaps.core.keys.interfaces.StringValidator
+import app.gmaaps.core.keys.interfaces.SyncChannel
+import app.gmaaps.core.keys.interfaces.SyncDirection
+import app.gmaaps.core.keys.interfaces.SyncSpec
+import app.gmaaps.core.keys.interfaces.TextRef
 
 enum class StringKey(
     override val key: String,
@@ -220,8 +220,16 @@ enum class StringKey(
         validator = StringValidator.minLength(17)
     ),
 
+    AiApiUrl(key = "ai_api_url", defaultValue = "https://api.yourai.com/v1/analyze", title = KeysStrings.pref_title_ai_api_url),
+
+    AiApiKey(key = "ai_api_key", defaultValue = "", title = KeysStrings.pref_title_ai_api_key, isPassword = true),
+
+    AiAggressiveness("ai_aggressiveness", "MODERATE", title = KeysStrings.pref_title_ai_aggressiveness, preferenceType = PreferenceType.LIST,
+        entriesRefs = mapOf("CALM" to KeysStrings.ai_aggressiveness_calm, "MODERATE" to KeysStrings.ai_aggressiveness_moderate, "AGGRESSIVE" to KeysStrings.ai_aggressiveness_aggressive),
+    ),
     ;
 
     override val entries: Map<String, TextRef> =
         entriesRefs + entriesLiterals.mapValues { TextRef.Literal(it.value) }
 }
+
