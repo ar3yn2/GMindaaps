@@ -204,7 +204,7 @@ net-openid-appauth = { group = "net.openid", name = "appauth", version = "0.11.1
 
 # Compose
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version = "1.13.0" }
-androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version = "2026.09.00" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version = "2026.12.00" }
 androidx-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
