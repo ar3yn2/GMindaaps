@@ -1,5 +1,8 @@
 ﻿package app.gmaaps.profile.ai
+<<<<<<< HEAD
 
+=======
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.data.model.BS
 import app.gmaaps.core.data.model.CA
 import app.gmaaps.core.data.model.GV
@@ -13,16 +16,20 @@ import app.gmaaps.core.interfaces.plugin.PluginDescription
 import app.gmaaps.core.interfaces.resources.TextResolver
 import kotlinx.coroutines.*
 import kotlin.math.abs
+import app.gmaaps.core.keys.BooleanKey
+import app.gmaaps.core.keys.IntKey
+import app.gmaaps.core.keys.StringKey
 
 class AiProfilePlugin(
     pluginDescription: PluginDescription,
     aapsLogger: AAPSLogger,
     override val rh: TextResolver,
     notificationManager: NotificationManager,
-    private val persistence: PersistenceLayer,
+    override val persistence: PersistenceLayer,
     private val configStore: AiConfigStore,
-    private val aiApiClient: AiApiClient
-) : PluginBase(pluginDescription, aapsLogger, rh, notificationManager) {
+    private val aiApiClient: AiApiClient,
+    private val suppressionManager: AiSuppressionManager
+) : PluginBase(pluginDescription, aapsLogger, rh, notificationManager), AiPluginPersistenceHolder {
 
     companion object {
         private const val TAG = "AIProfilePlugin"
@@ -125,8 +132,11 @@ class AiProfilePlugin(
             )
         }
 
-        val anomalies = anomalyResult.getOrNull() ?: return AnalysisOutcome.Skipped("Anomalies")
+        val rawRecommendation = aiApiClient.generateRecommendation(
+            config, data, anomalyResult.getOrThrow()
+        )
 
+<<<<<<< HEAD
         if (!anomalies.canRecommend()) {
             aapsLogger.debug(LTag.APS, "$TAG: Anomalies detected: ${anomalies.getUserMessage()}")
             return AnalysisOutcome.Skipped(anomalies.getUserMessage() ?: "Has anomalies")
@@ -155,8 +165,29 @@ class AiProfilePlugin(
         }
 
         aapsLogger.debug(LTag.APS, "$TAG: AI recommendation: ISF=${rawRecommendation.isfShiftPercent}, basal=${rawRecommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
+=======
+        if (rawRecommendation.isNoChange()) {
+            return AnalysisOutcome.Success(null)
+        }
 
-        return AnalysisOutcome.Success(rawRecommendation)
+        val simulation = simulateProfileChange(data, rawRecommendation)
+        
+        if (simulation.predictionBad) {
+            aapsLogger.debug(LTag.APS, "$TAG: Simulation rejected: predicted BG=$simulation.predictedAvgGlucose")
+            return AnalysisOutcome.Success(null)
+        }
+
+        val recommendation = ProfileRecommendation(
+            isfShiftPercent = rawRecommendation.isfShiftPercent,
+            basalShiftPercent = rawRecommendation.basalShiftPercent,
+            confidence = rawRecommendation.confidence,
+            reason = "${rawRecommendation.reason} (simulated: avg BG=${simulation.predictedAvgGlucose.toInt()}, TDD=${simulation.estimatedTdd})"
+        )
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
+
+        aapsLogger.debug(LTag.APS, "$TAG: Recommendation: ISF ${recommendation.isfShiftPercent}, Basal ${recommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
+
+        return AnalysisOutcome.Success(recommendation)
     }
 
     private fun simulateProfileChange(
@@ -178,7 +209,7 @@ class AiProfilePlugin(
         val predictionBad = when {
             predictedAvgGlucose < 50 -> true
             predictedAvgGlucose > 300 -> true  
-            abs(predictedBgChange) > 100 -> true
+            kotlin.math.abs(predictedBgChange) > 100 -> true
             else -> false
         }
 
@@ -255,5 +286,13 @@ class AiProfilePlugin(
     )
     
     private suspend fun getAnalysisDays(): Int { return configStore.getConfig().analysisDays }
+<<<<<<< HEAD
+=======
+    override fun getPreferenceScreenContent() = null
+
+    fun applyAndSuppress(isfShift: Float, basalShift: Float, suppressDays: Int) {
+        suppressionManager.applyRecommendation(isfShift, basalShift, suppressDays)
+    }
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 }
 

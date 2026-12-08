@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 package app.gmaaps.di.metro
+=======
+﻿package app.gmaaps.di.metro
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import app.gmaaps.core.data.plugin.PluginType
 import app.gmaaps.core.interfaces.db.PersistenceLayer
@@ -33,6 +37,14 @@ object AiProfileBindings {
         return AiHttpClient()
     }
 
+<<<<<<< HEAD
+=======
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun aiSuppressionManager(): AiSuppressionManager = AiSuppressionManager()
+
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     @Provides
     @SingleIn(AppScope::class)
     fun aiProfilePlugin(
@@ -41,7 +53,12 @@ object AiProfileBindings {
         httpClient: AiApiClient,
         aapsLogger: AAPSLogger,
         rh: app.gmaaps.core.interfaces.resources.TextResolver,
+<<<<<<< HEAD
         notificationManager: NotificationManager
+=======
+        notificationManager: NotificationManager,
+        suppressionManager: AiSuppressionManager,
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     ): PluginBase = AiProfilePlugin(
         pluginDescription = PluginDescription().apply {
             mainType = PluginType.GENERAL
@@ -53,7 +70,12 @@ object AiProfileBindings {
         notificationManager = notificationManager,
         persistence = persistence,
         configStore = configStore,
+<<<<<<< HEAD
         aiApiClient = httpClient
+=======
+        aiApiClient = httpClient,
+        suppressionManager = suppressionManager
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     )
 
     @Provides
@@ -62,4 +84,7 @@ object AiProfileBindings {
     fun aiProfileEntry(plugin: PluginBase): PluginBase = plugin
 }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7

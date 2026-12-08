@@ -75,6 +75,7 @@ kotlin {
                 implementation(project(":core:keys"))
                 implementation(project(":core:objects"))
                 implementation(project(":core:ui"))
+                implementation(project(":implementation"))
 
                 api(libs.jetbrains.compose.runtime)
                 api(libs.jetbrains.compose.foundation)

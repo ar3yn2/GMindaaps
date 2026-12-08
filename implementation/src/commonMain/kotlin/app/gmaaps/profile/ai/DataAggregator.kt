@@ -11,6 +11,7 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 
 /**
+<<<<<<< HEAD
  * ???????? ?????? ????????? ?????? ??? AI-??????? ???????.
  * 
  * ???????? ?????? ?? ?? (???????, bolus, carbs), ???????????? ???????:
@@ -20,12 +21,24 @@ import kotlin.math.sqrt
  * - ????????? ???????? BG
  * 
  * ?????????? PersistenceLayer ??? ?????? ??????.
+=======
+ * Aggregates and summarizes pump data for the AI profile analysis module.
+ * 
+ * Collects raw data over a period (readings, boluses, carbs) and derives metrics:
+ * - glucose statistics: mean, median, standard deviation, CV%
+ * - TIR/TAR/TBR (time above/below the target range)
+ * - counts of boluses and carbs per meal
+ * - estimated A1C from average BG
+ * 
+ * PersistenceLayer is used as the data source.
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
  */
 class DataAggregator(
     private val persistence: PersistenceLayer
 ) {
     
     /**
+<<<<<<< HEAD
      * ??????? ??? ??????????? ?????? ??? ??????? ???????.
      * 
      * @param config ???????????? AI (??????, ?????? ? ?.?.)
@@ -34,13 +47,32 @@ class DataAggregator(
     suspend fun collectAnalysisData(config: AiProfileConfig): AnalysisResult {
         return withContext(Dispatchers.IO) {
             // ?????????? ????????? ???????? ???????
+=======
+     * Collects raw data for the requested analysis period.
+     * 
+     * @param config AI settings (period, hours mode and so on)
+     * @return aggregated metrics wrapped in AnalysisResult
+     */
+    suspend fun collectAnalysisData(config: AiProfileConfig): AnalysisResult {
+        return withContext(Dispatchers.IO) {
+            // Compute the analysis time window
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
             val endTime = System.currentTimeMillis()
-            val startTime = endTime - (config.analysisDays.toLong() * 24L * 60 * 60 * 1000)
+            val lookbackMs = if (config.useHoursMode)
+                config.analysisHours.toLong() * 60L * 60 * 1000
+            else config.analysisDays.toLong() * 24L * 60L * 60 * 1000
+            val startTime = endTime - lookbackMs
             val periodMs = endTime - startTime
 
+<<<<<<< HEAD
             // ???????? ?????? ?? ??
             val bgReadings = persistence.getBgReadingsDataFromTimeToTime(startTime, endTime, false)
                 .filter { it.isValid && it.value > 20 && it.value < 600 } // ????????? ?????????
+=======
+            // Load raw data from the database
+            val bgReadings = persistence.getBgReadingsDataFromTimeToTime(startTime, endTime, false)
+                .filter { it.isValid && it.value > 20 && it.value < 600 } // sanity filter for implausible values
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
             
             val boluses = persistence.getBolusesFromTimeToTime(startTime, endTime, true)
                 .filter { it.isValid && it.amount > 0 }
@@ -48,7 +80,11 @@ class DataAggregator(
             val carbs = persistence.getCarbsFromTimeToTimeExpanded(startTime, endTime, true)
                 .filter { it.isValid && it.amount > 0 }
 
+<<<<<<< HEAD
             // ???????????? ???????
+=======
+            // Derive all metrics from the raw data
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
             calculateAnalysisResult(
                 bgReadings = bgReadings,
                 boluses = boluses,
@@ -64,7 +100,11 @@ class DataAggregator(
     }
 
     /**
+<<<<<<< HEAD
      * ?????????? ??? ??????? ??????? ?? ????????? ??????.
+=======
+     * Pure function computing metrics from already-fetched raw data.
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
      */
     private fun calculateAnalysisResult(
         bgReadings: List<GV>,
@@ -80,7 +120,11 @@ class DataAggregator(
 
         val totalBgReadingsCount = bgReadings.size
         
+<<<<<<< HEAD
         // ==================== ??????? ====================
+=======
+        // ==================== Glucose statistics ====================
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val glucoseValues = bgReadings.map { it.value.toDouble() }
         
         val avgGlucose = if (glucoseValues.isNotEmpty()) {
@@ -101,12 +145,17 @@ class DataAggregator(
             val diffsSq = glucoseValues.map<Double, Double> { (it - mean).toDouble().pow(2) }; sqrt(diffsSq.sum().toDouble() / glucoseValues.size)
         } else 0.0
 
+<<<<<<< HEAD
         // CV% � coefficient of variation (?????????? ???????????? ???????)
+=======
+        // CV% = coefficient of variation (relative glucose variability)
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val cvPercent = if (avgGlucose > 0 && stdDev > 0) {
             (stdDev / avgGlucose) * 100.0
         } else 0.0
 
         // ==================== TIR/TAR/TBR ====================
+<<<<<<< HEAD
         val tirThresholds = Pair(70, 180) // mg/dL � ??????????? ??????? ????????
         val tarCount = glucoseValues.count { it > tirThresholds.second }.toDouble()
         val tbrCount = glucoseValues.count { it < tirThresholds.first }.toDouble()
@@ -114,6 +163,15 @@ class DataAggregator(
         val totalMinutes = periodMs / (60 * 1000.0) // ????? ????? ? ???????
         
         // ?????????????? ??????? ??? ?????? ?????? ~5 ?????
+=======
+        val tirThresholds = Pair(70, 180) // mg/dL - standard target range bounds
+        val tarCount = glucoseValues.count { it > tirThresholds.second }.toDouble()
+        val tbrCount = glucoseValues.count { it < tirThresholds.first }.toDouble()
+
+        val totalMinutes = periodMs / (60 * 1000.0) // total minutes in the period
+        
+        // TIR is estimated assuming a ~5 minute reading cadence
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val tirPercent = if (totalBgReadingsCount > 0 && totalMinutes > 0) {
             ((totalMinutes - tarCount * 5 - tbrCount * 5) / totalMinutes * 100).coerceIn(0.0, 100.0)
         } else 0.0
@@ -126,22 +184,38 @@ class DataAggregator(
             (tarCount * 5 / totalMinutes * 100).toDouble()
         } else 0.0
 
+<<<<<<< HEAD
         // ==================== Bolus ? Carbs ?????????? ====================
+=======
+        // ==================== Bolus and carbs analysis ====================
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val totalBoluses = boluses.size
         val totalBolusUnits = boluses.sumOf { it.amount }
         val totalCarbsGrams = carbs.sumOf { it.amount }
         
+<<<<<<< HEAD
         // ??????? ????????? ?? ????? (???? ???? ?????? ? ??????? ????)
         // ???????? ?????? ????????? ? ??????? 2 ????? ????? ???
         val mealCarbs = carbs.filter { 
             val hoursSince = (System.currentTimeMillis() - it.timestamp) / (1000.0 * 60 * 60)
             hoursSince < 48 // ????????? 48 ????? � ??????? ?????? ????
+=======
+        // Only recent carb entries are treated as meal carbs; older entries
+        // cannot be reliably attributed to a specific meal
+        val mealCarbs = carbs.filter { 
+            val hoursSince = (System.currentTimeMillis() - it.timestamp) / (1000.0 * 60 * 60)
+            hoursSince < 48 // only the last 48 hours are used for meal stats
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         }
         val avgCarbsPerMeal = if (mealCarbs.isNotEmpty()) {
             mealCarbs.map { it.amount.toDouble() }.average()
         } else 0.0
 
+<<<<<<< HEAD
         // ==================== ??????? BG ====================
+=======
+        // ==================== BG spike detection ====================
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val spikeInfoList = SpikeInfo.detectFromReadings(
             bgReadings = bgReadings,
             boluses = boluses,
@@ -153,6 +227,7 @@ class DataAggregator(
         val totalSpikesCount = spikeInfoList.size
         val unexplainedSpikesCount = spikeInfoList.count { !it.isExplained() }
 
+<<<<<<< HEAD
         // ????/??? ???????
         val maxGlucose = glucoseValues.maxOrNull() ?: 0.0
         val minGlucose = glucoseValues.minOrNull() ?: 0.0
@@ -166,11 +241,30 @@ class DataAggregator(
 
         // ==================== ???????? ====================
         // ADAG formula: A1C � (avgGlucose + 46.7) / 28.7
+=======
+        // Max/min glucose
+        val maxGlucose = glucoseValues.maxOrNull() ?: 0.0
+        val minGlucose = glucoseValues.minOrNull() ?: 0.0
+
+        // ==================== CGM data coverage ====================
+        // Sensor wear and CGM coverage (coverage above 80% is the ADA target)
+        val cgmCoveragePercent = if (totalMinutes > 0 && totalBgReadingsCount > 0) {
+            val expectedReadings = totalMinutes / 5.0 // ~1 reading every 5 minutes
+            ((totalBgReadingsCount / expectedReadings) * 100).coerceIn(0.0, 100.0)
+        } else 0.0
+
+        // ==================== Estimated A1C ====================
+        // ADAG formula: A1c = (avgGlucose + 46.7) / 28.7
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val estimatedA1c = if (avgGlucose > 0) {
             (avgGlucose + 46.7) / 28.7
         } else null
 
+<<<<<<< HEAD
         // ==================== ????? ????????? 24? ====================
+=======
+        // ==================== Recent BG trend ====================
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val recentTrend = calculateRecentTrend(bgReadings, endTime)
 
         return AnalysisResult(
@@ -199,9 +293,15 @@ class DataAggregator(
     }
 
     /**
+<<<<<<< HEAD
      * ?????????? ??????????? ?????? ??????? ?? ????????? 24 ????.
      * 
      * ?????????? ??????? ??????? ????????? 6? ? ??????????? 6?.
+=======
+     * Estimates the recent glucose direction from the latest readings.
+     * 
+     * Compares the average of the last 6 hours with the preceding 6 hours.
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
      */
     private fun calculateRecentTrend(bgReadings: List<GV>, endTime: Long): AnalysisResult.TrendDirection {
         if (bgReadings.size < 10) return AnalysisResult.TrendDirection.STABLE
@@ -220,7 +320,11 @@ class DataAggregator(
         val recentAvg = recentReadings.average()
         val previousAvg = previousReadings.average()
 
+<<<<<<< HEAD
         // ??????? >10 mg/dL ?? 6? ????????? ???????? ???????
+=======
+        // A difference greater than 10 mg/dL counts as a meaningful trend
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
         val diff = recentAvg - previousAvg
         return when {
             diff > 10 -> AnalysisResult.TrendDirection.UP
@@ -230,7 +334,11 @@ class DataAggregator(
     }
 
     /**
+<<<<<<< HEAD
      * ????????? ??? ?????? ??????? ? ?????????? ??????????? ??? AI-???????.
+=======
+     * Checks that enough data and CGM coverage exist for the AI module.
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
      */
     fun isDataSufficient(
         bgReadings: List<GV>,
@@ -244,7 +352,11 @@ class DataAggregator(
 
         return bgReadings.isNotEmpty() &&
                analysisDays >= minDataDays &&
+<<<<<<< HEAD
                totalMinutes > (minDataDays * 24 * 60) // ??????? N ???? ??????
+=======
+               totalMinutes > (minDataDays * 24 * 60) // at least N days of data
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     }
 }
 

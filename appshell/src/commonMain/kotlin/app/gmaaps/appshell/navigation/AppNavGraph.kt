@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import app.gmaaps.ui.compose.ai.AiChatScreen
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Settings
@@ -532,6 +533,12 @@ fun NavGraphBuilder.appNavGraph(
         HistoryScreen(
             title = stringResource(MainStrings.nav_history_browser),
             onNavigateBack = { navController.safePopBackStack() }
+        )
+    }
+
+    composable(AppRoute.AiChat.route) {
+        AiChatScreen(
+            onBackClick = { navController.safePopBackStack() }
         )
     }
 

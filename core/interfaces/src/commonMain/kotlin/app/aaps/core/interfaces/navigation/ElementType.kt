@@ -89,6 +89,7 @@ enum class ElementType(
     MAINTENANCE(category = ElementCategory.NAVIGATION, searchable = true, protection = ProtectionCheck.Protection.PREFERENCES),
     CONFIGURATION(category = ElementCategory.NAVIGATION, searchable = true, protection = ProtectionCheck.Protection.PREFERENCES),
     ABOUT(category = ElementCategory.NAVIGATION, searchable = true),
+    AI_CHAT(category = ElementCategory.NAVIGATION, searchable = true),
 
     // Display indicators
     COB,

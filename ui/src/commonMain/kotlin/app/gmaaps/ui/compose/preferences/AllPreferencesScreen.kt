@@ -43,6 +43,10 @@ import app.gmaaps.core.ui.compose.preference.ProvidePreferenceTheme
 import app.gmaaps.core.ui.compose.preference.addPreferenceContent
 import app.gmaaps.core.ui.compose.preference.rememberPreferenceSectionState
 import app.gmaaps.core.ui.compose.preference.verticalScrollIndicators
+<<<<<<< HEAD
+=======
+import app.gmaaps.core.keys.BooleanKey
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.ui.compose.stringResource
 import app.gmaaps.ui.search.BuiltInSearchables
 import kotlinx.coroutines.launch
@@ -80,6 +84,8 @@ fun AllPreferencesScreen(
     val pumpPreferences = builtInSearchables.pump
     val alertsPreferences = builtInSearchables.alerts
     val maintenancePreferences = builtInSearchables.maintenance
+
+
 
     // Helper function to get preference content if plugin is enabled
     fun getPreferenceContentIfEnabled(plugin: PluginBase?, enabledCondition: Boolean = true): Any? {
@@ -213,9 +219,19 @@ fun AllPreferencesScreen(
 
                     // Built-in: Maintenance settings (always last)
                     addPreferenceContent(maintenancePreferences, onShowMessage, sectionState)
+
+
+
+                    // AI Profile Analyzer settings
+                    addPreferenceContent(builtInSearchables.aiSettings, onShowMessage, sectionState)
                 }
             }
         }
     }
 }
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿package app.gmaaps.core.ui.compose.navigation
+=======
+package app.gmaaps.core.ui.compose.navigation
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
@@ -104,7 +108,8 @@ fun ElementType.color(): Color = when (this) {
     ElementType.TDD_CYCLE_PATTERN       -> AapsTheme.elementColors.statistics
 
     ElementType.PROFILE_HELPER          -> AapsTheme.elementColors.profileSwitch
-    ElementType.HISTORY_BROWSER,
+    ElementType.HISTORY_BROWSER         -> AapsTheme.elementColors.navigation
+    ElementType.AI_CHAT                 -> AapsTheme.elementColors.navigation
     ElementType.SETUP_WIZARD,
     ElementType.MAINTENANCE,
     ElementType.CONFIGURATION           -> AapsTheme.elementColors.navigation
@@ -169,6 +174,7 @@ fun ElementType.icon(): ImageVector = when (this) {
 
     ElementType.PROFILE_HELPER          -> IcProfile
     ElementType.HISTORY_BROWSER         -> IcHistory
+    ElementType.AI_CHAT                 -> IcPluginMaintenance
     ElementType.SETUP_WIZARD            -> IcSetupWizard
     ElementType.MAINTENANCE             -> IcPluginMaintenance
     ElementType.CONFIGURATION           -> IcPluginConfigBuilder
@@ -235,6 +241,7 @@ fun ElementType.label(): TextRef? = when (this) {
     ElementType.TDD_CYCLE_PATTERN       -> CoreUiStrings.tdd_cycle_pattern
     ElementType.PROFILE_HELPER          -> CoreUiStrings.nav_profile_helper
     ElementType.HISTORY_BROWSER         -> CoreUiStrings.nav_history_browser
+    ElementType.AI_CHAT                 -> CoreUiStrings.ai_chat_title
     ElementType.SETUP_WIZARD            -> CoreUiStrings.nav_setupwizard
     ElementType.MAINTENANCE             -> CoreUiStrings.maintenance
     ElementType.CONFIGURATION           -> CoreUiStrings.nav_configuration
@@ -284,6 +291,7 @@ fun ElementType.description(): TextRef? = when (this) {
     ElementType.TDD_CYCLE_PATTERN       -> CoreUiStrings.tdd_cycle_pattern_desc
     ElementType.PROFILE_HELPER          -> CoreUiStrings.nav_profile_helper_desc
     ElementType.HISTORY_BROWSER         -> CoreUiStrings.nav_history_browser_desc
+    ElementType.AI_CHAT                 -> CoreUiStrings.nav_ai_chat_desc
     ElementType.SETUP_WIZARD            -> CoreUiStrings.nav_setupwizard_desc
     ElementType.MAINTENANCE             -> CoreUiStrings.description_maintenance
     ElementType.CONFIGURATION           -> CoreUiStrings.nav_configuration_desc

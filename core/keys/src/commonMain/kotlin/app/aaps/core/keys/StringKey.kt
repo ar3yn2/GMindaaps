@@ -220,6 +220,13 @@ enum class StringKey(
         validator = StringValidator.minLength(17)
     ),
 
+    AiApiUrl(key = "ai_api_url", defaultValue = "https://api.yourai.com/v1/analyze", title = KeysStrings.pref_title_ai_api_url),
+
+    AiApiKey(key = "ai_api_key", defaultValue = "", title = KeysStrings.pref_title_ai_api_key, isPassword = true),
+
+    AiAggressiveness("ai_aggressiveness", "MODERATE", title = KeysStrings.pref_title_ai_aggressiveness, preferenceType = PreferenceType.LIST,
+        entriesRefs = mapOf("CALM" to KeysStrings.ai_aggressiveness_calm, "MODERATE" to KeysStrings.ai_aggressiveness_moderate, "AGGRESSIVE" to KeysStrings.ai_aggressiveness_aggressive),
+    ),
     ;
 
     override val entries: Map<String, TextRef> =

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿package app.gmaaps.ui.compose.main
+=======
+package app.gmaaps.ui.compose.main
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -67,6 +71,7 @@ fun MainDrawer(
 
             DrawerMenuItem(ElementType.TREATMENTS, enabled = isTreatmentsEnabled) { onNavigate(NavigationRequest.Element(ElementType.TREATMENTS)) }
             DrawerMenuItem(ElementType.HISTORY_BROWSER) { onNavigate(NavigationRequest.Element(ElementType.HISTORY_BROWSER)) }
+            DrawerMenuItem(ElementType.AI_CHAT) { onNavigate(NavigationRequest.Element(ElementType.AI_CHAT)) }
             DrawerMenuItem(ElementType.STATISTICS) { onNavigate(NavigationRequest.Element(ElementType.STATISTICS)) }
             DrawerMenuItem(ElementType.PROFILE_HELPER) { onNavigate(NavigationRequest.Element(ElementType.PROFILE_HELPER)) }
             DrawerMenuItem(ElementType.MAINTENANCE) { onNavigate(NavigationRequest.Element(ElementType.MAINTENANCE)) }

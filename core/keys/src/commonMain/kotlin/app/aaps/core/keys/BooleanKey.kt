@@ -30,6 +30,11 @@ enum class BooleanKey(
 ) : BooleanPreferenceKey {
 
     GeneralSimpleMode(key = "simple_mode", defaultValue = true, title = KeysStrings.pref_title_simple_mode, sync = SyncSpec(SyncChannel.Cold, SyncDirection.Bidirectional)),
+    GeneralOLED(
+        key = "oled_dark_mode", defaultValue = false,
+        title = TextRef.Literal("OLED Dark Mode"),
+        summary = TextRef.Literal("Use true black backgrounds on OLED displays")
+    ),
     GeneralInsulinConcentration(
         key = "insulin_concentration_enabled", defaultValue = false, title = KeysStrings.pref_title_insulin_concentration, summary = KeysStrings.pref_summary_insulin_concentration,
         defaultedBySM = true,
@@ -277,6 +282,9 @@ enum class BooleanKey(
     SiteRotationManagePump("site_rotation_manage_pump", defaultValue = false, title = KeysStrings.pref_title_site_rotation_manage_pump, sync = SyncSpec(SyncChannel.Cold, SyncDirection.Bidirectional)),
     SiteRotationManageCgm("site_rotation_manage_cgm", defaultValue = false, title = KeysStrings.pref_title_site_rotation_manage_cgm, sync = SyncSpec(SyncChannel.Cold, SyncDirection.Bidirectional)),
 
+    AiProfileEnabled(key = "ai_profile_enabled", defaultValue = true, title = KeysStrings.pref_title_ai_profile_enabled),
+    AiAllowSameDayCorrection(key = "ai_allow_same_day_correction", defaultValue = false, title = KeysStrings.pref_title_ai_allow_same_day_correction),
+    AiUseHoursMode(key = "ai_use_hours_mode", defaultValue = false, title = KeysStrings.pref_title_ai_use_hours_mode),
     ;
 
 }

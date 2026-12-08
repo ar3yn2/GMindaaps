@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿package app.gmaaps.appshell.navigation
+=======
+package app.gmaaps.appshell.navigation
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import app.gmaaps.core.ui.compose.ScreenMode
 
@@ -125,6 +129,7 @@ sealed class AppRoute(val route: String) {
     data object SiteRotationManagement : AppRoute("siteRotationManagement")
     data object SetupWizard : AppRoute("setup_wizard")
     data object AuthorizedClients : AppRoute("authorized_clients")
+    data object AiChat : AppRoute("ai_chat")
     data object PairWithMaster : AppRoute("pair_with_master")
 }
 

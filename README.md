@@ -1,19 +1,61 @@
-# AAPS
-* Check the wiki: https://wiki.aaps.app
-* Want to contribute? Please read [CONTRIBUTING.md](CONTRIBUTING.md) first — note that AI-generated pull requests are not welcome.
-*  Everyone who’s been looping with AAPS needs to fill out the form after 3 days of looping  https://docs.google.com/forms/d/14KcMjlINPMJHVt28MDRupa4sz4DDIooI4SrW0P3HSN8/viewform?c=0&w=1
+# GMindaaps
 
-[![Support Server](https://img.shields.io/discord/629952586895851530.svg?label=Discord&logo=Discord&colorB=7289da&style=for-the-badge)](https://discord.gg/4fQUWHZ4Mw)
+Учебный форк AndroidAPS с модулем AI-анализа профиля. Приложение собирает данные глюкозы, болюсов и углеводов из локальной базы, анализирует их и предлагает корректировки базала/фактора чувствительности к инсулину (ISF). Есть чат-интерфейс для запуска анализа вручную, локальный эвристический fallback без обращения к внешнему API и переключатель OLED-режима.
 
-[![CircleCI](https://circleci.com/gh/nightscout/AndroidAPS/tree/master.svg?style=svg)](https://circleci.com/gh/nightscout/AndroidAPS/tree/master)
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/androidaps/localized.svg)](https://translations.aaps.app/project/androidaps)
-[![Documentation Status](https://readthedocs.org/projects/androidaps/badge/?version=latest)](https://wiki.aaps.app/en/latest/?badge=latest)
-[![codecov](https://codecov.io/gh/nightscout/AndroidAPS/branch/master/graph/badge.svg?token=EmklfIV6bH)](https://codecov.io/gh/nightscout/AndroidAPS)
+## Как работает AI-модуль
 
-DEV: 
-[![CircleCI](https://circleci.com/gh/nightscout/AndroidAPS/tree/dev.svg?style=svg)](https://circleci.com/gh/nightscout/AndroidAPS/tree/dev)
-[![codecov](https://codecov.io/gh/nightscout/AndroidAPS/branch/dev/graph/badge.svg?token=EmklfIV6bH)](https://codecov.io/gh/nightscout/AndroidAPS/tree/dev)
+### Обзор пайплайна
 
-<img src="https://cdn.iconscout.com/icon/free/png-256/bitcoin-384-920569.png" srcset="https://cdn.iconscout.com/icon/free/png-512/bitcoin-384-920569.png 2x" alt="Bitcoin Icon" width="100">
+1. **Сбор данных** — `DataAggregator` читает показания CGM, болюсы и углеводы за период (по умолчанию 7 дней, настраивается в часах или днях) через `PersistenceLayer`.
+2. **Метрики** — вычисляются среднее/медиана/СТД глюкозы, CV%, TIR/TAR/TBR, оценка A1C, количество пиков без углеводов.
+3. **Поиск аномалий** — `OutlierDetector` ищет скачки глюкозы (spikes) по настраиваемому порогу и частоте.
+4. **Анализ** — два пути:
+   - **AI API** (`AiHttpClient` на Ktor/CIO): агрегированные данные + аномалии отправляются на внешний эндпоинт, возвращается рекомендация с confidence.
+   - **Локальная эвристика** (`LocalHeuristicFallback`): работает офлайн — при TBR > 20% предлагает снизить ISF, при TAR > 25% — повысить, при низком TIR + высоком CV — скорректировать базал.
+5. **Безопасность** — пресеты агрессивности ограничивают максимальное смещение параметров:
 
-3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2
+   | Пресет | Max ISF | Max Basal | Min Confidence |
+   |--------|---------|-----------|----------------|
+   | CALM | ±5% | ±5% | 0.90 |
+   | MODERATE | ±15% | ±10% | 0.75 |
+   | AGGRESSIVE | ±25% | ±20% | 0.60 |
+
+6. **Супрессия** — `AiSuppressionManager` запоминает применённые рекомендации и не предлагает похожие (в пределах ~5% смещения) в течение заданного срока, чтобы не «дёргать» профиль каждый день.
+7. **Уведомление** — если рекомендация прошла все проверки, приходит notification; применить её можно вручную из чата.
+
+### Компоненты
+
+| Файл | Роль |
+|------|------|
+| `AiProfilePlugin.kt` | Плагин: цикл анализа раз в 6 часов, проверка лимитов, запуск пайплайна |
+| `DataAggregator.kt` | Сбор и агрегация сырых данных из БД |
+| `OutlierDetector.kt` | Детекция пиков/аномалий |
+| `AiApiClient.kt` | Интерфейс AI-клиента |
+| `AiHttpClient.kt` (jvmSharedMain) | Реализация на Ktor + CIO, JSON-сериализация, таймаут 30s |
+| `LocalHeuristicFallback.kt` | Офлайн-анализ по порогам TIR/TAR/TBR/CV |
+| `AiSuppressionManager.kt` | Подавление повторных рекомендаций |
+| `AiConfigStore.kt` | Хранение настроек (URL, ключ, пресет, период) |
+| `ProfileRecommendation.kt` | Модель рекомендации + валидация границ |
+| `AnalysisResult.kt`, `SpikeInfo.kt` | Модели данных анализа |
+
+### Чат-интерфейс
+
+`AiChatScreen` / `AiChatViewModel` (Compose Multiplatform) — запуск проверки подключения, ручного анализа и применения рекомендации. Состояния: Idle → CheckingConnection → ConnectionResult → AnalysisResult → Recommendation → UserAction, плюс таймер до следующего автоанализа и информация о супрессии.
+
+### Настройки
+
+Ключи в `BooleanKey` / `IntKey` / `StringKey`: включение модуля, URL и ключ API, пресет агрессивности, период анализа (дни/часы), порог пиков, лимит пиков в день, покрытие данных (min coverage %), автосмена профиля. Все настройки доступны из поиска настроек приложения; чат — отдельный экран навигации (`ElementType.AI_CHAT`).
+
+## Сборка
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+Требования: JDK 17+, Android SDK (путь в `local.properties`).
+
+Flavor'ы: `aapsclient`, `aapsclient2`, `aapsclient3`, `full`, `pumpcontrol`.
+
+## Структура
+
+Основную часть кода унаследовано от AndroidAPS; пользовательские расширения сосредоточены в пакетах `app.gmaaps.profile.ai` (бэкенд анализа) и `app.gmaaps.uicompose.ai` (чат-UI).

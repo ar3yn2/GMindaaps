@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿package app.gmaaps.appshell.navigation
+=======
+package app.gmaaps.appshell.navigation
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import androidx.navigation.NavController
 import app.gmaaps.core.data.ue.Sources
@@ -118,6 +122,7 @@ class ElementNavigator(
 
             ElementType.PROFILE_HELPER          -> navController.navigate(AppRoute.ProfileHelper.route)
             ElementType.HISTORY_BROWSER         -> navController.navigate(AppRoute.HistoryBrowser.route)
+            ElementType.AI_CHAT          -> navController.navigate(AppRoute.AiChat.route)
             ElementType.SETUP_WIZARD            -> navController.navigate(AppRoute.SetupWizard.route)
             ElementType.MAINTENANCE             -> mainViewModel.setShowMaintenanceSheet(true)
             ElementType.CONFIGURATION           -> navController.navigate(AppRoute.Configuration.route)

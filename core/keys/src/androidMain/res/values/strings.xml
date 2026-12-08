@@ -428,4 +428,33 @@
 
     <!--    Appearance preferences-->
 
+    <!-- AI Profile Analyzer settings -->
+    <string name="pref_title_ai_profile_enabled">AI Profile Analyzer</string>
+    <string name="pref_summary_ai_profile_enabled">Automatically analyzes glucose profile and recommends ISF/basal adjustments</string>
+    <string name="pref_title_ai_allow_same_day_correction">Allow same-day correction</string>
+    <string name="pref_summary_ai_allow_same_day_correction">Allow AI to recommend changes even on the same day as a previous recommendation</string>
+    <string name="pref_title_ai_api_url">AI API URL</string>
+    <string name="pref_summary_ai_api_url">External AI server endpoint for analysis (leave empty to use local heuristic)</string>
+    <string name="pref_title_ai_api_key">AI API Key</string>
+    <string name="pref_title_ai_aggressiveness">Aggressiveness level</string>
+    <string name="ai_aggressiveness_calm">Calm (conservative, +/-5%)</string>
+    <string name="ai_aggressiveness_moderate">Moderate (balanced, +/-15%)</string>
+    <string name="ai_aggressiveness_aggressive">Aggressive (fast response, +/-25%)</string>
+    <string name="pref_title_ai_analysis_days">Analysis period (days)</string>
+    <string name="pref_summary_ai_analysis_days">Number of days to analyze for profile optimization. 7 for fast adaptation, 30 for stable stats.</string>
+    <string name="pref_title_ai_spike_threshold">Spike detection threshold</string>
+    <string name="pref_summary_ai_spike_threshold">Minimum BG change in mg/dL to consider a spike (15-60). Higher values ignore small fluctuations.</string>
+    <string name="pref_title_ai_max_spikes_per_day">Max spikes per day</string>
+    <string name="pref_summary_ai_max_spikes_per_day">Unexplained spikes (no bolus/carbs) before recommending change. Lower = more cautious.</string>
+    <string name="pref_title_ai_update_interval_hours">Check interval</string>
+    <string name="pref_summary_ai_update_interval_hours">How often to run AI analysis (12-72 hours). Default: 24h.</string>
+    <string name="pref_title_ai_min_coverage_percent">Min CGM coverage</string>
+    <string name="pref_summary_ai_min_coverage_percent">Minimum CGM data coverage for analysis (50-99%). Higher = more reliable results.</string>
+    <string name="pref_title_ai_spike_lookback_minutes">Spike lookback window</string>
+    <string name="pref_summary_ai_spike_lookback_minutes">Time window in minutes to search for matching bolus/carbs after a spike (30-180). Default: 90 min.</string>
+    <string name="pref_title_ai_min_data_days">Min data days</string>
+    <string name="pref_summary_ai_min_data_days">Minimum number of analysis days required before recommending changes (1-14). Default: 3.</string>
+    <string name="pref_title_ai_use_hours_mode">Use hours mode</string>
+    <string name="pref_summary_ai_use_hours_mode">Enable for testing - analyze by hours instead of days. Keep ON for test, turn OFF to use day-based analysis.</string>
+    <string name="pref_title_ai_analysis_hours">Analysis period (hours)</string>
 </resources>

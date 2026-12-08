@@ -12,6 +12,10 @@ import app.gmaaps.core.interfaces.insulin.InsulinManager
 import app.gmaaps.core.interfaces.profile.ProfileFunction
 import app.gmaaps.core.interfaces.resources.TextResolver
 import app.gmaaps.core.keys.BooleanKey
+<<<<<<< HEAD
+=======
+import app.gmaaps.core.keys.interfaces.PreferenceItem
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.keys.DoubleKey
 import app.gmaaps.core.keys.IntKey
 import app.gmaaps.core.keys.StringKey
@@ -83,6 +87,7 @@ class BuiltInSearchables(
                     else null
                 },
                 BooleanKey.OverviewKeepScreenOn,
+                BooleanKey.GeneralOLED,
                 StringKey.GeneralPatientName,
             ),
             icon = Icons.Default.Settings
@@ -340,6 +345,32 @@ class BuiltInSearchables(
         icon = IcPluginAutomation
     )
 
+
+    /**
+     * AI Profile Analyzer settings — accessible from search and preferences.
+     * Groups all AI-related keys into one screen so the user can configure API URL,
+     * API Key, aggressiveness, hours mode, analysis window, etc. from a single place.
+     */
+    val aiSettings = PreferenceSubScreenDef(
+        key = "ai_settings",
+        title = CoreUiStrings.ai_profile_analyzer,
+        items = listOf<PreferenceItem>(
+            StringKey.AiApiUrl,
+            StringKey.AiApiKey,
+            StringKey.AiAggressiveness,
+            BooleanKey.AiProfileEnabled,
+            IntKey.AiAnalysisDays,
+            IntKey.AiSpikeThreshold,
+            IntKey.AiMaxSpikesPerDay,
+            IntKey.AiUpdateIntervalHours,
+            IntKey.AiAnalysisHours,
+            IntKey.AiMinCoveragePercent,
+            IntKey.AiSpikeLookbackMinutes,
+            IntKey.AiMinDataDays,
+            BooleanKey.AiAllowSameDayCorrection,
+        ),
+    )
+
     override fun getSearchableItems(): List<SearchableItem> = buildList {
         // Main preference screens (shown in AllPreferencesScreen)
         add(SearchableItem.Category(general))
@@ -356,7 +387,7 @@ class BuiltInSearchables(
         add(SearchableItem.Category(fillButtons))
         add(SearchableItem.Category(insulinButtons))
         add(SearchableItem.Category(carbsButtons))
-        // Status lights as 4 individually-searchable groups (parent `statusLights` is just the
+        // Status lights as 4 individually-searchable groups (parent statusLights is just the
         // bottom-sheet container).
         add(SearchableItem.Category(statusLightsCannula))
         add(SearchableItem.Category(statusLightsInsulin))
@@ -364,6 +395,7 @@ class BuiltInSearchables(
         add(SearchableItem.Category(statusLightsPump))
         add(SearchableItem.Category(treatmentButtons))
         add(SearchableItem.Category(wizardSettings))
+        add(SearchableItem.Category(aiSettings))
         add(SearchableItem.Category(siteRotation))
     }
 }

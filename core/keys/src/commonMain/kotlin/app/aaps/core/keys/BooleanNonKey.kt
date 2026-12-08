@@ -49,5 +49,10 @@ enum class BooleanNonKey(
     VacuumInProgress("vacuum_in_progress", false, exportable = false),
     // AI Profile settings
     AiProfileEnabled("ai_profile_enabled", true, exportable = true),
+<<<<<<< HEAD
     AiAllowSameDayCorrection("ai_allow_same_day_correction", false, exportable = true)
+=======
+    AiAllowSameDayCorrection("ai_allow_same_day_correction", false, exportable = true),
+    AiUseHoursMode("ai_use_hours_mode", false, exportable = true)
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 }
