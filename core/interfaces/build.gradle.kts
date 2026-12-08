@@ -9,7 +9,10 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     id("kotlinx-serialization")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // One task, not one per variant. A multiplatform module has no product flavours, and a Kotlin source
 // set takes a task provider directly, so the Android variant API this used to go through is not
 // needed. Same generator as :core:keys and :core:ui, pointed at this module's strings: it lets the

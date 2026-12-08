@@ -23,7 +23,10 @@ val generateMainStrings = tasks.register<GenerateKeyStringsTask>("generateMainSt
     commonOutputDir.set(layout.buildDirectory.dir("generated/mainStrings/common"))
     androidOutputDir.set(layout.buildDirectory.dir("generated/mainStrings/android"))
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     android {
         namespace = "app.gmaaps.plugins.main"

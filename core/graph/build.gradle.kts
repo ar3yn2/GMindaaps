@@ -9,7 +9,10 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose.multiplatform)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     android {
         namespace = "app.gmaaps.core.graph"

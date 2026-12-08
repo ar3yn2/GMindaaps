@@ -5,7 +5,10 @@
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     android {
         namespace = "app.gmaaps.workflow"

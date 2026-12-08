@@ -8,7 +8,10 @@
     alias(libs.plugins.metro)
     id("kotlinx-serialization")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 ksp {
     arg("room.incremental", "true")
     // Straight into the instrumented test assets. MigrationTestHelper opens the schema JSONs from

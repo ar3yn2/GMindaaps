@@ -2,7 +2,10 @@
     kotlin("multiplatform")
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 /**
  * The graph wiring the two non-Android shells share.
  *

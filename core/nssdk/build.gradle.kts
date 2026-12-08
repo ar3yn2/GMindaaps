@@ -3,7 +3,10 @@
     kotlin("multiplatform")
     id("kotlinx-serialization")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     jvm {
         // Every consumer of :core:nssdk is still an Android module, and they resolve this variant.

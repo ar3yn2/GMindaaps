@@ -6,7 +6,10 @@
     id("test-module-dependencies")
     id("jacoco-module-dependencies")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 android {
     namespace = "app.gmaaps.pump.danar"
 }

@@ -12,7 +12,10 @@
     // a release build without opening it in the source.
     kotlin("plugin.allopen")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 allOpen {
     annotation("app.gmaaps.annotations.OpenForTesting")
 }

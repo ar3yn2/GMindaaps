@@ -7,7 +7,10 @@ plugins {
     // Same reason as :core:keys and :core:data.
     alias(libs.plugins.android.kmp.library)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     android {
         namespace = "app.gmaaps.core.utils"

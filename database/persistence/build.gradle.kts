@@ -6,7 +6,10 @@
     // Metro is the only DI framework here: PersistenceLayerImpl is a @ContributesBinding.
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     android {
         namespace = "app.gmaaps.database.persistence"

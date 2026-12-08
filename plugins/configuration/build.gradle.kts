@@ -9,7 +9,10 @@
     alias(libs.plugins.metro)
 }
 
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Generates ConfigurationStrings (commonMain) and ConfigurationStringIds (androidMain) from this
 // module's strings.xml, the same generator :ui, :plugins:automation and the :core modules use. The
 // strings themselves do not move, and AAPT keeps resolving them on Android exactly as before.

@@ -6,7 +6,10 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     id("kmp-test-defaults")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     android {
         namespace = "app.gmaaps.shared.impl"

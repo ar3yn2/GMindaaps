@@ -9,7 +9,10 @@ plugins {
     // Metro, a Kotlin compiler plugin - no KSP, no generated sources.
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Restated from all-open-dependencies, which applies com.android.library and cannot be used here.
 allOpen {
     annotation("app.gmaaps.annotations.OpenForTesting")

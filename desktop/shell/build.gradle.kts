@@ -8,7 +8,10 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose.multiplatform)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 /**
  * The desktop app: Windows, macOS and Linux.
  *

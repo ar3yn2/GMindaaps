@@ -8,7 +8,10 @@
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 
 // Generates SourceStrings (commonMain) and SourceStringIds (androidMain) from this module's
 // res/values, the same generator the other plugins use. The strings themselves do not move, and AAPT

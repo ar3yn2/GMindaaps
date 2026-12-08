@@ -18,7 +18,10 @@ plugins {
     // all-open-dependencies, which applies com.android.library and so cannot be used here.
     kotlin("plugin.allopen")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 allOpen {
     annotation("app.gmaaps.annotations.OpenForTesting")
 }

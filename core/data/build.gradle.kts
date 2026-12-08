@@ -3,7 +3,10 @@
     kotlin("multiplatform")
     id("kotlinx-serialization")
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 kotlin {
     jvm {
         // Every consumer of :core:data is still an Android or JVM module, so this variant is the
