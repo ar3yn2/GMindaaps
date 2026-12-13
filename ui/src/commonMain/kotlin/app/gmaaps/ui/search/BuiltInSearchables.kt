@@ -12,7 +12,10 @@ import app.gmaaps.core.interfaces.insulin.InsulinManager
 import app.gmaaps.core.interfaces.profile.ProfileFunction
 import app.gmaaps.core.interfaces.resources.TextResolver
 import app.gmaaps.core.keys.BooleanKey
+<<<<<<< HEAD
+=======
 import app.gmaaps.core.keys.interfaces.PreferenceItem
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.keys.DoubleKey
 import app.gmaaps.core.keys.IntKey
 import app.gmaaps.core.keys.StringKey
@@ -396,4 +399,5 @@ class BuiltInSearchables(
         add(SearchableItem.Category(siteRotation))
     }
 }
+
 

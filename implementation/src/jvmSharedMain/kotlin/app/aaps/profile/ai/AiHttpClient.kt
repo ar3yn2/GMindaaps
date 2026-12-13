@@ -9,7 +9,13 @@ import io.ktor.http.ContentType
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+<<<<<<< HEAD
+/**
+ * ?????????? AiApiClient ? ?????????????? Ktor HTTP ???????.
+ */
+=======
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 class AiHttpClient(
     private val httpClient: HttpClient = HttpClient(CIO) {
         install(ContentNegotiation) {
@@ -18,18 +24,27 @@ class AiHttpClient(
                 isLenient = true
             })
         }
+<<<<<<< HEAD
+    }
+) : AiApiClient {
+=======
         engine {
             requestTimeout = 30_000L
         }
     }
 ) : AiApiClient {
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     override suspend fun generateRecommendation(
         apiConfig: AiProfileConfig,
         analysisResult: AnalysisResult,
         anomalies: app.gmaaps.profile.ai.OutlierDetector.AnomalyResult
     ): ProfileRecommendation {
         return try {
+<<<<<<< HEAD
+            // ????????? JSON payload ??? AI API
+=======
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
             val payload = AiApiRequest(
                 config = apiConfig,
                 analysisJson = analysisResult.toJsonPayload(),
@@ -40,15 +55,28 @@ class AiHttpClient(
                     daysWithAnomalies = anomalies.daysWithAnomalies
                 )
             )
+<<<<<<< HEAD
+            // ?????????? ?????? ? AI API
+            val response = httpClient.post(apiConfig.apiUrl) {
+                header("Authorization", "Bearer ${apiConfig.apiKey}")
+=======
             val response = httpClient.post(apiConfig.apiUrl) {
                 header("Authorization", "Bearer ")
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
                 contentType(ContentType.Application.Json)
                 setBody(payload)
             }
             if (response.status.value !in 200..299) {
                 return ProfileRecommendation.defaultNoChange()
             }
+<<<<<<< HEAD
+            // ?????? ?????
             val aiResponse = response.body<AiApiResponse>()
+            
+            // ??????? ???????????? ?? ?????? AI
+=======
+            val aiResponse = response.body<AiApiResponse>()
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
             ProfileRecommendation(
                 isfShiftPercent = aiResponse.isfShiftPercent ?: 0f,
                 basalShiftPercent = aiResponse.basalShiftPercent ?: 0f,
@@ -56,10 +84,17 @@ class AiHttpClient(
                 reason = aiResponse.reason ?: "AI analysis complete"
             )
         } catch (e: Exception) {
+<<<<<<< HEAD
+            // ? ?????? ?????? ?????????? ???????????? ?? ?????????
+            ProfileRecommendation.defaultNoChange()
+        }
+    }
+=======
             ProfileRecommendation.defaultNoChange()
         }
     }
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     override suspend fun sendAnalysisRequest(
         config: AiProfileConfig,
         analysisResult: AnalysisResult
@@ -70,6 +105,26 @@ class AiHttpClient(
             null
         }
     }
+<<<<<<< HEAD
+    override suspend fun testConnection(config: AiProfileConfig): TestResult {
+        return try {
+            val response = httpClient.get(config.apiUrl) {
+                header("Authorization", "Bearer ${config.apiKey}")
+            }
+            
+            if (response.status.value in 200..299) {
+                TestResult.Success(true, "AI API connection successful")
+            } else {
+                TestResult.Failure("HTTP ${response.status.value}: ${response.status.description}")
+            }
+        } catch (e: Exception) {
+            TestResult.Failure("Connection failed: ${e.message}")
+        }
+    }
+    /**
+     * JSON ????????? ??????? ? AI API.
+     */
+=======
 
     override suspend fun testConnection(config: AiProfileConfig): TestResult {
         return try {
@@ -154,13 +209,17 @@ class AiHttpClient(
         }
     }
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     @Serializable
     private data class AiApiRequest(
         val config: AiProfileConfig,
         val analysisJson: String,
         val anomaliesSummary: AiAnomaliesSummary
     )
+<<<<<<< HEAD
+=======
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     @Serializable
     private data class AiAnomaliesSummary(
         val totalSpikes: Int,
@@ -168,7 +227,13 @@ class AiHttpClient(
         val anomalyType: String,
         val daysWithAnomalies: Int
     )
+<<<<<<< HEAD
+    /**
+     * JSON ????????? ?????? ?? AI API.
+     */
+=======
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
     @Serializable
     private data class AiApiResponse(
         val isfShiftPercent: Float?,
@@ -176,4 +241,9 @@ class AiHttpClient(
         val confidence: Float?,
         val reason: String?
     )
+<<<<<<< HEAD
 }
+
+=======
+}
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7

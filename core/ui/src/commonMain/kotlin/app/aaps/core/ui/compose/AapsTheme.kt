@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+﻿package app.gmaaps.core.ui.compose
+=======
 package app.gmaaps.core.ui.compose
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalTextStyle
@@ -22,7 +26,10 @@ import app.gmaaps.core.interfaces.configuration.Config
 import app.gmaaps.core.interfaces.profile.ProfileUtil
 import app.gmaaps.core.interfaces.utils.DateUtil
 import app.gmaaps.core.interfaces.utils.DecimalFormatter
+<<<<<<< HEAD
+=======
 import app.gmaaps.core.keys.BooleanKey
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.keys.StringKey
 import app.gmaaps.core.keys.interfaces.Preferences
 import app.gmaaps.core.ui.UiMode
@@ -151,4 +158,7 @@ fun AapsTheme(
     }
 }
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
