@@ -227,7 +227,8 @@ fun MainScreen(
                     val topBarHeight = with(density) { topBarHeightPx.toDp() }
                     val bottomBarHeight = with(density) { bottomBarHeightPx.toDp() }
                     PaddingValues(
-                        top = scaffoldPadding.calculateTopPadding() + topBarHeight,
+                        // Добавляем 16.dp к верхнему отступу, чтобы компенсировать новые отступы поиска
+                        top = scaffoldPadding.calculateTopPadding() + topBarHeight + 64.dp,
                         bottom = scaffoldPadding.calculateBottomPadding() + bottomBarHeight
                     )
                 }

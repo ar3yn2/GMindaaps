@@ -8,7 +8,10 @@
 android {
     namespace = "app.gmaaps.pump.carelevo.protocol"
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // The CareLevo wire protocol: the command/response definitions the patch speaks, and the transport
 // contract they are sent over. No Android and no driver internals, so both the real driver and the
 // emulator can sit on it without either depending on the other.

@@ -10,7 +10,10 @@
     // :plugins:smoothing - there is no processor to configure and no generated source directory.
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Same generator as :core:ui, :pump:virtual and :plugins:smoothing, pointed at this module's strings.
 val generateCalibrationStrings = tasks.register<GenerateKeyStringsTask>("generateCalibrationStrings") {
     resDir.set(layout.projectDirectory.dir("src/androidMain/res"))

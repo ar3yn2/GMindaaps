@@ -54,7 +54,7 @@ fun BgInfoSection(
     bgInfo: BgInfoData?,
     timeAgoText: String,
     modifier: Modifier = Modifier,
-    size: Dp = AapsSpacing.bgCircleSize * LocalAapsScale.current,
+    size: Dp = AapsSpacing.bgCircleSize * LocalAapsScale.current * 0.8f, // Уменьшили на 20%
     showTimeAgo: Boolean = true
 ) {
     if (bgInfo == null) {
@@ -74,7 +74,7 @@ fun BgInfoSection(
 
     val bgColor = bgInfo.bgRange.toColor()
     val ringColor = bgColor.copy(alpha = 0.3f)
-    val ringStrokeWidth = AapsSpacing.bgRingStrokeWidth * LocalAapsScale.current
+    val ringStrokeWidth = AapsSpacing.bgRingStrokeWidth * LocalAapsScale.current * 0.6f // Сделали кольцо тоньше
 
     // Build accessibility description: "BG 120, Flat, delta +2, 2 min ago"
     val a11yDescription = buildString {
@@ -98,6 +98,12 @@ fun BgInfoSection(
             val topLeft = Offset(strokeWidth / 2, strokeWidth / 2)
 
             // Background ring (full circle, semi-transparent)
+            // Фоновая заливка (мягкий круг под кольцом)
+            drawCircle(
+                color = bgColor.copy(alpha = 0.05f), // Очень прозрачный цвет сахара
+                radius = size.toPx() / 2 - strokeWidth / 2,
+                center = center
+            )
             drawArc(
                 color = ringColor,
                 startAngle = 0f,

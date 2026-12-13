@@ -10,7 +10,10 @@
 android {
     namespace = "app.gmaaps.pump.medtrum"
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:interfaces"))

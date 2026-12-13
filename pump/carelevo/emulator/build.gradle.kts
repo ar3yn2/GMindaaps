@@ -9,7 +9,10 @@
 android {
     namespace = "app.gmaaps.pump.carelevo.emulator"
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 dependencies {
     implementation(project(":core:interfaces"))
     implementation(project(":pump:carelevo:protocol"))

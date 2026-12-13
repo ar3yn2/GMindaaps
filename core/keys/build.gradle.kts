@@ -8,7 +8,10 @@ plugins {
     // 'org.jetbrains.kotlin.multiplatform' plugin since AGP 9.0."
     alias(libs.plugins.android.kmp.library)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // One task, not one per variant: a multiplatform module has no product flavours, and a Kotlin
 // source set takes a task provider directly, so the Android variant API is not needed here.
 val generateKeyStrings = tasks.register<GenerateKeyStringsTask>("generateKeyStrings") {

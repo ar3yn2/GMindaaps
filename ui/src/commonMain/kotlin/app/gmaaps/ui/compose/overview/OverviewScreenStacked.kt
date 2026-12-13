@@ -3,8 +3,10 @@
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -33,6 +35,10 @@ import app.gmaaps.ui.compose.overview.graphs.GraphViewModel
 import app.gmaaps.ui.compose.overview.graphs.GraphsSection
 import app.gmaaps.ui.compose.overview.statusLights.StatusViewModel
 import app.gmaaps.ui.compose.scenes.ActiveSceneBanner
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun OverviewScreenStacked(
@@ -94,50 +100,67 @@ fun OverviewScreenStacked(
             endEnabled = endSceneEnabled,
             formatDuration = formatDuration
         )
-        Row(
+        // Оборачиваем весь блок в карточку
+        Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.Bottom
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = androidx.compose.ui.graphics.Color.Transparent // Полностью прозрачный фон
+            ),
+            border = androidx.compose.foundation.BorderStroke(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f) // Очень тонкая рамка
+            )
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp), // Отступы внутри карточки
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                BgInfoSection(
-                    bgInfo = bgInfoState.bgInfo,
-                    timeAgoText = bgInfoState.timeAgoText
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    BgInfoSection(
+                        bgInfo = bgInfoState.bgInfo,
+                        timeAgoText = bgInfoState.timeAgoText
+                    )
+                }
+
+                OverviewChipsColumn(
+                    runningMode = runningMode,
+                    runningModeText = runningModeText,
+                    runningModeRemaining = runningModeRemaining,
+                    runningModeProgress = runningModeProgress,
+                    runningModeSceneManaged = runningModeSceneManaged,
+                    smbEnabled = smbEnabled,
+                    profileName = profileName,
+                    isProfileModified = isProfileModified,
+                    profileProgress = profileProgress,
+                    profileSceneManaged = profileSceneManaged,
+                    tempTargetText = tempTargetText,
+                    tempTargetState = tempTargetState,
+                    tempTargetProgress = tempTargetProgress,
+                    tempTargetReason = tempTargetReason,
+                    tempTargetSceneManaged = tempTargetSceneManaged,
+                    tbrState = tbrState,
+                    iobUiState = iobUiState,
+                    cobUiState = cobUiState,
+                    sensitivityUiState = sensitivityUiState,
+                    onNavigate = onNavigate,
+                    onTbrChipClick = onTbrChipClick,
+                    onIobChipClick = onIobChipClick,
+                    commandsAllowed = commandsAllowed,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 8.dp)
                 )
             }
-
-            OverviewChipsColumn(
-                runningMode = runningMode,
-                runningModeText = runningModeText,
-                runningModeRemaining = runningModeRemaining,
-                runningModeProgress = runningModeProgress,
-                runningModeSceneManaged = runningModeSceneManaged,
-                smbEnabled = smbEnabled,
-                profileName = profileName,
-                isProfileModified = isProfileModified,
-                profileProgress = profileProgress,
-                profileSceneManaged = profileSceneManaged,
-                tempTargetText = tempTargetText,
-                tempTargetState = tempTargetState,
-                tempTargetProgress = tempTargetProgress,
-                tempTargetReason = tempTargetReason,
-                tempTargetSceneManaged = tempTargetSceneManaged,
-                tbrState = tbrState,
-                iobUiState = iobUiState,
-                cobUiState = cobUiState,
-                sensitivityUiState = sensitivityUiState,
-                onNavigate = onNavigate,
-                onTbrChipClick = onTbrChipClick,
-                onIobChipClick = onIobChipClick,
-                commandsAllowed = commandsAllowed,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 8.dp)
-            )
         }
+
+        Spacer(modifier = Modifier.height(16.dp)) // Добавляем воздух
 
         OverviewStatusSection(
             sensorStatus = statusState.sensorStatus,

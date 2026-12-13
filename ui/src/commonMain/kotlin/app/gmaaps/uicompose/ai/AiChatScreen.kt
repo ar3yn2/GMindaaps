@@ -67,7 +67,7 @@ fun AiChatScreen(onBackClick: () -> Unit) {
                         CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
         bottomBar = {
@@ -79,11 +79,13 @@ fun AiChatScreen(onBackClick: () -> Unit) {
                 // Row 1: Analyze + Suppression buttons centered
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        onClick = viewModel::forceAnalyze, 
-                        modifier = Modifier.weight(1f), 
+                        onClick = viewModel::forceAnalyze,
+                        modifier = Modifier.weight(1f).height(48.dp),
                         enabled = uiState !is AiChatUiState.CheckingConnection && uiState !is AiChatUiState.TimerInfo
-                    ) { 
-                        Text("Анализировать") 
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Анализировать")
                     }
                     OutlinedButton(onClick = { showSuppressionDialog = true }, modifier = Modifier.weight(1f)) { 
                         Text("Подавление") 
@@ -91,18 +93,25 @@ fun AiChatScreen(onBackClick: () -> Unit) {
                 }
 
                 // Row 2: Reset config centered
-                Button(
+                // Вместо огромной красной кнопки — аккуратная текстовая
+                TextButton(
                     onClick = viewModel::resetToDefaults,
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer)
-                ) { Text("Сбросить настройки AI") }
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text("Сбросить настройки AI")
+                }
 
                 // Row 3: Profile management card centered
                 Card(
-                    modifier = Modifier.fillMaxWidth(), 
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                    border = androidx.compose.foundation.BorderStroke(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    )
                 ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(Icons.Default.Settings, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                             Text("Управление профилями", fontWeight = FontWeight.Bold)
@@ -182,13 +191,13 @@ fun AiChatScreen(onBackClick: () -> Unit) {
                     is AiChatUiState.CheckingConnection -> CheckingIndicatorCard("Проверка соединения...")
                     is AiChatUiState.ConnectionResult -> ConnectionStatusBar(state.connected, state.message)
                     is AiChatUiState.AnalysisResult -> AnalysisResultCard(
-                        state = state as AiChatUiState.AnalysisResult, 
-                        onApplyClick = { viewModel.applyRecommendation(it); showSuppressionDialog = false }, 
+                        state = state as AiChatUiState.AnalysisResult,
+                        onApplyClick = { viewModel.applyRecommendation(it); showSuppressionDialog = false },
                         onRejectClick = { viewModel.rejectRecommendation() }
                     )
                     is AiChatUiState.Recommendation -> RecommendationCard(state as AiChatUiState.Recommendation)
                     is AiChatUiState.UserAction -> UserActionCard(
-                        (state as AiChatUiState.UserAction).applied, 
+                        (state as AiChatUiState.UserAction).applied,
                         (state as AiChatUiState.UserAction).message
                     )
                     is AiChatUiState.TimerInfo -> CheckingIndicatorCard(formatTimerText(state))
@@ -223,7 +232,7 @@ fun AiChatScreen(onBackClick: () -> Unit) {
                                             fontWeight = FontWeight.Bold,
                                             color = if (entry.applied) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                                         )
-                                        Text(entry.details.take(60), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text("Данные обновлены", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                 }
                             }
@@ -287,19 +296,33 @@ private fun formatTimerText(timer: AiChatUiState.TimerInfo): String {
 }
 
 @Composable private fun AnalysisResultCard(
-    state: AiChatUiState.AnalysisResult, 
-    onApplyClick: (Int) -> Unit, 
+    state: AiChatUiState.AnalysisResult,
+    onApplyClick: (Int) -> Unit,
     onRejectClick: () -> Unit
-) { 
-    Card(colors = CardDefaults.cardColors(containerColor = if (state.success) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer)) { 
-        Column(modifier = Modifier.padding(12.dp)) { 
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp), // Закругленные углы
+        colors = CardDefaults.cardColors(
+            containerColor = if (state.success) MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
+            else MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.8f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+    Column(modifier = Modifier.padding(12.dp)) {
             Text(if (state.success) "Результат анализа" else "Ошибка анализа", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-            Spacer(modifier = Modifier.height(4.dp)); Text(state.message, style = MaterialTheme.typography.bodyMedium) 
-            
-            if (state.daysAnalyzed != null) { 
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("Проанализировано дней: $state.daysAnalyzed", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Оставляем только короткое сообщение, без технического мусора
+        Spacer(modifier = Modifier.height(4.dp))
+        if (state.message.length < 100) { // Показываем только короткие сообщения
+            // Вместо сырого текста выводим понятный статус
+            val displayMessage = if (state.success) "Анализ завершен успешно" else "Ошибка при анализе"
+            Text(displayMessage, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+
+            if (state.daysAnalyzed != null) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text("Проанализировано дней: ${state.daysAnalyzed}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+        }
             
             val stats = mutableListOf<String>()
             if (state.avgGlucose != null) stats.add("Глюкоза: ${String.format("%.0f", state.avgGlucose)}") 
@@ -335,7 +358,7 @@ private fun formatTimerText(timer: AiChatUiState.TimerInfo): String {
     } 
 }
 
-@Composable private fun RecommendationCard(state: AiChatUiState.Recommendation) { 
+@Composable private fun RecommendationCard(state: AiChatUiState.Recommendation) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) { 
         Column(modifier = Modifier.padding(12.dp)) { 
             Text("Рекомендация", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)

@@ -9,7 +9,10 @@
     // Metro, so this module can wire its own Android entry points.
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Same generator as the other converted plugins, pointed at this module's strings.
 val generateApsStrings = tasks.register<GenerateKeyStringsTask>("generateApsStrings") {
     resDir.set(layout.projectDirectory.dir("src/androidMain/res"))

@@ -6,7 +6,10 @@
     id("jacoco-module-dependencies")
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 android {
     namespace = "app.gmaaps.pump.omnipod.common"
 }

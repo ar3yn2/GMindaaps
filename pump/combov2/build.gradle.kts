@@ -11,7 +11,10 @@
 android {
     namespace = "info.nightscout.pump.combov2"
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:interfaces"))

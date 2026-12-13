@@ -8,7 +8,10 @@
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Generates UiStrings (commonMain) and UiStringIds (androidMain) from this module's strings.xml, the
 // same generator :core:ui, :core:keys and :implementation use. It lets a screen name its user text
 // instead of numbering it, which is what a commonMain composable needs. The strings themselves do not

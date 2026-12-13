@@ -12,7 +12,10 @@ plugins {
     // than per target, so every target needs a Compose runtime on its class path.
     alias(libs.plugins.compose.multiplatform)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // One task, not one per variant: a multiplatform module has no product flavours, and a Kotlin source
 // set takes a task provider directly. Same generator as :core:keys and :core:interfaces, pointed at
 // this module's strings. The strings themselves do not move, and AAPT keeps resolving them on

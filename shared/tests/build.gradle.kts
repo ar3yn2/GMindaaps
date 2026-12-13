@@ -7,7 +7,10 @@
     // constructors take, so the type has to be the same one production uses.
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // The convention plugins are gone with the flip. Only `test-module-dependencies` mattered here and
 // it contributed nothing: every line in it is testImplementation or androidTestImplementation, and
 // this module has no tests of its own - it is the fixtures other modules test with.

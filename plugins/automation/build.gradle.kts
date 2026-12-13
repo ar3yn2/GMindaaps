@@ -8,7 +8,10 @@
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Generates AutomationStrings (commonMain) and AutomationStringIds (androidMain) from this module's
 // strings.xml, the same generator :ui, :core:ui, :core:keys and :implementation use. It lets a trigger
 // or action name its user text instead of numbering it, which is what commonMain code needs. The

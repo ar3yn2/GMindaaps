@@ -10,7 +10,10 @@
     // question is simply whether a build exists for the Kotlin this repo uses.
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // Same generator as :core:ui and :pump:virtual, pointed at this module's strings. The strings
 // themselves do not move, and AAPT keeps resolving them on Android exactly as before - this only adds
 // a TextRef-named view of them that common code can reach.

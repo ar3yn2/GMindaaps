@@ -12,7 +12,10 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose.multiplatform)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 // A framework that links every module already migrated to Kotlin Multiplatform.
 //
 // This module ships no features. It exists to answer one question that compiling klibs cannot:

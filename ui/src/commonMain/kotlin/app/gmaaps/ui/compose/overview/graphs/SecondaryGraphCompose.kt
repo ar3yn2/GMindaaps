@@ -598,7 +598,7 @@ fun SecondaryGraphCompose(
         LineCartesianLayer.Line(
             fill = LineCartesianLayer.LineFill.single(Fill(basalColor)),
             stroke = LineCartesianLayer.LineStroke.Continuous(thickness = 1.dp),
-            areaFill = LineCartesianLayer.AreaFill.single(Fill(basalColor.copy(alpha = 0.3f))),
+            areaFill = LineCartesianLayer.AreaFill.single(Fill(basalColor.copy(alpha = 0.05f))),
             interpolator = Square
         )
     }
@@ -866,7 +866,7 @@ fun SecondaryGraphCompose(
             style = TextStyle(color = MaterialTheme.colorScheme.onSurface),
             minWidth = TextComponent.MinWidth.fixed(30.dp)
         ),
-        guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)))
+        guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)))
     )
     val bottomAxis = HorizontalAxis.rememberBottom(
         valueFormatter = timeFormatter,
@@ -874,7 +874,7 @@ fun SecondaryGraphCompose(
         label = rememberTextComponent(
             style = TextStyle(color = MaterialTheme.colorScheme.onSurface)
         ),
-        guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)))
+        guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)))
     )
 
     if (hasBasalLayer) {
@@ -1268,9 +1268,8 @@ fun rememberIobLineStyles(): IobLineStyles {
         IobLineStyles(
             iobLine = LineCartesianLayer.Line(
                 fill = LineCartesianLayer.LineFill.single(Fill(iobColor)),
-                areaFill = LineCartesianLayer.AreaFill.single(
-                    Fill(Brush.verticalGradient(listOf(iobColor.copy(alpha = 1f), Color.Transparent)))
-                ),
+                stroke = LineCartesianLayer.LineStroke.Continuous(thickness = 3.dp), // Яркая линия
+                areaFill = null, // УБИРАЕМ ЗАЛИВКУ ПОЛНОСТЬЮ
                 interpolator = Square
             ),
             smallSmbLine = LineCartesianLayer.Line(
@@ -1342,10 +1341,9 @@ fun rememberCobLineStyles(): CobLineStyles {
         CobLineStyles(
             cobLine = LineCartesianLayer.Line(
                 fill = LineCartesianLayer.LineFill.single(Fill(cobColor)),
-                areaFill = LineCartesianLayer.AreaFill.single(
-                    Fill(Brush.verticalGradient(listOf(cobColor.copy(alpha = 1f), Color.Transparent)))
-                ),
-                interpolator = AdaptiveStep
+                stroke = LineCartesianLayer.LineStroke.Continuous(thickness = 2.dp), // Яркая линия
+                areaFill = null, // УБИРАЕМ ЗАЛИВКУ ПОЛНОСТЬЮ
+                interpolator = Square
             ),
             failoverDotsLine = LineCartesianLayer.Line(
                 fill = LineCartesianLayer.LineFill.single(Fill(Color.Transparent)),

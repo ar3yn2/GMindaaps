@@ -6,7 +6,10 @@
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.metro)
 }
-
+repositories {
+    mavenCentral()
+    google()
+}
 /**
  * The app's shell: navigation and the composable root.
  *
