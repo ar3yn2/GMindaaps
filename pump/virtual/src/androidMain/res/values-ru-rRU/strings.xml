@@ -3,7 +3,7 @@
     <!-- VirtualPump -->
     <string name="virtual_pump_type">Тип виртуальной помпы</string>
     <string name="virtual_pump_definition">Определение помпы</string>
-    <string name="virtual_pump_pump_def">Болюс: Шаг =%1$s\n Пролонгированный Болюс: [Шаг =%2$s, Продолжительность =%3$sмин -%4$sh] \nБазал: Шаг =%5$s\n ВБС: %6$s (на %7$s), Продолжительность =%8$sмин -%9$sh\n%10$s</string>
+    <string name="virtual_pump_pump_def">Болюс: шаг %1$s\nПродлённый болюс: шаг %2$s, длительность от %3$s мин до %4$s ч\nБазальная скорость: шаг %5$s\nВБС: %6$s (на %7$s), длительность от %8$s мин до %9$s ч\n%10$s</string>
     <string name="description_pump_virtual">Интеграция с помпами, еще не имеющими драйвера (незамкнутый цикл)</string>
     <string name="virtualpump_settings">настройки вирт помпы</string>
     <!--    PumpType-->

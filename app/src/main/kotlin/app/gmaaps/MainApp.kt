@@ -218,7 +218,7 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
         // (ComposeMainActivity shows splash screen until initProgress.done)
         scope.launch {
             try {
-                config.updateInitProgress(getString(R.string.migrating_preferences))
+                config.updateInitProgress(rh.gs(R.string.migrating_preferences))
                 doMigrations()
 
                 // Re-read the profiles now that doMigrations() has converted the ancient raw
@@ -238,7 +238,7 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
                 vacuumDatabaseIfDue()
 
                 // Register and initialize plugins
-                config.updateInitProgress(getString(R.string.initializing_plugins))
+                config.updateInitProgress(rh.gs(R.string.initializing_plugins))
                 pluginStore.plugins = plugins
                 // Wait for the plugins to actually start, not just to be marked enabled. initialize()
                 // only schedules onStart, and everything below reads plugin state - the reconciler asks
@@ -264,11 +264,11 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
                 // Data migrations (DB I/O)
                 dataMigrations()
 
-                config.updateInitProgress(getString(R.string.initializing))
+                config.updateInitProgress(rh.gs(R.string.initializing))
                 doInit()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.CORE, "Fatal initialization error", e)
-                config.initFailed(e.message ?: "Unknown error")
+                config.initFailed(e.message ?: rh.gs(app.gmaaps.core.ui.R.string.error))
             }
         }
     }
@@ -294,7 +294,7 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
             return
         }
 
-        config.updateInitProgress(getString(R.string.optimizing_database))
+        config.updateInitProgress(rh.gs(R.string.optimizing_database))
         try {
             // Log size + per-table counts (total / older-than-retention backlog / tracked changes)
             // before VACUUM, so a crash report tells us whether the DB is the problem. 6*31 mirrors
@@ -447,7 +447,7 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
     private suspend fun passwordResetCheck() {
         val fh = fileListProvider.ensureExtraDirExists()?.findFile("PasswordReset")
         if (fh?.exists() == true) {
-            config.updateInitProgress(getString(app.gmaaps.core.ui.R.string.waiting_for_pump))
+            config.updateInitProgress(rh.gs(app.gmaaps.core.ui.R.string.waiting_for_pump))
             val serialNumber = withTimeoutOrNull(30_000.milliseconds) {
                 while (activePlugin.activePump.serialNumber().isEmpty()) {
                     delay(100.milliseconds)
@@ -458,7 +458,7 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
                 preferences.put(StringKey.ProtectionMasterPassword, cryptoUtil.hashPassword(serialNumber))
                 fh.delete()
                 exportPasswordDataStore.clearPasswordDataStore()
-                config.showInitSnackbar(getString(app.gmaaps.core.ui.R.string.password_set))
+                config.showInitSnackbar(rh.gs(app.gmaaps.core.ui.R.string.password_set))
             } else {
                 aapsLogger.warn(LTag.CORE, "Password reset timed out waiting for pump serial number")
             }
@@ -470,7 +470,7 @@ class MainApp : Application(), MetroMemberInjector, MetroViewModelFactoryOwner, 
         if (fh?.exists() == true) {
             exportPasswordDataStore.clearPasswordDataStore()
             fh.delete()
-            config.showInitSnackbar(getString(app.gmaaps.core.ui.R.string.datastore_password_cleared))
+            config.showInitSnackbar(rh.gs(app.gmaaps.core.ui.R.string.datastore_password_cleared))
         }
     }
 

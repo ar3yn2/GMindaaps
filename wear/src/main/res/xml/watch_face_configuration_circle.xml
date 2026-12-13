@@ -14,7 +14,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_show_big_numbers"
-        android:summary="Big numbers. (Circle WF)"
+        android:summary="@string/wear_description_circle_numbers"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_big_numbers"
@@ -24,7 +24,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_show_ring_history"
-        android:summary="Graphical history. (Circle WF)"
+        android:summary="@string/wear_description_circle_history"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_ring_history"
@@ -34,7 +34,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="softRingHistory"
-        android:summary="Less eyecandy. (Circle WF)"
+        android:summary="@string/wear_description_circle_simple"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_light_ring_history"
@@ -44,7 +44,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="animation"
-        android:summary="Animations. (Circle WF)"
+        android:summary="@string/wear_description_circle_animations"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_animations"

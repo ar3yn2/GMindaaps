@@ -6,6 +6,7 @@ import androidx.wear.watchface.complications.data.ComplicationType
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.wear.R
 
 /**
  * IOB Detailed Complication
@@ -31,7 +32,7 @@ class IobDetailedComplication : ModernBaseComplicationProviderService() {
                 val iob = displayFormat.detailedIob(status, 0)
                 val builder = ShortTextComplicationData.Builder(
                     text = PlainComplicationText.Builder(text = iob.first).build(),
-                    contentDescription = PlainComplicationText.Builder(text = "IOB ${iob.first}").build()
+                    contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_iob, iob.first)).build()
                 )
                     .setTapAction(complicationPendingIntent)
                 if (iob.second.isNotEmpty()) {

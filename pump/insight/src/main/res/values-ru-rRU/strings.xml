@@ -43,9 +43,9 @@
     <string name="log_alerts">Журнал оповещений</string>
     <string name="enable_tbr_emulation">Включить эмуляцию TBR</string>
     <string name="enable_tbr_emulation_summary">Использовать пролонгированные болюсы вместо временных базалов TBR чтобы обойти лимит в 250%%</string>
-    <string name="disconnect_delay">Задержка разъединения [s]</string>
-    <string name="max_recovery_duration">Макс продолжительность восстановления [s]</string>
-    <string name="min_recovery_duration">Мин. продолжительность восстановления [s]</string>
+    <string name="disconnect_delay">Задержка отключения [с]</string>
+    <string name="max_recovery_duration">Максимальное время восстановления [с]</string>
+    <string name="min_recovery_duration">Минимальное время восстановления [с]</string>
     <string name="pump_alert">Оповещение помпы</string>
     <string name="last_connection">%1$s (%2$s)</string>
     <string name="unpair">Разъединение</string>

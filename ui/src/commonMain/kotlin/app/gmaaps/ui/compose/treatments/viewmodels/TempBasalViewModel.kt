@@ -112,7 +112,7 @@ class TempBasalViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load temp basals", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading temp basals", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_temp_basals), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -243,7 +243,7 @@ class TempBasalViewModel(
                 loadData()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete temp basals", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting temp basals", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_temp_basals), EventShowSnackbar.Type.Error))
             }
         }
     }

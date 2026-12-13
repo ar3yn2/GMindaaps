@@ -21,7 +21,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="complication_unicode"
-        android:summary="Use unicode special characters in complications."
+        android:summary="@string/wear_description_unicode"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_unicode_in_complications"

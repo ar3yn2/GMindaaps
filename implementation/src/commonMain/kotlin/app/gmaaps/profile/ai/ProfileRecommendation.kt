@@ -16,7 +16,7 @@ data class ProfileRecommendation(
     val contributingFactors: List<String> = listOf<String>()
 ) {
     companion object {
-        fun defaultNoChange(): ProfileRecommendation = noChange("AI analysis: no change needed")
+        fun defaultNoChange(): ProfileRecommendation = noChange("По оценке ИИ изменения не нужны")
 
         fun noChange(reason: String): ProfileRecommendation = 
             ProfileRecommendation(0f, 0f, null, 1.0f, reason, null, listOf())
@@ -47,7 +47,7 @@ data class ProfileRecommendation(
 
         return ProfileRecommendation(
             isfShiftPercent, basalShiftPercent, targetBgShift, confidence,
-            reason = "Applied: ISF=%.2f, Basal=%.2f U/h".format(newIsf, newBasal),
+            reason = "Применено. ФЧИ %.2f, базальная скорость %.2f Ед/ч".format(newIsf, newBasal),
             projectedA1cChange, contributingFactors
         )
     }

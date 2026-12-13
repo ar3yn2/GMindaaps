@@ -62,4 +62,15 @@
     <!-- Google Drive error messages (used by GoogleDriveManager) -->
     <!-- Provider-agnostic cloud storage strings -->
     <!-- Authorization status strings -->
+    <string name="status_label">Состояние:</string>
+    <string name="setupwizard_client_control_title">Управление с клиента</string>
+    <string name="setupwizard_client_control_info">Выполните сопряжение клиентов для отправки подписанных команд на это основное устройство через Nightscout. Это новый рекомендуемый способ удалённого управления AAPS.</string>
+    <string name="setupwizard_ns_receive_info">Менее безопасный прямой приём записей терапии и данных из Nightscout теперь по умолчанию отключён. Откройте настройки ниже, только если он вам нужен, например для ввода данных через NS или сторонние приложения.</string>
+    <string name="setupwizard_open_ns_receive_settings">Приём данных из Nightscout</string>
+    <string name="setupwizard_pair_with_master_info">Свяжите клиент с основным устройством AAPS для отправки команд по защищённому каналу.</string>
+    <string name="setupwizard_pairing_ws_warning">Для сопряжения нужно подключение WebSocket к Nightscout. Вернитесь на предыдущий шаг и включите его.</string>
+    <string name="setupwizard_pairing_status_master">Сопряжённых клиентов: %1$d</string>
+    <string name="setupwizard_pairing_status_master_none">Пока нет сопряжённых клиентов</string>
+    <string name="setupwizard_pairing_status_client_paired">Установлено сопряжение с основным устройством</string>
+    <string name="setupwizard_pairing_status_client_not_paired">Сопряжение ещё не выполнено</string>
 </resources>

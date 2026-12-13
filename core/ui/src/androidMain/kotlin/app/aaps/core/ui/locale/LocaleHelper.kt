@@ -14,9 +14,9 @@ object LocaleHelper {
 
     private fun selectedLanguage(context: Context): String =
         // do not use the key name "language" from :core:keys here, to avoid a module dependency
-        if (defaultSharedPreferences(context).getBoolean("simple_mode", true)) "default"
-        else defaultSharedPreferences(context).getString("language", "default")
-            ?: "default"
+        if (defaultSharedPreferences(context).getBoolean("simple_mode", true)) "ru"
+        else defaultSharedPreferences(context).getString("language", "ru")
+            ?: "ru"
     // injection not possible because of use in attachBaseContext
     //preferences.get(R.string.key_language, Locale.getDefault().language)
 
@@ -33,7 +33,9 @@ object LocaleHelper {
 
     fun currentLocale(context: Context): Locale {
         val language = selectedLanguage(context)
-        if (language == "default") return Locale.getDefault()
+        if (language == "default") return context.resources.configuration.locales[0]
+
+        if (language == "ru") return Locale.forLanguageTag("ru-RU")
 
         return if (language.contains("_")) {
             // language with country like pt_BR defined in arrays.xml

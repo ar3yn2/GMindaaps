@@ -36,7 +36,7 @@ fun AiChatScreen(onBackClick: () -> Unit) {
     val uiState by viewModel.uiState.collectAsState()
     
     // Collect profile-related state from config store
-    var profileName by remember { mutableStateOf("Default") }
+    var profileName by remember { mutableStateOf("По умолчанию") }
     var autoApproveEnabled by remember { mutableStateOf(true) }
     var switchInterval by remember { mutableStateOf(60) }
 
@@ -52,7 +52,7 @@ fun AiChatScreen(onBackClick: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("AI Assistant") },
+                title = { Text("ИИ-помощник") },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
@@ -99,7 +99,7 @@ fun AiChatScreen(onBackClick: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Сбросить настройки AI")
+                    Text("Сбросить настройки ИИ")
                 }
 
                 // Row 3: Profile management card centered
@@ -187,7 +187,7 @@ fun AiChatScreen(onBackClick: () -> Unit) {
             item { 
                 val state = uiState
                 when (state) {
-                    is AiChatUiState.Idle -> ConnectionStatusBar(true, "AI Assistant готов к работе")
+                    is AiChatUiState.Idle -> ConnectionStatusBar(true, "ИИ-помощник готов к работе")
                     is AiChatUiState.CheckingConnection -> CheckingIndicatorCard("Проверка соединения...")
                     is AiChatUiState.ConnectionResult -> ConnectionStatusBar(state.connected, state.message)
                     is AiChatUiState.AnalysisResult -> AnalysisResultCard(
@@ -339,8 +339,8 @@ private fun formatTimerText(timer: AiChatUiState.TimerInfo): String {
             if (hasChanges) {
                 Spacer(modifier = Modifier.height(8.dp))
                 val changesText = buildString { 
-                    if (state.isfChangePercent != null) append("ISF: ${String.format("%.1f", state.isfChangePercent)}%") 
-                    if (state.basalChangePercent != null) { if (this.isNotEmpty()) append(", "); append("Basal: ${String.format("%.1f", state.basalChangePercent)}%") } 
+                    if (state.isfChangePercent != null) append("ФЧИ: ${String.format("%.1f", state.isfChangePercent)}%")
+                    if (state.basalChangePercent != null) { if (this.isNotEmpty()) append(", "); append("Базальная скорость: ${String.format("%.1f", state.basalChangePercent)}%") }
                 }
                 Text("Обнаружены изменения:", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.primary)
                 
@@ -362,8 +362,8 @@ private fun formatTimerText(timer: AiChatUiState.TimerInfo): String {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) { 
         Column(modifier = Modifier.padding(12.dp)) { 
             Text("Рекомендация", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-            val isfStr = if (state.isfChangePercent != 0f) "ISF: ${String.format("%.1f", state.isfChangePercent)}%" else ""
-            val basalStr = if (state.basalChangePercent != 0f) "Basal: ${String.format("%.1f", state.basalChangePercent)}%" else ""
+            val isfStr = if (state.isfChangePercent != 0f) "ФЧИ: ${String.format("%.1f", state.isfChangePercent)}%" else ""
+            val basalStr = if (state.basalChangePercent != 0f) "Базальная скорость: ${String.format("%.1f", state.basalChangePercent)}%" else ""
             val displayText = listOf(isfStr, basalStr).filter { it.isNotEmpty() }.joinToString(", ")
             Text(displayText.ifBlank { "Профиль в целевом диапазоне" }, style = MaterialTheme.typography.bodyMedium, color = if (displayText.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary)
             if (state.reason.isNotEmpty() && state.reason != "No change needed") { 

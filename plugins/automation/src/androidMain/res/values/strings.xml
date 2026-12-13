@@ -173,4 +173,7 @@
     <string name="permission_location_description">Needed for location-based automation triggers and WiFi network identification</string>
     <string name="permission_background_location_description">Needed for automation triggers to work when the app is in the background</string>
 
+    <string name="automation_connector">Connector</string>
+    <string name="map_current_location">Current Location</string>
+    <string name="map_selected_location">Selected Location</string>
 </resources>

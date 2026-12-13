@@ -13,15 +13,15 @@
     <string name="secago">%1$d сек назад</string>
     <string name="min_plus">(+%1$d мин)</string>
     <string name="sec_plus">(+%1$d сек)</string>
-    <string name="minago_long">%1$d минут назад</string>
-    <string name="hoursago">%1$.1fч назад</string>
-    <string name="days_ago">%1$s дн назад</string>
-    <string name="days_ago_round">%1$s дн назад</string>
+    <string name="minago_long">%1$d мин назад</string>
+    <string name="hoursago">%1$.1f ч назад</string>
+    <string name="days_ago">%1$.1f дн. назад</string>
+    <string name="days_ago_round">%1$.0f дн. назад</string>
     <plurals name="plurals_day_hour_ago">
-        <item quantity="one">%1$s день %2$s час назад</item>
-        <item quantity="few">%1$s дня %2$s часа назад</item>
-        <item quantity="many">%1$s дней %2$s часов назад</item>
-        <item quantity="other">%1$s дней %2$s часов назад</item>
+        <item quantity="one">%1$s день %2$s ч назад</item>
+        <item quantity="few">%1$s дня %2$s ч назад</item>
+        <item quantity="many">%1$s дней %2$s ч назад</item>
+        <item quantity="other">%1$s дней %2$s ч назад</item>
     </plurals>
     <plurals name="plurals_hour_ago">
         <item quantity="one">%1$s час назад</item>
@@ -30,7 +30,7 @@
         <item quantity="other">%1$s часов назад</item>
     </plurals>
     <plurals name="plurals_minute_ago">
-        <item quantity="one">только что</item>
+        <item quantity="one">%1$s минуту назад</item>
         <item quantity="few">%1$s минуты назад</item>
         <item quantity="many">%1$s минут назад</item>
         <item quantity="other">%1$s минут назад</item>
@@ -89,7 +89,7 @@
     <string name="pref_show_bg">Отображать ГК</string>
     <string name="pref_show_bgi">Отображать BGI (ГКИ)</string>
     <string name="pref_show_direction_arrow">Отображать стрелку тренда</string>
-    <string name="pref_show_ago">Отображать историю</string>
+    <string name="pref_show_ago">Время с последнего измерения</string>
     <string name="pref_show_week_number">Показывать номер недели</string>
     <string name="pref_show_date">Показать дату</string>
     <string name="pref_show_seconds">Показывать секунды</string>
@@ -112,7 +112,7 @@
     <string name="ultra_rapid_oref">Фиасп</string>
     <string name="fast_acting_insulin_comment">Новорапид, Новолог, Хумалог</string>
     <string name="ultra_fast_acting_insulin_comment">Фиасп</string>
-    <string name="insulin_peak_time">Время пика [min]</string>
+    <string name="insulin_peak_time">Время пика [мин]</string>
     <!-- Concentration -->
     <string name="u10">10 ед</string>
     <string name="u40">40 ед</string>
@@ -147,4 +147,18 @@
     <string name="bolus_recorded_only">Болюс будет только записан (без подачи помпой)</string>
     <string name="advisoralarm">Напомнить о еде</string>
     <string name="format_insulin_units">%1$.2f ед</string>
+    <string name="pref_show_complication1">Показывать поле циферблата 1</string>
+    <string name="pref_show_complication2">Показывать поле циферблата 2</string>
+    <string name="pref_show_complication3">Показывать поле циферблата 3</string>
+    <string name="pref_show_complication4">Показывать поле циферблата 4</string>
+    <string name="pref_show_complication5">Показывать поле циферблата 5</string>
+    <string name="profile_isf_units_mgdl">мг/дл/Ед</string>
+    <string name="profile_isf_units_mmol">ммоль/л/Ед</string>
+    <string name="confirmation_line">%1$s: %2$s</string>
+    <string name="mins">%1$d мин</string>
+    <string name="profile_low_target">Нижняя граница цели профиля</string>
+    <string name="slowabsorptiondetected_plain">Внимание! В течение %1$d%% времени отмечалось медленное усвоение углеводов. Перепроверьте расчёт. Возможна переоценка активных углеводов (COB) и введение лишнего инсулина!</string>
+    <string name="wizard_ecarbs">Растянутые углеводы %1$d г за %2$d ч (+%3$d мин)</string>
+    <string name="plugin_start_failed">Модуль %1$s не запустился и может не работать. Перезапустите AAPS.</string>
+    <string name="plugin_work_failed">Из-за ошибки часть функций модуля %1$s остановлена. Перезапустите AAPS.</string>
 </resources>

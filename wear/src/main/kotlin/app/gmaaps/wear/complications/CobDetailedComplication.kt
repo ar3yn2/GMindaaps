@@ -6,6 +6,7 @@ import androidx.wear.watchface.complications.data.ComplicationType
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.wear.R
 
 /**
  * COB Detailed Complication
@@ -31,7 +32,7 @@ class CobDetailedComplication : ModernBaseComplicationProviderService() {
                 val cob = displayFormat.detailedCob(status, 0)
                 val builder = ShortTextComplicationData.Builder(
                     text = PlainComplicationText.Builder(text = cob.first).build(),
-                    contentDescription = PlainComplicationText.Builder(text = "COB ${cob.first}").build()
+                    contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_cob, cob.first)).build()
                 )
                     .setTapAction(complicationPendingIntent)
                 if (cob.second.isNotEmpty()) {

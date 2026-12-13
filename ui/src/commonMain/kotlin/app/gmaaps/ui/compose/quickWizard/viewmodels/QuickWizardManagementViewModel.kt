@@ -121,7 +121,7 @@ class QuickWizardManagementViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load QuickWizard entries", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to load entries", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_entries), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -324,14 +324,14 @@ class QuickWizardManagementViewModel(
                 when (mode) {
                     QuickWizardMode.WIZARD, QuickWizardMode.CARBS -> {
                         if (currentState.editorCarbs <= 0 && (!currentState.editorUseEcarbs || currentState.editorCarbs2 <= 0)) {
-                            rxBus.send(EventShowSnackbar("Carbs must be greater than 0", EventShowSnackbar.Type.Error))
+                            rxBus.send(EventShowSnackbar(rh.gs(CoreUiStrings.carbs_positive), EventShowSnackbar.Type.Error))
                             return@launch
                         }
                     }
 
                     QuickWizardMode.INSULIN                       -> {
                         if (currentState.editorInsulin <= 0.0) {
-                            rxBus.send(EventShowSnackbar("Insulin must be greater than 0", EventShowSnackbar.Type.Error))
+                            rxBus.send(EventShowSnackbar(rh.gs(CoreUiStrings.insulin_positive), EventShowSnackbar.Type.Error))
                             return@launch
                         }
                     }
@@ -384,7 +384,7 @@ class QuickWizardManagementViewModel(
                 }
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to save QuickWizard entry", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to save entry", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_save_entry), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -406,7 +406,7 @@ class QuickWizardManagementViewModel(
                 _sideEffect.emit(SideEffect.ScrollToEntry(newIndex))
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to add QuickWizard entry", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to add entry", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_add_entry), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -440,7 +440,7 @@ class QuickWizardManagementViewModel(
                 _sideEffect.emit(SideEffect.ScrollToEntry(newIndex))
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to clone QuickWizard entry", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to clone entry", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_clone_entry), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -459,7 +459,7 @@ class QuickWizardManagementViewModel(
                 rxBus.send(EventQuickWizardChange())
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete QuickWizard entry", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to delete entry", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_entry), EventShowSnackbar.Type.Error))
             }
         }
     }

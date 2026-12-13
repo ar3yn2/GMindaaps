@@ -122,6 +122,8 @@ kotlin {
             dependencies {
                 api(project.dependencies.platform(libs.androidx.compose.bom))
                 implementation(libs.androidx.activity.compose)
+                implementation(libs.com.google.zxing.core)
+                implementation("org.tensorflow:tensorflow-lite:2.16.1")
                 api(libs.androidx.compose.runtime)
                 api(libs.androidx.lifecycle.runtime.compose)
                 api(libs.androidx.ui.tooling.preview)

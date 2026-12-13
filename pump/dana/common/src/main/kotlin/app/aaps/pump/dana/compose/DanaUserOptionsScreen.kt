@@ -240,7 +240,7 @@ internal fun DanaUserOptionsContent(
                         valueRange = 10.0..50.0,
                         step = 10.0,
                         formatAsInt = true,
-                        unitLabel = TextRef.Literal("U"),
+                        unitLabel = TextRef.AndroidRes(CoreUiR.string.units_insulin),
                         modifier = itemModifier
                     )
                 }

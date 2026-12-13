@@ -87,7 +87,7 @@ class CareportalViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load therapy events", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading therapy events", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_therapy_events), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -192,7 +192,7 @@ class CareportalViewModel(
                 loadData()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete therapy events", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting therapy events", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_therapy_events), EventShowSnackbar.Type.Error))
             }
         }
     }

@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import app.gmaaps.ComposeMainActivity
+import app.gmaaps.R
 import app.gmaaps.core.data.model.TE
 import app.gmaaps.core.data.ue.Action
 import app.gmaaps.core.data.ue.Sources
@@ -123,7 +124,7 @@ class UiInteractionImpl(
         alarmNotificationManager.postFullScreenAlarm(status = status, title = title, sound = sound)
         // Toast must be created on the main thread (we are — runAlarm guards above).
         runCatching {
-            Toast.makeText(context, "ALARM: $title — $status", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.getString(R.string.alarm_fallback_message, title, status), Toast.LENGTH_LONG).show()
         }.onFailure {
             aapsLogger.error(LTag.CORE, "runAlarm: Toast fallback also failed; alarm not user-visible", it)
         }

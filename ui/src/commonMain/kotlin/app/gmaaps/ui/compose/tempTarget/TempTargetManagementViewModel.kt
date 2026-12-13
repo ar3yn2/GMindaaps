@@ -186,7 +186,7 @@ class TempTargetManagementViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load temp target presets", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to load presets", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_presets), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -394,7 +394,7 @@ class TempTargetManagementViewModel(
         } catch (e: Exception) {
             aapsLogger.error(LTag.UI, "Failed to persist reordered temp target presets", e)
             _reorderOrder.value = null
-            rxBus.send(EventShowSnackbar(e.message ?: "Failed to save presets", EventShowSnackbar.Type.Error))
+            rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_save_presets), EventShowSnackbar.Type.Error))
             null
         }
     }
@@ -681,7 +681,7 @@ class TempTargetManagementViewModel(
 
                 val newPreset = TTPreset(
                     id = Uuid.random().toString(),
-                    name = "New Preset",
+                    name = rh.gs(CoreUiStrings.new_preset_name),
                     reason = TT.Reason.CUSTOM,
                     targetValue = defaultTargetMgdl, // Always store in mg/dL
                     duration = 60L * 60L * 1000L, // 60 minutes

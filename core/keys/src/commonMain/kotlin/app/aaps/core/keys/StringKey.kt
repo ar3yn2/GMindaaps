@@ -17,12 +17,6 @@ enum class StringKey(
     override val summary: TextRef? = null,
     override val preferenceType: PreferenceType = PreferenceType.TEXT_FIELD,
     private val entriesRefs: Map<String, TextRef> = emptyMap(),
-    /**
-     * Entry labels that are not a resource in this module. Only the units preference needs this:
-     * "mg/dL" and "mmol/L" read the same in every language, and the `units_*` strings themselves
-     * now live in `:core:ui`, which this module cannot depend on.
-     */
-    private val entriesLiterals: Map<String, String> = emptyMap(),
     override val defaultedBySM: Boolean = false,
     override val dependency: BooleanPreferenceKey? = null,
     override val isPassword: Boolean = false,
@@ -39,15 +33,15 @@ enum class StringKey(
         defaultValue = "mg/dl",
         title = KeysStrings.pref_title_units,
         preferenceType = PreferenceType.LIST,
-        entriesLiterals = mapOf(
-            "mg/dl" to "mg/dL",
-            "mmol" to "mmol/L"
+        entriesRefs = mapOf(
+            "mg/dl" to KeysStrings.pref_units_mgdl,
+            "mmol" to KeysStrings.pref_units_mmol
         ),
         sync = SyncSpec(SyncChannel.Cold, SyncDirection.Bidirectional)
     ),
     GeneralLanguage(
         key = "language",
-        defaultValue = "default",
+        defaultValue = "ru",
         title = KeysStrings.pref_title_language,
         preferenceType = PreferenceType.LIST,
         entriesRefs = mapOf(
@@ -230,6 +224,6 @@ enum class StringKey(
     ;
 
     override val entries: Map<String, TextRef> =
-        entriesRefs + entriesLiterals.mapValues { TextRef.Literal(it.value) }
+        entriesRefs
 }
 

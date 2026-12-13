@@ -16,7 +16,7 @@
 
     <permission
         android:name="app.gmaaps.weardata.permission"
-        android:label="AAPS WEAR DATA"
+        android:label="@string/wear_data_label"
         android:protectionLevel="signature" />
 
     <application>
@@ -65,7 +65,7 @@
         <activity
             android:name=".openhumans.ui.OHLoginActivity"
             android:exported="true"
-            android:label="Setup Open Humans"
+            android:label="@string/open_humans_setup_label"
             android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

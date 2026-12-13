@@ -32,8 +32,8 @@
     <string name="equil_change_content">Отсоедините помпу от базы.</string>
     <string name="equil_unpair_alert">Вы уверены, что вы хотите отказаться от контроля над %1$s?</string>
     <string name="equil_record_basal">Базальная скорость%1$s ед/ч</string>
-    <string name="equil_record_basal_temp">Временная базальная скорость%1$sU/H</string>
-    <string name="equil_record_bolus">Bolus%1$s ед</string>
+    <string name="equil_record_basal_temp">Временная базальная скорость: %1$s ед/ч</string>
+    <string name="equil_record_bolus">Болюс %1$s ед.</string>
     <string name="equil_error_set_temp_basal_failed_validation">Продолжительность TBR должна быть больше нуля и кратной %1$s минутам.</string>
     <string name="equil_not_enough_insulin">В резервуаре недостаточно инсулина</string>
     <string name="equil_low_battery">Низкий заряд батареи</string>
@@ -125,4 +125,10 @@
     <string name="equil_pump_updated">Помпа обновлена</string>
     <string name="equil_replace_reservoir">Резервуар пуст. Замените резервуар</string>
     <string name="equil_removed_anyway">Ошибка при выполнении команды Разъединить. Помпа будет удалена в любом случае. Пароль, установленный при сопряжении, не удаляется из помпы.</string>
+    <string name="equil_name">Equil</string>
+    <string name="equil_title_assemble">Собрать помпу</string>
+    <string name="equil_title_serial">Создать пару с устройством</string>
+    <string name="equil_basal_exceeds_max">Базальная скорость профиля %1$s Ед/ч превышает максимум помпы %2$s Ед/ч. Увеличьте максимальную базальную скорость в настройках и подключите помпу заново.</string>
+    <string name="equil_password_tips">При желании задайте пароль сопряжения с помпой Equil v5.3. Запомните его, он также потребуется для разрыва пары. Пароль должен состоять из 4 символов из набора ABCDEF0123456789.</string>
+    <string name="equil_pair_password_title">Введите пароль для %1$s</string>
 </resources>

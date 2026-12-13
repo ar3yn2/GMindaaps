@@ -85,7 +85,7 @@ class ExtendedBolusViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load extended boluses", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading extended boluses", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_extended_boluses), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -189,7 +189,7 @@ class ExtendedBolusViewModel(
                 loadData()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete extended boluses", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting extended boluses", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_extended_boluses), EventShowSnackbar.Type.Error))
             }
         }
     }

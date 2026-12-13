@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Calibration management screen -->
+    <string name="no_calibration_name">Без калибровки</string>
+    <string name="description_no_calibration">Показания сенсора используются без дополнительной коррекции. Подходит для точного сенсора с заводской калибровкой.</string>
+    <string name="linear_calibration_name">Линейная калибровка</string>
+    <string name="description_linear_calibration">Наклон и смещение рассчитываются отдельно для каждого сенсора по измерениям крови из пальца. Поздние измерения имеют больший вес. Коррекция действует с начала текущего сеанса сенсора за исключением первых 2 часов прогрева.</string>
+    <string name="sensor_change_detected_text">Возможная замена сенсора в %1$s. Отметить новый сенсор?</string>
+    <string name="sensor_change_detected_action">Отметить замену сенсора</string>
+    <string name="cal_status_no_session">Для включения калибровки запишите замену сенсора.</string>
+    <string name="cal_status_warmup">Прогрев сенсора. Калибровка станет активна после %1$s.</string>
+    <string name="cal_status_need_more_entries">Нужно не менее двух измерений из пальца. Сейчас записано: %1$d.</string>
+    <string name="cal_status_unsafe_fit">Расчёт за безопасными пределами. Калибровка не применена.</string>
+    <string name="cal_status_applied">Калибровка применена.</string>
+    <string name="cal_status_applied_offset_only">Скорректировано только смещение. Диапазон показаний слишком узок для расчёта наклона.</string>
+    <string name="cal_status_applied_slope_clamped">Калибровка применена. Наклон ограничен безопасным диапазоном. Добавьте измерения для уточнения.</string>
+    <string name="cal_slope_offset">Наклон %1$.2f, коррекция в середине диапазона %2$s</string>
+    <string name="cal_session_started">Начало сеанса: %1$s</string>
+    <string name="cal_mark_sensor_change_now">Записать замену сенсора</string>
+    <string name="cal_add_calibration">Добавить калибровку</string>
+    <string name="cal_entries_header">Измерения из пальца (%1$d)</string>
+    <string name="cal_no_entries">Измерений из пальца пока нет.</string>
+    <string name="cal_entry_pair">Из пальца %1$s → сенсор %2$s (Δ %3$s)</string>
+    <string name="cal_remove_entry_title">Удалить запись?</string>
+    <string name="cal_remove_entry_message">Запись будет признана недействительной. Параметры калибровки будут пересчитаны.</string>
+    <string name="cal_chart_entry_readout">Запись %1$d/%2$d · %3$s · сенсор %4$s → глюкоза крови %5$s</string>
 </resources>

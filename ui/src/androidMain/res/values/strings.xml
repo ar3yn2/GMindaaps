@@ -337,4 +337,30 @@
     <string name="cal_precheck_delta_too_high">Glucose is changing too fast (Δ %1$s %3$s per 5 min, limit %2$s). Wait for stability.</string>
     <string name="cal_precheck_mark_sensor_change">Mark sensor change</string>
 
+    <string name="product_carbs">Carbs per portion: %1$d g</string>
+    <string name="product_scan">Camera · Calories and carbs</string>
+    <string name="product_energy">kcal per 100 g or 100 ml (optional)</string>
+    <string name="product_kcal">Portion: %1$d kcal</string>
+    <string name="product_instructions">Center one food in the frame or photograph a whole barcode. Food photos stay on this device. Only barcode numbers go to Open Food Facts. You can also enter values manually.</string>
+    <string name="product_camera">Scan barcode</string>
+    <string name="product_error">Could not read the barcode. Try again or enter values manually.</string>
+    <string name="product_missing">No carbohydrate data found. Enter the label values.</string>
+    <string name="product_network">Open Food Facts unavailable. Enter the label values.</string>
+    <string name="product_verify">Check the product and values against the label. Use g or ml to match the label.</string>
+    <string name="product_density">Carbs (g) per 100 g or 100 ml</string>
+    <string name="product_portion">Portion (g or ml)</string>
+    <string name="product_invalid">Enter 0–100 g of carbs and a positive portion.</string>
+    <string name="product_limit">Outside calculator range (1–%1$d g)</string>
+    <string name="product_apply">Set carbs to %1$d g</string>
+    <string name="product_title">Calories and carbs</string>
+    <string name="food_camera">Photograph food</string>
+    <string name="food_error">Could not process the food photo. Retry or enter values manually.</string>
+    <string name="food_unknown">No reliable match. Center one food, try a barcode or enter values manually.</string>
+    <string name="food_verify">Does the food match? USDA values are estimates for raw produce or one specific recipe.</string>
+    <string name="food_confirm">Use %1$s</string>
+    <string name="food_reject">Different food · Enter manually</string>
+    <string name="food_portion_hint">USDA estimate, including fiber. Check the recipe and values. Enter the edible weight in grams.</string>
+    <string name="food_density">Carbs per 100 g (g)</string>
+    <string name="food_energy">kcal per 100 g (optional)</string>
+    <string name="food_portion">Portion weight (g)</string>
 </resources>

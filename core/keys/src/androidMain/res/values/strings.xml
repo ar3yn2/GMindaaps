@@ -457,4 +457,8 @@
     <string name="pref_title_ai_use_hours_mode">Use hours mode</string>
     <string name="pref_summary_ai_use_hours_mode">Enable for testing - analyze by hours instead of days. Keep ON for test, turn OFF to use day-based analysis.</string>
     <string name="pref_title_ai_analysis_hours">Analysis period (hours)</string>
+    <string name="pref_title_oled">OLED Dark Mode</string>
+    <string name="pref_summary_oled">Use true black backgrounds on OLED displays</string>
+    <string name="pref_units_mgdl">mg/dL</string>
+    <string name="pref_units_mmol">mmol/L</string>
 </resources>

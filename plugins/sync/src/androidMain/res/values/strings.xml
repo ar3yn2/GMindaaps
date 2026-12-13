@@ -276,4 +276,6 @@
     <string name="permission_sms_title">SMS</string>
     <string name="permission_sms_description">Application needs SMS permission for remote control via text messages</string>
 
+    <string name="wear_data_label">AAPS WEAR DATA</string>
+    <string name="open_humans_setup_label">Setup Open Humans</string>
 </resources>

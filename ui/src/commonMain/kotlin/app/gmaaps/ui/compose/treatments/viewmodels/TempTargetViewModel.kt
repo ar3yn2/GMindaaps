@@ -90,7 +90,7 @@ class TempTargetViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load temp targets", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading temp targets", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_temp_targets), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -201,7 +201,7 @@ class TempTargetViewModel(
                 loadData()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete temp targets", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting temp targets", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_temp_targets), EventShowSnackbar.Type.Error))
             }
         }
     }

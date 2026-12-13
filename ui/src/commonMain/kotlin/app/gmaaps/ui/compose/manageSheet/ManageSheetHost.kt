@@ -8,6 +8,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.gmaaps.core.interfaces.navigation.ElementType
+import app.gmaaps.core.ui.CoreUiStrings
+import app.gmaaps.core.ui.compose.stringResource
 import app.gmaaps.core.ui.compose.dialogs.ElementConfirmationDialog
 import app.gmaaps.core.ui.compose.navigation.NavigationRequest
 
@@ -34,11 +36,13 @@ fun ManageSheetHost(
     // ShowConfirmation side effect. Held at host level so it survives the sheet dismissing.
     var confirmation by remember { mutableStateOf<ManageViewModel.SideEffect.ShowConfirmation?>(null) }
 
-    LaunchedEffect(Unit) {
+    val bolusError = stringResource(CoreUiStrings.extended_bolus_delivery_error)
+    val basalError = stringResource(CoreUiStrings.temp_basal_delivery_error)
+    LaunchedEffect(bolusError, basalError) {
         manageViewModel.sideEffect.collect { effect ->
             when (effect) {
                 is ManageViewModel.SideEffect.ShowConfirmation -> confirmation = effect
-                is ManageViewModel.SideEffect.ShowError        -> onActionsError(effect.comment, effect.elementType.deliveryErrorTitle())
+                is ManageViewModel.SideEffect.ShowError        -> onActionsError(effect.comment, if (effect.elementType == ElementType.EXTENDED_BOLUS) bolusError else basalError)
             }
         }
     }
@@ -92,12 +96,6 @@ fun ManageSheetHost(
             }
         )
     }
-}
-
-/** Alarm title for a failed cancel relay, by action — mirrors the previous per-button titles. */
-private fun ElementType.deliveryErrorTitle(): String = when (this) {
-    ElementType.EXTENDED_BOLUS -> "Extended bolus delivery error"
-    else                       -> "Temp basal delivery error"
 }
 
 /** Handle returned by [ManageSheetHost] to trigger the sheet from outside. */

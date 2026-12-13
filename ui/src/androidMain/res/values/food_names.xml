@@ -1,0 +1,32 @@
+<resources>
+    <string name="food_ice_cream">Vanilla ice cream</string>
+    <string name="food_french_loaf">French bread</string>
+    <string name="food_bagel">Plain bagel</string>
+    <string name="food_pretzel">Soft pretzel</string>
+    <string name="food_cheeseburger">Plain cheeseburger</string>
+    <string name="food_mashed_potato">Mashed potatoes with milk and butter</string>
+    <string name="food_head_cabbage">Cabbage</string>
+    <string name="food_broccoli">Broccoli</string>
+    <string name="food_cauliflower">Cauliflower</string>
+    <string name="food_zucchini">Zucchini</string>
+    <string name="food_spaghetti_squash">Spaghetti squash</string>
+    <string name="food_acorn_squash">Acorn squash</string>
+    <string name="food_butternut_squash">Butternut squash</string>
+    <string name="food_cucumber">Unpeeled cucumber</string>
+    <string name="food_artichoke">Artichoke</string>
+    <string name="food_bell_pepper">Red bell pepper</string>
+    <string name="food_mushroom">White mushrooms</string>
+    <string name="food_granny_smith">Granny Smith apple with skin</string>
+    <string name="food_strawberry">Strawberry</string>
+    <string name="food_orange">Orange</string>
+    <string name="food_lemon">Lemon without peel</string>
+    <string name="food_fig">Fresh fig</string>
+    <string name="food_pineapple">Pineapple</string>
+    <string name="food_banana">Banana</string>
+    <string name="food_jackfruit">Jackfruit</string>
+    <string name="food_custard_apple">Custard apple</string>
+    <string name="food_pomegranate">Pomegranate</string>
+    <string name="food_pizza">Regular crust cheese pizza</string>
+    <string name="food_burrito">Bean burrito</string>
+    <string name="food_corn">Sweet corn</string>
+</resources>

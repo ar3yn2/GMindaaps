@@ -2,7 +2,7 @@
 
 import androidx.test.core.app.ApplicationProvider
 import app.gmaaps.core.interfaces.utils.fabric.FabricPrivacy
-import app.gmaaps.core.keys.BooleanKey
+import app.gmaaps.core.keys.StringKey
 import app.gmaaps.core.keys.interfaces.Preferences
 import app.gmaaps.core.keys.interfaces.TextRef
 import app.gmaaps.core.ui.CoreUiStrings
@@ -41,11 +41,16 @@ internal class ResourceHelperImplNamedRefTest {
     @Before
     fun setUp() {
         MockitoAnnotations.openMocks(this)
-        whenever(preferences.observe(BooleanKey.GeneralSimpleMode)).thenReturn(MutableStateFlow(true))
+        whenever(preferences.observe(StringKey.GeneralLanguage)).thenReturn(MutableStateFlow(StringKey.GeneralLanguage.defaultValue))
         sut = ResourceHelperImpl(ApplicationProvider.getApplicationContext(), fabricPrivacy, preferences)
         // The `coreUi` and `implementation` owners are registered by start(), not by the constructor -
         // they moved so the Application controls when it happens and Metro can own this class.
         sut.start()
+    }
+
+    @Test
+    fun `a fresh install resolves Russian strings in the application context`() {
+        assertThat(sut.gs(CoreUiStrings.reset)).isEqualTo("Сбросить")
     }
 
     @Test

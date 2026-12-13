@@ -1,5 +1,6 @@
 ﻿package app.gmaaps
 
+import app.gmaaps.core.ui.CoreUiStrings
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -535,7 +536,7 @@ class ComposeMainActivity : MetroAppCompatActivity() {
                             try {
                                 accessTree?.launch(null)
                             } catch (_: Exception) {
-                                maintenanceViewModel.emitError("Unable to launch activity. This is an Android issue")
+                                maintenanceViewModel.emitError(rh.gs(CoreUiStrings.error_launch_activity))
                             }
                         },
                         onLaunchBrowser = { url ->
@@ -545,7 +546,7 @@ class ComposeMainActivity : MetroAppCompatActivity() {
                                     .build()
                                 customTabsIntent.launchUrl(this@ComposeMainActivity, url.toUri())
                             } catch (_: Exception) {
-                                maintenanceViewModel.emitError("Unable to open browser")
+                                maintenanceViewModel.emitError(rh.gs(CoreUiStrings.error_open_browser))
                             }
                         },
                         onBringToForeground = {

@@ -7,7 +7,7 @@ import app.gmaaps.core.interfaces.notifications.NotificationManager
 import app.gmaaps.core.interfaces.plugin.PluginBase
 import app.gmaaps.core.interfaces.plugin.PluginDescription
 import app.gmaaps.core.keys.interfaces.Preferences
-import app.gmaaps.core.keys.interfaces.TextRef
+import app.gmaaps.core.keys.KeysStrings
 import app.gmaaps.profile.ai.*
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
@@ -51,8 +51,8 @@ object AiProfileBindings {
     ): PluginBase = AiProfilePlugin(
         pluginDescription = PluginDescription().apply {
             mainType = PluginType.GENERAL
-            pluginName = TextRef.Literal("AI Profile Analyzer")
-            description = TextRef.Literal("Analyzes glucose profile and recommends ISF/basal adjustments based on spike patterns")
+            pluginName = KeysStrings.pref_title_ai_profile_enabled
+            description = KeysStrings.pref_summary_ai_profile_enabled
         },
         aapsLogger = aapsLogger,
         rh = rh,

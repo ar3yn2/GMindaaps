@@ -40,4 +40,8 @@
     <string name="cancel_temp_basal_result_is_uncertain">Результат отмены временного базала неясен</string>
     <string name="unconfirmed_resumedelivery_command_please_refresh_pod_status">Неподтвержденная команда возобновления болюса. Обновите статус pod</string>
     <string name="cancelling_temp_basal_might_have_failed">Установка врем базала могла иметь сбой. Если врем базал запущен ранее, он возможно отменен. Вручную обновите статус Pod из вкладки Omnipod.</string>
+    <string name="omnipod_common_history_bolus_value_labeled">%1$s (%2$s)</string>
+    <string name="omnipod_common_bolus_type_smb">SMB</string>
+    <string name="omnipod_common_bolus_type_basal_correction">Коррекция базальной подачи</string>
+    <string name="omnipod_common_bolus_type_priming">Заполнение</string>
 </resources>

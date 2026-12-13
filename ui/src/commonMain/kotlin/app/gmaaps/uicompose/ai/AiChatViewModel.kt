@@ -125,7 +125,7 @@ class AiChatViewModel(
                 
                 val pers = persistence
                 if (pers == null) {
-                    _uiState.value = AiChatUiState.AnalysisResult(false, "Persistence not available", null)
+                    _uiState.value = AiChatUiState.AnalysisResult(false, "Хранилище недоступно", null)
                     return@launch
                 }
 
@@ -138,32 +138,32 @@ class AiChatViewModel(
                     try {
                         val rec = aiApiClient.generateRecommendation(config, agg, anom)
                         if (rec != null && !rec.isNoChange()) {
-                            _uiState.value = AiChatUiState.AnalysisResult(true, "AI: izmeneniya", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat(), 1, rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence)
-                            _uiState.value = AiChatUiState.Recommendation(rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence, "AI: ")
+                            _uiState.value = AiChatUiState.AnalysisResult(true, "ИИ предлагает изменения", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat(), 1, rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence)
+                            _uiState.value = AiChatUiState.Recommendation(rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence, "Анализ ИИ")
                         } else { 
-                            _uiState.value = AiChatUiState.AnalysisResult(true, "AI: v norme", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat()) 
+                            _uiState.value = AiChatUiState.AnalysisResult(true, "По оценке ИИ всё в норме", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat())
                         }
-                    } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "AI error: ${e.message}", null) }
+                    } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Ошибка ИИ: ${e.message}", null) }
                 } else {
                     try {
                         val rec = aiApiClient.generateRecommendation(config, agg, anom)
                         if (rec != null && !rec.isNoChange()) {
-                            _uiState.value = AiChatUiState.AnalysisResult(true, "AI: izmeneniya", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat(), 1, rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence)
-                            _uiState.value = AiChatUiState.Recommendation(rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence, "AI: ")
+                            _uiState.value = AiChatUiState.AnalysisResult(true, "ИИ предлагает изменения", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat(), 1, rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence)
+                            _uiState.value = AiChatUiState.Recommendation(rec.isfShiftPercent, rec.basalShiftPercent, rec.confidence, "Анализ ИИ")
                         } else { 
-                            _uiState.value = AiChatUiState.AnalysisResult(true, "AI: v norme", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat()) 
+                            _uiState.value = AiChatUiState.AnalysisResult(true, "По оценке ИИ всё в норме", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat())
                         }
-                    } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Local error: ${e.message}", null) }
+                    } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Ошибка локального анализа: ${e.message}", null) }
                 }
 
                 val hRec = LocalHeuristicFallback().analyze(agg, anom, config)
                 if (hRec != null && !hRec.isNoChange()) {
-                    _uiState.value = AiChatUiState.AnalysisResult(true, "Lok: izmeneniya", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat(), 1, hRec.isfShiftPercent, hRec.basalShiftPercent, hRec.confidence ?: 0.85f)
-                    _uiState.value = AiChatUiState.Recommendation(hRec.isfShiftPercent, hRec.basalShiftPercent, hRec.confidence ?: 0.85f, "Lok: ")
+                    _uiState.value = AiChatUiState.AnalysisResult(true, "Локальный анализ предлагает изменения", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat(), 1, hRec.isfShiftPercent, hRec.basalShiftPercent, hRec.confidence ?: 0.85f)
+                    _uiState.value = AiChatUiState.Recommendation(hRec.isfShiftPercent, hRec.basalShiftPercent, hRec.confidence ?: 0.85f, "Локальный анализ")
                 } else {
-                    _uiState.value = AiChatUiState.AnalysisResult(true, "Lok: v norme", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat())
+                    _uiState.value = AiChatUiState.AnalysisResult(true, "По результатам локального анализа всё в норме", config.analysisDays, agg.avgGlucose, agg.tirPercent.toFloat(), agg.tbrPercent.toFloat(), agg.cvPercent.toFloat())
                 }
-            } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Analyze error", null) }
+            } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Ошибка анализа", null) }
         }
     }
 
@@ -173,8 +173,8 @@ class AiChatViewModel(
         viewModelScope.launch { 
             try { 
                 (pluginBase as? app.gmaaps.profile.ai.AiProfilePlugin)?.applyAndSuppress(cur.isfChangePercent ?: 0f, cur.basalChangePercent ?: 0f, suppressDays)
-                _uiState.value = AiChatUiState.UserAction(true, "Applied - ${suppressDays}d", suppressDays) 
-            } catch (e: Exception) { _uiState.value = AiChatUiState.UserAction(false, "Apply err: ${e.message}") } 
+                _uiState.value = AiChatUiState.UserAction(true, "Применено. Скрыто на ${suppressDays} дн.", suppressDays)
+            } catch (e: Exception) { _uiState.value = AiChatUiState.UserAction(false, "Ошибка применения: ${e.message}") }
         }
     }
 
@@ -183,8 +183,8 @@ class AiChatViewModel(
         viewModelScope.launch { 
             try { 
                 (pluginBase as? app.gmaaps.profile.ai.AiProfilePlugin)?.applyAndSuppress(cur.isfChangePercent ?: 0f, cur.basalChangePercent ?: 0f, 7)
-                _uiState.value = AiChatUiState.UserAction(false, "Rejected - 7d", 7) 
-            } catch (e: Exception) { _uiState.value = AiChatUiState.UserAction(false, "Reject err: ${e.message}") } 
+                _uiState.value = AiChatUiState.UserAction(false, "Отклонено на 7 дней", 7)
+            } catch (e: Exception) { _uiState.value = AiChatUiState.UserAction(false, "Ошибка отклонения: ${e.message}") }
         }
     }
 
@@ -194,11 +194,11 @@ class AiChatViewModel(
                 configStore.resetCache()
                 cachedConfig = null
                 lastManualAnalysisTime = null
-                _uiState.value = AiChatUiState.AnalysisResult(true, "Reset OK", null)
+                _uiState.value = AiChatUiState.AnalysisResult(true, "Настройки сброшены", null)
                 val c = try { configStore.getConfig().also { cachedConfig = it } } catch (_: Exception) { AiProfileConfig.defaultConfig() }
                 if (c.apiUrl.isNotBlank()) testConnectionInternal(c) 
                 else _uiState.value = AiChatUiState.TimerInfo(c.updateIntervalHours.toDouble(), false, null, null)
-            } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Reset err", null) } 
+            } catch (e: Exception) { _uiState.value = AiChatUiState.AnalysisResult(false, "Ошибка сброса", null) }
         } 
     }
 
@@ -213,8 +213,12 @@ class AiChatViewModel(
                 }
                 (cachedConfig ?: AiProfileConfig.defaultConfig()).let { configStore.updateConfig(it.copy(activeProfile = next)) }
                 cachedConfig = null
-                _uiState.value = AiChatUiState.AnalysisResult(true, "Switch: $next") 
-            } catch (e: Exception) { _uiState.value = AiChatUiState.UserAction(false, "Switch err") } 
+                _uiState.value = AiChatUiState.AnalysisResult(true, "Выбран профиль: ${when (next) {
+                    "Basal-Heavy" -> "Усиленная базальная подача"
+                    "ISF-Sensitive" -> "Чувствительность к ФЧИ"
+                    else -> "По умолчанию"
+                }}")
+            } catch (e: Exception) { _uiState.value = AiChatUiState.UserAction(false, "Ошибка переключения") }
         } 
     }
 
@@ -233,12 +237,12 @@ class AiChatViewModel(
             _uiState.value = when (r) {
                 is TestResult.Success -> {
                     lastSuccessfulConnectionUrl = config.apiUrl
-                    AiChatUiState.ConnectionResult(true, "Connected", config.apiUrl)
+                    AiChatUiState.ConnectionResult(true, "Подключено", config.apiUrl)
                 }
                 is TestResult.Failure -> 
-                    AiChatUiState.ConnectionResult(false, "${r.errorMessage} - local", config.apiUrl)
+                    AiChatUiState.ConnectionResult(false, "${r.errorMessage} — локальный анализ", config.apiUrl)
                 else -> 
-                    AiChatUiState.ConnectionResult(false, "Test failed")
+                    AiChatUiState.ConnectionResult(false, "Проверка не пройдена")
             }
         }
     }

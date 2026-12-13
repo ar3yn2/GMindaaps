@@ -1,5 +1,6 @@
 ﻿package app.gmaaps.ui.compose.treatments.viewmodels
 
+import app.gmaaps.core.ui.CoreUiStrings
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.lifecycle.ViewModel
@@ -82,7 +83,7 @@ class UserEntryViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load user entries", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading user entries", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_user_entries), EventShowSnackbar.Type.Error))
             }
         }
     }

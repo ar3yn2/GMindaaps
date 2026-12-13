@@ -88,7 +88,7 @@ class AiProfilePlugin(
                         aapsLogger.error(LTag.APS, "$TAG: Analysis failed: ${result.message}")
                     }
                     if (result.isCritical) {
-                        notificationManager.post(NotificationId.AI_PROFILE_ERROR, "AI Error: " + result.message)
+                        notificationManager.post(NotificationId.AI_PROFILE_ERROR, "Ошибка ИИ: " + result.message)
                     }
                 }
             }
@@ -104,17 +104,17 @@ class AiProfilePlugin(
 
         if (aggregationResult.isFailure) {
             return AnalysisOutcome.Error(
-                message = "Error collecting data: ${aggregationResult.exceptionOrNull()?.message}",
+                message = "Ошибка сбора данных: ${aggregationResult.exceptionOrNull()?.message}",
                 cause = aggregationResult.exceptionOrNull(),
                 isCritical = true
             )
         }
 
-        val data = aggregationResult.getOrNull() ?: return AnalysisOutcome.Skipped("No data")
+        val data = aggregationResult.getOrNull() ?: return AnalysisOutcome.Skipped("Нет данных")
 
         if (!data.isSufficientData(config)) {
             return AnalysisOutcome.Skipped(
-                "Insufficient data: CGM coverage=${data.cgmCoveragePercent}%, days=$config.analysisDays, minDataDays=${config.minDataDays}"
+                "Недостаточно данных. Покрытие НМГ: ${data.cgmCoveragePercent}%, дней: ${config.analysisDays}, требуется не менее ${config.minDataDays}"
             )
         }
 
@@ -122,7 +122,7 @@ class AiProfilePlugin(
         
         if (anomalyResult.isFailure) {
             return AnalysisOutcome.Error(
-                message = "Error detecting anomalies: ${anomalyResult.exceptionOrNull()?.message}",
+                message = "Ошибка поиска аномалий: ${anomalyResult.exceptionOrNull()?.message}",
                 cause = anomalyResult.exceptionOrNull(),
                 isCritical = false
             )
@@ -130,7 +130,7 @@ class AiProfilePlugin(
 
         val anomalies = anomalyResult.getOrThrow()
         if (!anomalies.canRecommend()) {
-            return AnalysisOutcome.Skipped(anomalies.getUserMessage() ?: "Has anomalies")
+            return AnalysisOutcome.Skipped(anomalies.getUserMessage() ?: "Обнаружены аномалии")
         }
         val rawRecommendation = aiApiClient.generateRecommendation(
             config, data, anomalies
@@ -151,7 +151,7 @@ class AiProfilePlugin(
             isfShiftPercent = rawRecommendation.isfShiftPercent,
             basalShiftPercent = rawRecommendation.basalShiftPercent,
             confidence = rawRecommendation.confidence,
-            reason = "${rawRecommendation.reason} (simulated: avg BG=${simulation.predictedAvgGlucose.toInt()}, TDD=${simulation.estimatedTdd})"
+            reason = "${rawRecommendation.reason} (моделирование: средняя глюкоза=${simulation.predictedAvgGlucose.toInt()}, суточная доза=${simulation.estimatedTdd})"
         )
 
         aapsLogger.debug(LTag.APS, "$TAG: Recommendation: ISF ${recommendation.isfShiftPercent}, Basal ${recommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
@@ -199,22 +199,22 @@ class AiProfilePlugin(
 
     private fun showNotification(recommendation: ProfileRecommendation, config: AiProfileConfig) {
         val bgChange = if (recommendation.isfShiftPercent < 0f) {
-            "ISF -${(recommendation.isfShiftPercent * 100).toInt()}%"
+            "ФЧИ ${(recommendation.isfShiftPercent * 100).toInt()}%"
         } else if (recommendation.isfShiftPercent > 0f) {
-            "ISF +${(recommendation.isfShiftPercent * 100).toInt()}%"
+            "ФЧИ +${(recommendation.isfShiftPercent * 100).toInt()}%"
         } else ""
 
         val basalChange = if (recommendation.basalShiftPercent != 0f) {
-            "Basal ${if (recommendation.basalShiftPercent > 0f) "+" else ""}${(recommendation.basalShiftPercent * 100).toInt()}%"
+            "Базальная скорость ${if (recommendation.basalShiftPercent > 0f) "+" else ""}${(recommendation.basalShiftPercent * 100).toInt()}%"
         } else ""
 
-        var message = "AI: "
+        var message = "ИИ: "
         if (bgChange.isNotBlank()) message += bgChange
         if (basalChange.isNotBlank()) {
-            if (message.length > 3) message += ", "
+            if (bgChange.isNotBlank()) message += ", "
             message += basalChange
         }
-        message += "\nConfidence: ${(recommendation.confidence * 100).toInt()}%"
+        message += "\nУверенность: ${(recommendation.confidence * 100).toInt()}%"
         
         if (recommendation.isfShiftPercent != 0f || recommendation.basalShiftPercent != 0f) {
             message += "\n${recommendation.reason}"

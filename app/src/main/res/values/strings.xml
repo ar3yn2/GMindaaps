@@ -14,4 +14,5 @@
     <string name="insulin_migration_default_used" comment="Shown once after the database migration when no profile was active, so the insulin actually used could not be determined. %1$s is the substituted insulin name, e.g. Ultra-Rapid-Oref. The already migrated records are NOT corrected later.">Older records had no insulin configuration and no profile was active, so %1$s was used for them. Check your insulin settings â€” already migrated records are not updated afterwards.</string>
     <string name="ai_profile_recommendation">AI Profile Recommendation</string>
     <string name="ai_profile_error">AI Profile Error</string>
+    <string name="alarm_fallback_message">ALARM: %1$s — %2$s</string>
 </resources>

@@ -31,7 +31,7 @@ class CobIconComplication : ModernBaseComplicationProviderService() {
             ComplicationType.SHORT_TEXT      -> {
                 ShortTextComplicationData.Builder(
                     text = PlainComplicationText.Builder(text = statusData.cob).build(),
-                    contentDescription = PlainComplicationText.Builder(text = "COB ${statusData.cob}").build()
+                    contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_cob, statusData.cob)).build()
                 )
                     .setMonochromaticImage(MonochromaticImage.Builder(image = Icon.createWithResource(this, R.drawable.ic_carbs)).build())
                     .setTapAction(complicationPendingIntent)

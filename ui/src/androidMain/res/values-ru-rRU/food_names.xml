@@ -1,0 +1,32 @@
+<resources>
+    <string name="food_ice_cream">Ванильное мороженое</string>
+    <string name="food_french_loaf">Багет</string>
+    <string name="food_bagel">Бейгл без начинки</string>
+    <string name="food_pretzel">Мягкий крендель</string>
+    <string name="food_cheeseburger">Чизбургер без соуса</string>
+    <string name="food_mashed_potato">Картофельное пюре с молоком и маслом</string>
+    <string name="food_head_cabbage">Капуста</string>
+    <string name="food_broccoli">Брокколи</string>
+    <string name="food_cauliflower">Цветная капуста</string>
+    <string name="food_zucchini">Кабачок</string>
+    <string name="food_spaghetti_squash">Тыква спагетти</string>
+    <string name="food_acorn_squash">Жёлудевая тыква</string>
+    <string name="food_butternut_squash">Мускатная тыква</string>
+    <string name="food_cucumber">Огурец с кожурой</string>
+    <string name="food_artichoke">Артишок</string>
+    <string name="food_bell_pepper">Красный сладкий перец</string>
+    <string name="food_mushroom">Шампиньоны</string>
+    <string name="food_granny_smith">Яблоко Гренни Смит с кожурой</string>
+    <string name="food_strawberry">Клубника</string>
+    <string name="food_orange">Апельсин</string>
+    <string name="food_lemon">Лимон без кожуры</string>
+    <string name="food_fig">Свежий инжир</string>
+    <string name="food_pineapple">Ананас</string>
+    <string name="food_banana">Банан</string>
+    <string name="food_jackfruit">Джекфрут</string>
+    <string name="food_custard_apple">Аннона</string>
+    <string name="food_pomegranate">Гранат</string>
+    <string name="food_pizza">Сырная пицца на обычном тесте</string>
+    <string name="food_burrito">Буррито с фасолью</string>
+    <string name="food_corn">Сладкая кукуруза</string>
+</resources>

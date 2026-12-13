@@ -32,8 +32,8 @@ enum class BooleanKey(
     GeneralSimpleMode(key = "simple_mode", defaultValue = true, title = KeysStrings.pref_title_simple_mode, sync = SyncSpec(SyncChannel.Cold, SyncDirection.Bidirectional)),
     GeneralOLED(
         key = "oled_dark_mode", defaultValue = false,
-        title = TextRef.Literal("OLED Dark Mode"),
-        summary = TextRef.Literal("Use true black backgrounds on OLED displays")
+        title = KeysStrings.pref_title_oled,
+        summary = KeysStrings.pref_summary_oled
     ),
     GeneralInsulinConcentration(
         key = "insulin_concentration_enabled", defaultValue = false, title = KeysStrings.pref_title_insulin_concentration, summary = KeysStrings.pref_summary_insulin_concentration,

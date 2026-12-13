@@ -379,8 +379,8 @@ class DataHandlerWear(
     private fun handleOpenLoopRequest(command: EventData.OpenLoopRequest) {
         // Create the NotificationChannel, but only on API 26+ because
         // the NotificationChannel class is new and not in the support library
-        val name: CharSequence = "AAPS Open Loop"
-        val description = "Open Loop request notification"
+        val name: CharSequence = context.getString(R.string.open_loop_channel_name)
+        val description = context.getString(R.string.open_loop_channel_description)
         val channel = NotificationChannel(DataLayerListenerServiceWear.AAPS_NOTIFY_CHANNEL_ID_OPEN_LOOP, name, NotificationManager.IMPORTANCE_HIGH)
         channel.description = description
         channel.enableVibration(true)

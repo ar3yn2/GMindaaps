@@ -19,12 +19,13 @@ import androidx.compose.ui.unit.dp
 import app.gmaaps.core.ui.CoreUiStrings
 import app.gmaaps.core.ui.compose.icons.IcSettingsOff
 import app.gmaaps.core.ui.compose.stringResource
+import app.gmaaps.ui.compose.wizardDialog.ProductScannerAction
 import app.gmaaps.ui.search.M3SearchBar
 import app.gmaaps.ui.search.SearchUiState
 
 /**
  * Main top bar with M3-style search bar.
- * Layout: [Menu] [----Search Bar----] [SimpleMode?] [Settings]
+ * Layout: [Menu] [----Search Bar----] [Camera on Android] [Settings]
  *
  * @param searchUiState Current search UI state
  * @param onMenuClick Called when menu button is clicked
@@ -72,6 +73,7 @@ fun MainTopBar(
             }
         },
         actions = {
+            ProductScannerAction()
             IconButton(onClick = onPreferencesClick) {
                 // In simple mode the gear shows "crossed" (IcSettingsOff) to signal the mode;
                 // the button action (open settings) is unchanged.

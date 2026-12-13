@@ -102,7 +102,7 @@ class ProfileSwitchViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load profile switches", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading profile switches", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_profile_switches), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -214,7 +214,7 @@ class ProfileSwitchViewModel(
                 loadData()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete profile switches", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting profile switches", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_profile_switches), EventShowSnackbar.Type.Error))
             }
         }
     }

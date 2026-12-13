@@ -33,7 +33,7 @@ class CobIobComplication : ModernBaseComplicationProviderService() {
 
                 ShortTextComplicationData.Builder(
                     text = PlainComplicationText.Builder(text = iob).build(),
-                    contentDescription = PlainComplicationText.Builder(text = "IOB $iob COB $cob").build()
+                    contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_iob_cob, iob, cob)).build()
                 )
                     .setTitle(PlainComplicationText.Builder(text = cob).build())
                     .setTapAction(complicationPendingIntent)

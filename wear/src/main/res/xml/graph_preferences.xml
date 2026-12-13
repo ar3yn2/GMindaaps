@@ -5,7 +5,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_graph_carbs"
-        android:summary="Show Carbs point in graphs"
+        android:summary="@string/wear_description_carbs"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_cob"
@@ -15,7 +15,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_graph_bolus"
-        android:summary="show bolus and SMB"
+        android:summary="@string/wear_description_bolus"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_bolus"
@@ -25,7 +25,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_graph_temp_basal"
-        android:summary="show basal rates"
+        android:summary="@string/wear_description_basal"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_temp_basal"
@@ -35,7 +35,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_graph_basal"
-        android:summary="show basal rates"
+        android:summary="@string/wear_description_basal"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_basal_rate"
@@ -45,7 +45,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_highlight_basals"
-        android:summary="Better visible basal rate and temp basals"
+        android:summary="@string/wear_description_basal_visible"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_highlight_basals"
@@ -55,7 +55,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_prediction_lines"
-        android:summary="show prediction lines"
+        android:summary="@string/wear_description_predictions"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_prediction_lines"
@@ -65,7 +65,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_graph_grid"
-        android:summary="show prediction lines"
+        android:summary="@string/wear_description_predictions"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_grid"

@@ -104,7 +104,7 @@ fun ErrorScreen(
                     ) {
                         Image(
                             painter = painterResource(id = appIcon),
-                            contentDescription = "App icon",
+                            contentDescription = null,
                             modifier = Modifier.size(20.dp)
                         )
                     }

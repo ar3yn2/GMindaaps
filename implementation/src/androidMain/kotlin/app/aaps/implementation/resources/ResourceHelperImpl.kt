@@ -7,7 +7,7 @@ import androidx.annotation.StringRes
 import app.gmaaps.core.interfaces.resources.ResourceHelper
 import app.gmaaps.core.interfaces.resources.TextRefIdRegistry
 import app.gmaaps.core.interfaces.utils.fabric.FabricPrivacy
-import app.gmaaps.core.keys.BooleanKey
+import app.gmaaps.core.keys.StringKey
 import app.gmaaps.core.keys.interfaces.Preferences
 import app.gmaaps.core.ui.CoreUiStringIds
 import app.gmaaps.core.ui.locale.LocaleHelper
@@ -71,16 +71,15 @@ class ResourceHelperImpl(
         // cannot see ImplementationStringIds from :core:interfaces either.
         TextRefIdRegistry.register("implementation") { name -> ImplementationStringIds.idOf(name) }
 
-        // GeneralLanguage changes trigger Activity.recreate() which rebuilds the context
-        // via attachBaseContext/LocaleHelper.wrap — no need to rebuild here and race on Main.
-        preferences.observe(BooleanKey.GeneralSimpleMode).drop(1).onEach {
+        // Activity recreation does not refresh this application-scoped context.
+        preferences.observe(StringKey.GeneralLanguage).drop(1).onEach {
             localizedContextOrNull = buildLocalizedContext()
         }.launchIn(scope)
     }
 
     private fun buildLocalizedContext(): Context {
         val locale = LocaleHelper.currentLocale(context)
-        return if (locale == Locale.getDefault()) context
+        return if (locale == context.resources.configuration.locales[0]) context
         else context.createConfigurationContext(
             Configuration(context.resources.configuration).apply { setLocale(locale) }
         )

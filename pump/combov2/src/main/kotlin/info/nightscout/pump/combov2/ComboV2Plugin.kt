@@ -964,7 +964,7 @@ class ComboV2Plugin(
 
                         BasicProgressStage.Finished               -> {
                             val percent = (progressReport.overallProgress * 100).toInt()
-                            bolusProgressData.updateProgress(percent, TextRef.Literal("Bolus finished, performing post-bolus checks"))
+                            bolusProgressData.updateProgress(percent, TextRef.AndroidRes(R.string.combov2_post_bolus_checks))
                         }
 
                         else                                      -> Unit

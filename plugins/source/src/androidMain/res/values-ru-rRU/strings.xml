@@ -34,4 +34,21 @@
     <!-- Notification Reader -->
     <!-- Permission rationales -->
     <string name="permission_notification_listener_title">Доступ к уведомлениям</string>
+    <string name="description_source_patched_si_app">Получать данные глюкозы из модифицированного приложения Sibionic SI или приложения Sibionics.</string>
+    <string name="instara_app">Instara</string>
+    <string name="description_source_instara_app">Получать показания глюкозы из приложения Instara.</string>
+    <string name="pref_title_instara_history_request">Запрос истории Instara</string>
+    <string name="pref_summary_instara_history_request">Запрашивать в фоне возможно пропущенные данные за прошлые периоды</string>
+    <string name="notification_reader">Чтение уведомлений</string>
+    <string name="description_source_notification_reader">Считывать глюкозу из уведомлений официальных приложений НМГ (Dexcom, Medtronic, Eversense и др.).</string>
+    <string name="permission_dexcom_title">НМГ Dexcom</string>
+    <string name="permission_dexcom_description">Приложению нужно разрешение на получение данных НМГ из приложения Dexcom</string>
+    <string name="permission_notification_listener_description">Нужно для чтения глюкозы из уведомлений приложения НМГ</string>
+    <string name="aidex">Приложение НМГ MicroTech</string>
+    <string name="description_source_aidex">Получать данные НМГ из LinX, LinX vista, Equil G. Smart 2, Diaexpert 2 и других приложений.</string>
+    <string name="aidex_sensor_expired">Срок службы сенсора истёк. Установите новый сенсор</string>
+    <string name="aidex_sensor_error">Ошибка сенсора. Проверьте его состояние</string>
+    <string name="aidex_sensor_stabilizing">Показания сенсора стабилизируются. Подождите…</string>
+    <string name="aidex_sensor_replace">Требуется замена сенсора. Установите новый сенсор как можно скорее</string>
+    <string name="aidex_signal_lost">Сигнал сенсора потерян. Проверьте соединение</string>
 </resources>

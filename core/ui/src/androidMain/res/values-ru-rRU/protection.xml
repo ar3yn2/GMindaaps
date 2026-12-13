@@ -11,7 +11,7 @@
     <string name="application_pin">ПИН для приложения</string>
     <string name="bolus_password">Пароль для болюсов</string>
     <string name="bolus_pin">ПИН для болюсов</string>
-    <string name="protection_timeout_title">Тайм-аут удержания пароля и ПИН-кода [s]</string>
+    <string name="protection_timeout_title">Время до повторного запроса пароля или ПИН-кода [с]</string>
     <string name="protection_timeout_summary">Время до ввода пароля или PIN-кода</string>
     <!-- Protection type entries moved to core/keys/strings.xml -->
     <string name="unsecure_fallback_biometric">Небезопасный резервный вход</string>
@@ -33,4 +33,5 @@
     <string name="current_master_password">Текущий главный пароль</string>
     <string name="master_password_not_set">Главный пароль не задан</string>
     <string name="aaps_directory_not_selected">Не выбрана папка AAPS</string>
+    <string name="aaps_directory_access_lost">Утрачен доступ к папке AAPS. Настройки больше не сохраняются на телефоне. Выберите папку заново.</string>
 </resources>

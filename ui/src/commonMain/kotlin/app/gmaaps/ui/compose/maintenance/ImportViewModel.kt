@@ -240,7 +240,7 @@ class ImportViewModel(
                         hasMoreCloud = false,
                         isLoadingMore = false,
                         isLoadingCloud = needsCloud,
-                        cloudLoadingProgress = if (needsCloud) "Connecting to cloud\u2026" else null,
+                        cloudLoadingProgress = if (needsCloud) rh.gs(CoreUiStrings.cloud_connecting) else null,
                         source = source
                     )
 
@@ -250,7 +250,7 @@ class ImportViewModel(
                     }
                 } catch (e: Exception) {
                     aapsLogger.error(LTag.CORE, "Failed to load local files", e)
-                    _importStep.value = ImportStep.Error(e.message ?: "Failed to load files")
+                    _importStep.value = ImportStep.Error(e.message ?: rh.gs(CoreUiStrings.error_load_files))
                 }
             }
         } else {
@@ -260,7 +260,7 @@ class ImportViewModel(
                 hasMoreCloud = false,
                 isLoadingMore = false,
                 isLoadingCloud = true,
-                cloudLoadingProgress = "Connecting to cloud\u2026",
+                cloudLoadingProgress = rh.gs(CoreUiStrings.cloud_connecting),
                 source = source
             )
             viewModelScope.launch { loadCloudFiles() }

@@ -78,13 +78,11 @@
     <string name="troubleshooting_hint1">https://wiki.aaps.app/ru/latest/GettingHelp/WhereCanIGetHelp.html</string>
     <string name="troubleshooting_hint2">https://www.facebook.com/groups/AndroidAPSUsers/</string>
     <string name="troubleshooting_hint3">https://discord.gg/4fQUWHZ4Mw</string>
-    <string name="troubleshooting_hint4">https://github.com/nightscout/AndroidAPS/issues
- 
-Context | Edit Context</string>
+    <string name="troubleshooting_hint4">https://github.com/nightscout/AndroidAPS/issues</string>
     <string name="insulin_plugins">Модули для инсулинов</string>
     <string name="insulin_ultrarapid">Какой инсулин следует использовать с модулем Сверхбыстрый Oref?</string>
     <string name="insulin_fiasp">Fiasp®</string>
-    <string name="insulin_novorapid">Novoapid ® /Novolog ®</string>
+    <string name="insulin_novorapid">NovoRapid® / NovoLog®</string>
     <string name="insulin_humalog">Хумалог®</string>
     <string name="insulin_actrapid">Actrapid ® /Humalin R ®/\"обычный\" человеческий инсулин.</string>
     <string name="insulin_hint1">https://wiki.aaps.app/ru/latest/SettingUpAaps/ConfigBuilder.html#insulin</string>
@@ -171,7 +169,7 @@ Context | Edit Context</string>
     <string name="profileswitchtime_iwant">Если вы проснулись на 2 часа раньше обычного, как следует уведомить AAPS об изменении режима?</string>
     <string name="profileswitchtime_2">Выполнить переключение профиля со сдвигом времени 2</string>
     <string name="profileswitchtime__2">Выполнить переключение профиля со сдвигом времени -2</string>
-    <string name="profileswitchtime_tt">Установить временную цель \"Eating Soon\" (Ожидаемый прием пищи).</string>
+    <string name="profileswitchtime_tt">Установить временную цель «Ожидаемый прием пищи».</string>
     <string name="profileswitchtime_100">Переключить на профиль выше 100%.</string>
     <string name="profileswitchtime_hint1">https://wiki.aaps.app/ru/latest/DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.html</string>
     <string name="profileswitch4_label">Изменения в профилях</string>
@@ -182,4 +180,37 @@ Context | Edit Context</string>
     <string name="other_medication_label">Прочие препараты. Прочтите заявление ниже, а затем отметьте галочку, чтобы принять условия.</string>
     <string name="other_medication_text">AAPS понижает базальную скорость или приостанавливает ввод инсулина для повышения уровня ГК. Препараты из класса ингибиторов SGLT2 (глифлозины) могут предотвращать повышение уровня ГК и, следовательно, вызывать опасную нехватку инсулина, приводящую к диабетическому кетоацидозу DKA.
 \nРаспространенными торговыми наименованиями являются: Invokana®, Forxiga®, Jardiance®, Steglatro®, Suglat®, Apleway®, Deberza®, Synjardy®, Vokanamet®, Xigduo®.\n\nЯ подтверждаю, что не буду принимать такие препараты, при использовании AAPS или отключу цикл перед их применением.</string>
+    <string name="dia_profile">Длительность действия инсулина (DIA) следует задать в настройках инсулина.</string>
+    <string name="dia_minimumis5h">Минимальное допустимое значение — 5 часов.</string>
+    <string name="hypott_wrongbasal">Для устранения гипогликемии из-за неверных настроек базальной скорости.</string>
+    <string name="hypott_exercise">Для устранения гипогликемии после физической нагрузки.</string>
+    <string name="objectives_howtosave">Как лучше всего создавать резервные копии настроек?</string>
+    <string name="objectives_afterobjective">Экспортировать настройки после выполнения каждой цели.</string>
+    <string name="objectives_afterinitialsetup">Экспортировать настройки после завершения первоначальной настройки и выбора параметров.</string>
+    <string name="objectives2_maintenance">Экспортировать настройки на устройство через меню обслуживания.</string>
+    <string name="objectives2_cloud">Скопировать файл настроек в безопасное место вне телефона, например в облако, на компьютер по кабелю или по электронной почте.</string>
+    <string name="exerciseprofile_label">Физическая нагрузка и профили</string>
+    <string name="exerciseprofile_whattodo">Как использовать профили, чтобы система лучше справлялась с аэробной нагрузкой?</string>
+    <string name="update_git">Нужно установить и настроить Git на компьютере или использовать сборку в браузере.</string>
+    <string name="update_keys">При сборке в Android Studio сохраните хранилище ключей, запишите его расположение и подписывайте обновления тем же ключом, что и предыдущую установку.</string>
+    <string name="wrongcarbs_label">Ошибки при вводе углеводов</string>
+    <string name="wrongcarbs_whattodo">Что делать, если вы неверно ввели углеводы?</string>
+    <string name="wrongcarbs_treatmentstab">Удалить неверную запись в разделе «Терапия» и заново ввести правильное количество углеводов.</string>
+    <string name="blank"></string>
+    <string name="concentration_feature_label">Управление концентрацией инсулина</string>
+    <string name="u200_with_profile">До появления поддержки разных концентраций инсулина в AAPS пользователи U200 устанавливали профиль 50%, чтобы уменьшить все значения вдвое. Какие утверждения верны при такой настройке?</string>
+    <string name="u200_with_profile_reports">Внутренняя база AAPS и отчёты NS содержат неверные данные. Для получения реальных значений, особенно для врачей и медицинских работников, все показатели (болюсы, скорости, суточную дозу) нужно умножать на 2.</string>
+    <string name="u200_with_profile_pens">При введении внешнего болюса шприц-ручкой U200 мне не нужно пересчитывать дозу между AAPS и шприц-ручкой.</string>
+    <string name="u200_with_profile_pens2">Независимо от типа шприц-ручки (U100 или U200) для каждого внешнего болюса нужно пересчитывать рассчитанную AAPS дозу в дозу на шприц-ручке.</string>
+    <string name="concentration_hint1">https://wiki.aaps.app/en/dev/AdvancedOptions/InsulinConcentration.html</string>
+    <string name="switch_u200_profile">Вы использовали U200 с профилем 50% и хотите перейти на новую функцию выбора концентрации инсулина. Какие утверждения верны?</string>
+    <string name="switch_u200_profile_any_time">Я могу перейти в любой момент, поскольку в помпе уже находится нужный инсулин U200.</string>
+    <string name="switch_u200_profile_ps">Мне нужно подготовить вдвое более сильный профиль (200% от текущего профиля по умолчанию) и синхронизировать его после следующей замены патча или резервуара при выборе инсулина U200.</string>
+    <string name="switch_u200_profile_dynisf">Мне нужно отключить DynISF минимум на неделю, чтобы суточная доза полностью соответствовала фактической дозе в международных единицах.</string>
+    <string name="switch_u200_profile_mental">После перехода мне нужно несколько недель соблюдать особую осторожность, чтобы привыкнуть оценивать болюсы, базальные скорости и суточные дозы в международных единицах.</string>
+    <string name="switch_u100_u200">Сейчас вы используете U100 и хотите перейти на другую концентрацию с помощью новой функции выбора концентрации инсулина. Что нужно сделать?</string>
+    <string name="switch_u100_u200_profile">Мне нужно изменить профиль.</string>
+    <string name="switch_u100_u200_tube">Я никогда не должен вводить болюсы через интерфейс помпы (для помп с трубкой).</string>
+    <string name="switch_u100_u200_pen">После перехода мне по-прежнему нужно пересчитывать дозу между AAPS и шприц-ручкой для внешних болюсов.</string>
+    <string name="switch_u100_u200_change">Менять концентрацию можно только при замене инсулина в резервуаре или замене патча либо пода.</string>
 </resources>

@@ -164,4 +164,27 @@
         <item quantity="many">Оповещений Pod: %1$s</item>
         <item quantity="other">Оповещений Pod: %1$s</item>
     </plurals>
+    <string name="omnipod_common_preferences_notification_delivery_suspended_sound_enabled">Звук при включённом уведомлении о приостановке подачи</string>
+    <string name="omnipod_dash_use_bonding_summary">Используйте только при нестабильной связи с подом. Подтверждайте запросы сопряжения на телефоне. Если соединение стабильное, оставьте выключенным. Не действует в версиях Android ниже 15.</string>
+    <string name="omnipod_common_pdm_notification_label">Уведомление PDM</string>
+    <string name="omnipod_common_pdm_ref">Код: %1$s</string>
+    <string name="omnipod_common_pdm_notification_header_reservoir_empty">Резервуар пуст</string>
+    <string name="omnipod_common_pdm_notification_text_reservoir_empty">Подача инсулина остановлена. Немедленно замените под.</string>
+    <string name="omnipod_common_pdm_notification_header_auto_off">Автоотключение</string>
+    <string name="omnipod_common_pdm_notification_text_auto_off">Подача инсулина остановлена. За последние 4 часа между PDM и подом не было связи. Для возобновления подачи немедленно замените под.</string>
+    <string name="omnipod_common_pdm_notification_header_pod_expired">Срок службы пода истёк</string>
+    <string name="omnipod_common_pdm_notification_text_pod_expired">Подача инсулина остановлена. Немедленно замените под.</string>
+    <string name="omnipod_common_pdm_notification_header_occluded">Обнаружена окклюзия</string>
+    <string name="omnipod_common_pdm_notification_text_occluded">Подача инсулина остановлена. Немедленно замените под. Проверьте глюкозу крови</string>
+    <string name="omnipod_common_pdm_notification_header_pod_error">Ошибка пода</string>
+    <string name="omnipod_common_pdm_notification_text_pod_error">Подача инсулина остановлена. Немедленно замените под.</string>
+    <string name="omnipod_common_cmd_set_tbr">Установить ВБС</string>
+    <string name="omnipod_common_cmd_cancel_tbr_by_driver">Отменить ВБС</string>
+    <string name="omnipod_common_cmd_set_fake_suspended_tbr">Установить ВБС для имитации приостановки</string>
+    <string name="omnipod_common_cmd_cancel_fake_suspended_tbr">Отменить ВБС для имитации приостановки</string>
+    <string name="omnipod_common_cmd_split_tbr">Разделить ВБС</string>
+    <string name="omnipod_common_disable_suspend_alerts">Отключить сигналы о приостановке</string>
+    <string name="omnipod_common_alert_finish_pairing_reminder">Напоминание о завершении сопряжения</string>
+    <string name="omnipod_common_alert_finish_setup_reminder_reminder">Напоминание о завершении настройки</string>
+    <string name="omnipod_common_overview_pod_hard_end_date">Окончательный срок работы пода</string>
 </resources>

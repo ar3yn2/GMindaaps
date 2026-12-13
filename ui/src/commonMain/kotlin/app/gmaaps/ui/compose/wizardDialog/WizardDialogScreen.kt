@@ -322,6 +322,8 @@ internal fun WizardDialogContent(
                 WarningBanner(message = stringResource(InterfacesStrings.bolus_recorded_only))
             }
 
+            CarbScanner(uiState.maxCarbs, onCarbsChange)
+
             // --- Calculation Card (expandable, at top) ---
             val calculationExpandRequester = rememberBringIntoViewOnExpand(uiState.calculationExpanded)
             Card(
@@ -627,7 +629,7 @@ internal fun WizardDialogContent(
                             onValueChange = onCarbsChange,
                             valueRange = 0.0..uiState.maxCarbs.toDouble(),
                             step = 1.0,
-                            unitLabel = TextRef.Literal("g")
+                            unitLabel = CoreUiStrings.units_grams
                         )
                         QuickAddButtons(
                             increment1 = uiState.carbsButtonIncrement1,

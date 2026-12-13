@@ -6,6 +6,7 @@ import androidx.wear.watchface.complications.data.ComplicationType
 import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.wear.R
 import app.gmaaps.wear.interaction.utils.DisplayFormat
 import app.gmaaps.wear.interaction.utils.SmallestDoubleString
 import kotlin.math.max
@@ -37,7 +38,7 @@ class BrCobIobComplicationExt2 : ModernBaseComplicationProviderService() {
 
                 ShortTextComplicationData.Builder(
                     text = PlainComplicationText.Builder(text = displayFormat.basalRateSymbol() + statusData2.currentBasal).build(),
-                    contentDescription = PlainComplicationText.Builder(text = "Basal Rate, COB, IOB").build()
+                    contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_basal_cob_iob)).build()
                 )
                     .setTitle(PlainComplicationText.Builder(text = "$cob $iob").build())
                     .setTapAction(complicationPendingIntent)

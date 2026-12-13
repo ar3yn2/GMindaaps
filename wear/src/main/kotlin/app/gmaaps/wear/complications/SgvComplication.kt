@@ -7,6 +7,7 @@ import androidx.wear.watchface.complications.data.PlainComplicationText
 import androidx.wear.watchface.complications.data.ShortTextComplicationData
 import app.gmaaps.core.interfaces.logging.LTag
 import app.gmaaps.core.interfaces.rx.weardata.EventData
+import app.gmaaps.wear.R
 import dev.zacsweers.metro.HasMemberInjections
 
 /**
@@ -53,7 +54,7 @@ open class SgvComplication : ModernBaseComplicationProviderService() {
 
         return ShortTextComplicationData.Builder(
             text = PlainComplicationText.Builder(text = mainText).build(),
-            contentDescription = PlainComplicationText.Builder(text = "Glucose $mainText").build()
+            contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_glucose, mainText)).build()
         )
             .setTitle(titleText)
             .setTapAction(pendingIntent)

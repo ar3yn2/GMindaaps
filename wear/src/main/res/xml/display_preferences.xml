@@ -5,7 +5,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_bg"
-        android:summary="Show BG."
+        android:summary="@string/wear_description_bg"
         android:title="@string/pref_show_bg"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
@@ -15,7 +15,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_iob"
-        android:summary="Show insulin on board."
+        android:summary="@string/wear_description_iob"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_iob"
@@ -25,7 +25,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_show_detailed_iob"
-        android:summary="Break down IOB into bolus and basal IOB on the watchface"
+        android:summary="@string/wear_description_iob_parts"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_detailed_iob"
@@ -35,7 +35,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_cob"
-        android:summary="Show carb on board."
+        android:summary="@string/wear_description_cob"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_cob"
@@ -45,7 +45,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_show_bgi"
-        android:summary="Show BGI"
+        android:summary="@string/wear_description_bgi"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_bgi"
@@ -55,7 +55,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_delta"
-        android:summary="Show delta."
+        android:summary="@string/wear_description_delta"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_delta"
@@ -65,7 +65,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_avg_delta"
-        android:summary="Show the avgDelta."
+        android:summary="@string/wear_description_avg_delta"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_avgdelta"
@@ -75,7 +75,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_show_detailed_delta"
-        android:summary="Show delta with one more decimal place"
+        android:summary="@string/wear_description_precision"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_detailed_delta"
@@ -85,7 +85,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_direction"
-        android:summary="Show direction arrow"
+        android:summary="@string/wear_description_arrow"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_direction_arrow"
@@ -95,7 +95,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_show_ago"
-        android:summary="Minutes since last reading."
+        android:summary="@string/wear_description_elapsed"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_show_ago"

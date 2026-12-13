@@ -92,4 +92,10 @@
     <string name="objectives_exam_next">Следующий</string>
     <string name="objectives_exam_next_unanswered">Следующий неотвеченный</string>
     <string name="objectives_show_hint">Подсказка</string>
+    <string name="objectives_usescale">Прокрутите график глюкозы или измените его масштаб</string>
+    <string name="objectives_exam_learned_profileswitch" formatted="false">Процент не влияет на целевую глюкозу, но меняет базальную скорость, ФЧИ и УК для введения большего (выше 100%) или меньшего (ниже 100%) количества инсулина.</string>
+    <string name="objectives_exam_learned_concentration1">При использовании U200 с профилем 50% нужен постоянный пересчёт внешних болюсов шприц-ручкой. Все стандартные отчёты AAPS и NS будут неверны, для медработников их придётся пересчитать в международные единицы.</string>
+    <string name="objectives_exam_learned_concentration2">При переходе с U200 и профиля 50% на U200 с функцией выбора концентрации нужно создать более сильный профиль, на неделю отключить DynISF и привыкнуть считать в международных единицах.</string>
+    <string name="objectives_exam_learned_concentration3">Изменить концентрацию можно только при смене инсулина или патча. Главное — никогда не вводите болюсы напрямую через интерфейс помпы, особенно на помпах с трубкой.</string>
+    <string name="objectives_no_learned">Для этой цели нет записанных уроков.</string>
 </resources>

@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.MaterialTheme
@@ -27,6 +28,7 @@ import androidx.wear.compose.material3.Text
 import app.gmaaps.core.interfaces.di.injectMetroMembers
 import app.gmaaps.core.interfaces.logging.AAPSLogger
 import app.gmaaps.core.interfaces.logging.LTag
+import app.gmaaps.wear.R
 import app.gmaaps.wear.watchfaces.CustomWatchface
 import dev.zacsweers.metro.HasMemberInjections
 import dev.zacsweers.metro.Inject
@@ -115,14 +117,14 @@ private fun CwfRenderPreviewScreen(render: () -> Result<Bitmap>) {
             onSuccess = { bitmap ->
                 Image(
                     bitmap = bitmap.asImageBitmap(),
-                    contentDescription = "Custom watch face rendered to a bitmap",
+                    contentDescription = stringResource(R.string.watchface_preview_description),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize()
                 )
             },
             onFailure = { error ->
                 Text(
-                    text = "Render failed\n${error::class.java.simpleName}\n${error.message ?: ""}",
+                    text = stringResource(R.string.watchface_render_failed, error::class.java.simpleName, error.message.orEmpty()),
                     color = Color.Red,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(12.dp)

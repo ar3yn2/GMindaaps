@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.widget.Toast
 import app.gmaaps.wear.BuildConfig
+import app.gmaaps.wear.R
 
 /**
  * Preference for displaying the app version
@@ -16,7 +17,7 @@ class VersionPreference(context: Context, attrs: AttributeSet?) : WearListPrefer
     }
 
     override fun onPreferenceClick(context: Context) {
-        Toast.makeText(context, "Build version:" + BuildConfig.BUILDVERSION, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(R.string.build_version_message, BuildConfig.BUILDVERSION), Toast.LENGTH_LONG).show()
     }
 
     init {

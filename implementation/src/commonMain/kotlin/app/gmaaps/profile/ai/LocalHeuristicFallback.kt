@@ -12,7 +12,7 @@ class LocalHeuristicFallback {
         if (analysisResult.cgmCoveragePercent < config.minCoveragePercent) return null
         
         if (isStableProfile(analysisResult)) {
-            return ProfileRecommendation.noChange("Local heuristic: profile is within target range")
+            return ProfileRecommendation.noChange("Локальный анализ. Профиль в целевом диапазоне")
         }
 
         val recommendation = when {
@@ -23,7 +23,7 @@ class LocalHeuristicFallback {
             
             analysisResult.tarPercent > 25 -> generateIsfIncrease(analysisResult, config)
             
-            else -> ProfileRecommendation.noChange("Local heuristic: no significant deviation detected")
+            else -> ProfileRecommendation.noChange("Локальный анализ не выявил значимых отклонений")
         }
 
         return if (ProfileRecommendation.isValid(recommendation, config)) recommendation else null
@@ -47,7 +47,7 @@ class LocalHeuristicFallback {
             isfShiftPercent = isfShift.toFloat(),
             basalShiftPercent = 0f,
             confidence = ((1 - tbrSeverity) * .85).coerceIn(.4, .85).toFloat(),
-            reason = "Local heuristic: TBR % is high, suggesting ISF may be too aggressive"
+            reason = "Локальный анализ. Большая доля времени ниже диапазона (TBR). Возможно, коррекция по ФЧИ слишком сильная"
         )
     }
 
@@ -63,7 +63,7 @@ class LocalHeuristicFallback {
             isfShiftPercent = isfShift.toFloat(),
             basalShiftPercent = 0f,
             confidence = ((1 - tarSeverity) * .80).coerceIn(.35, .80).toFloat(),
-            reason = "Local heuristic: TAR % is elevated, ISF could be increased"
+            reason = "Локальный анализ. Повышена доля времени выше диапазона (TAR). Возможно увеличение ФЧИ"
         )
     }
 
@@ -79,7 +79,7 @@ class LocalHeuristicFallback {
                 isfShiftPercent = 0f,
                 basalShiftPercent = -config.aggressiveness.maxBasalShiftPercent() * .5f,
                 confidence = 0.70f,
-                reason = "Local heuristic:  spikes detected with high variance, reducing basal"
+                reason = "Локальный анализ. Выявлены скачки с большим разбросом. Предложено снизить базальную скорость"
             )
         } else {
             val isfShift = if (data.avgGlucose > 140.0) {
@@ -92,7 +92,7 @@ class LocalHeuristicFallback {
                 isfShiftPercent = isfShift,
                 basalShiftPercent = 0f,
                 confidence = 0.65f,
-                reason = "Local heuristic: CV % indicates variability, adjusting ISF slightly"
+                reason = "Локальный анализ. Коэффициент вариации (CV) указывает на изменчивость глюкозы. Предложена небольшая коррекция ФЧИ"
             )
         }
     }

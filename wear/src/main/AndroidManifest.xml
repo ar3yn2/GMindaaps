@@ -690,7 +690,7 @@
             android:name=".complications.WallpaperLightComplication"
             android:exported="true"
             android:icon="@drawable/ic_aaps_light"
-            android:label="Light Wallpaper"
+            android:label="@string/wear_description_wallpaper_light"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter>
                 <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
@@ -708,7 +708,7 @@
             android:name=".complications.WallpaperDarkComplication"
             android:exported="true"
             android:icon="@drawable/ic_aaps_dark"
-            android:label="Dark Wallpaper"
+            android:label="@string/wear_description_wallpaper_dark"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter>
                 <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
@@ -726,7 +726,7 @@
             android:name=".complications.WallpaperGrayComplication"
             android:exported="true"
             android:icon="@drawable/ic_aaps_gray"
-            android:label="Gray Wallpaper"
+            android:label="@string/wear_description_wallpaper_gray"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter>
                 <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />

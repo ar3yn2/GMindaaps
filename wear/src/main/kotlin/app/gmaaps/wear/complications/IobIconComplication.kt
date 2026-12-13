@@ -33,7 +33,7 @@ class IobIconComplication : ModernBaseComplicationProviderService() {
 
                 ShortTextComplicationData.Builder(
                     text = PlainComplicationText.Builder(text = iob).build(),
-                    contentDescription = PlainComplicationText.Builder(text = "IOB $iob").build()
+                    contentDescription = PlainComplicationText.Builder(text = getString(R.string.desc_iob, iob)).build()
                 )
                     .setMonochromaticImage(MonochromaticImage.Builder(image = Icon.createWithResource(this, R.drawable.ic_ins)).build())
                     .setTapAction(complicationPendingIntent)

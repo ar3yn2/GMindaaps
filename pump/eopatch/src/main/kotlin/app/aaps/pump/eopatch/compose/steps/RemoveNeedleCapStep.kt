@@ -24,7 +24,7 @@ fun RemoveNeedleCapStep(viewModel: EopatchPatchViewModel) {
             }
         ),
         secondaryButton = WizardButton(
-            text = stringResource(app.gmaaps.core.ui.R.string.discard),
+            text = stringResource(R.string.string_discard_patch),
             onClick = { viewModel.discardPatchWithCommCheck() }
         )
     ) {

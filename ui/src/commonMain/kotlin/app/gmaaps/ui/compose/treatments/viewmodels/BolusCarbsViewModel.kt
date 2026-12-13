@@ -115,7 +115,7 @@ class BolusCarbsViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load bolus/carbs data", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading bolus/carbs data", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_bolus_carbs), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -257,7 +257,7 @@ class BolusCarbsViewModel(
                 loadData()
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to delete treatments", e)
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting treatments", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_treatments), EventShowSnackbar.Type.Error))
             }
         }
     }

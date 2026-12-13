@@ -113,9 +113,9 @@ class RunningModeManagementViewModel(
                     )
                 }
             } catch (e: Exception) {
-                aapsLogger.error(LTag.UI, "Failed to load running mode state", e)
+                aapsLogger.error(LTag.UI, rh.gs(CoreUiStrings.error_load_mode), e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Failed to load running mode state", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_mode), EventShowSnackbar.Type.Error))
             }
         }
     }

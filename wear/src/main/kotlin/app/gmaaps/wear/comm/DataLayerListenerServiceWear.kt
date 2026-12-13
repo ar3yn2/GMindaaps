@@ -211,7 +211,7 @@ class DataLayerListenerServiceWear : WearableListenerService() {
     @Suppress("PrivatePropertyName")
     private val CHANNEL_ID: String = "DataLayerForegroundServiceChannel"
     private fun createNotificationChannel() {
-        val serviceChannel = NotificationChannel(CHANNEL_ID, "Data Layer Foreground Service Channel", NotificationManager.IMPORTANCE_LOW)
+        val serviceChannel = NotificationChannel(CHANNEL_ID, getString(R.string.data_layer_channel_name), NotificationManager.IMPORTANCE_LOW)
         serviceChannel.setShowBadge(false)
         serviceChannel.enableLights(false)
         serviceChannel.enableVibration(false)

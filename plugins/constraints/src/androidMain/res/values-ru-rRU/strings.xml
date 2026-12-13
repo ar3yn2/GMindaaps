@@ -40,4 +40,12 @@
     <string name="doyouwantresetstart">Хотите сбросить начатую цель? Вы можете потерять весь прогресс по ней.</string>
     <string name="objectives_button_unfinish">Сбросить пройденные</string>
     <string name="objectives_button_unstart">Сбросить начатые</string>
+    <string name="safety">Безопасность</string>
+    <string name="bg_doubled_lgs">Режим LGS из-за дублирования показаний в источнике данных глюкозы</string>
+    <string name="dst_plugin_name">Переход на летнее время</string>
+    <string name="storage">Ограничение по свободному месту</string>
+    <string name="version_checker">Проверка версии</string>
+    <string name="signature_verifier">Проверка подписи</string>
+    <string name="bg_quality">Качество данных глюкозы</string>
+    <string name="objectives_fake_progress">Имитировать ход времени и выполнение целей</string>
 </resources>

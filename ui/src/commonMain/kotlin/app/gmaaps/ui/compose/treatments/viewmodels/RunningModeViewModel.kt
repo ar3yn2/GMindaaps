@@ -87,7 +87,7 @@ class RunningModeViewModel(
             } catch (e: Exception) {
                 aapsLogger.error(LTag.UI, "Failed to load running modes", e)
                 _uiState.update { it.copy(isLoading = false) }
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error loading running modes", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_load_running_modes), EventShowSnackbar.Type.Error))
             }
         }
     }
@@ -195,7 +195,7 @@ class RunningModeViewModel(
                 exitSelectionMode()
                 loadData()
             } catch (e: Exception) {
-                rxBus.send(EventShowSnackbar(e.message ?: "Unknown error deleting running modes", EventShowSnackbar.Type.Error))
+                rxBus.send(EventShowSnackbar(e.message ?: rh.gs(CoreUiStrings.error_delete_running_modes), EventShowSnackbar.Type.Error))
             }
         }
     }

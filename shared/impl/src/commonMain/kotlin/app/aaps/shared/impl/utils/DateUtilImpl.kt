@@ -225,7 +225,7 @@ class DateUtilImpl(
     }
 
     override fun hourAgo(time: Long, rh: TextResolver): String =
-        rh.gs(InterfacesStrings.hoursago, (now() - time).milliseconds.inWholeHours)
+        rh.gs(InterfacesStrings.hoursago, (now() - time).milliseconds.toDouble(DurationUnit.HOURS))
 
     override fun dayAgo(time: Long, rh: TextResolver, round: Boolean): String {
         val duration = (now() - time).milliseconds
@@ -234,8 +234,8 @@ class DateUtilImpl(
             return if (duration.isPositive()) rh.gs(InterfacesStrings.days_ago_round, ceil(daysAsDouble))
             else rh.gs(InterfacesStrings.in_days_round, floor(daysAsDouble))
         }
-        return if (duration.isPositive()) rh.gs(InterfacesStrings.days_ago, duration.inWholeDays)
-        else rh.gs(InterfacesStrings.in_days, abs(duration.inWholeDays))
+        return if (duration.isPositive()) rh.gs(InterfacesStrings.days_ago, duration.toDouble(DurationUnit.DAYS))
+        else rh.gs(InterfacesStrings.in_days, abs(duration.toDouble(DurationUnit.DAYS)))
     }
 
     override fun beginOfDay(mills: Long): Long =

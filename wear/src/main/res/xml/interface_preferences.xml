@@ -5,7 +5,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="showWizard"
-        android:summary="Calculator from watch possible"
+        android:summary="@string/wear_description_calculator"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_wizard_in_menu"
@@ -33,7 +33,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="primefill"
-        android:summary="Prime/Fill from watch possible"
+        android:summary="@string/wear_description_fill"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_prime_in_menu"
@@ -43,7 +43,7 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="@string/key_single_target"
-        android:summary="Single temp-target instead of a range."
+        android:summary="@string/wear_description_single_target"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_single_target"
@@ -53,7 +53,7 @@
     <CheckBoxPreference
         android:defaultValue="false"
         android:key="@string/key_wizard_percentage"
-        android:summary="Percentage correction."
+        android:summary="@string/wear_description_correction"
         android:summaryOn="@string/on"
         android:summaryOff="@string/off"
         android:title="@string/pref_wizard_percentage"

@@ -462,7 +462,7 @@ private fun AapsDesktopApp(graph: DesktopAppGraph, appIcon: Painter, appName: St
 @Composable
 private fun Failed(error: Throwable) {
     Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
-        Text("AAPS desktop - startup failed", style = MaterialTheme.typography.headlineSmall)
+        Text("Не удалось запустить AAPS на компьютере", style = MaterialTheme.typography.headlineSmall)
         Text(error::class.simpleName ?: "error", style = MaterialTheme.typography.titleMedium)
         Text(error.message ?: "no message", style = MaterialTheme.typography.bodyMedium)
     }
