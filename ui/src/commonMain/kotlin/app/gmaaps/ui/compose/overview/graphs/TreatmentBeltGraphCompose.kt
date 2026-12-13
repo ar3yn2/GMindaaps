@@ -343,7 +343,7 @@ fun TreatmentBeltGraphCompose(
             areaFill = null,
             pointProvider = LineCartesianLayer.PointProvider.single(
                 LineCartesianLayer.Point(
-                    component = PainterComponent(bgCheckPainter, tint = bgCheckColor.copy(alpha = 0.5f)),
+                    component = PainterComponent(bgCheckPainter, tint = bgCheckColor.copy(alpha = 0.3f)),
                     size = 16.dp
                 )
             )

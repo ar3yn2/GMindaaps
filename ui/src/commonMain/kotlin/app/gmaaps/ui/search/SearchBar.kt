@@ -86,9 +86,13 @@ fun M3SearchBar(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .height(48.dp),
+            .height(40.dp),
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = Color.Transparent, // Убираем серый фон
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f) // Тонкая обводка
+        ),
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         BasicTextField(

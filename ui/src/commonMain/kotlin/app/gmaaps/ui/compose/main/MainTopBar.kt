@@ -85,7 +85,7 @@ fun MainTopBar(
             containerColor = Color.Transparent
         ),
         windowInsets = WindowInsets(0),
-        modifier = modifier
+        modifier = Modifier.padding(top = 8.dp)
     )
 }
 

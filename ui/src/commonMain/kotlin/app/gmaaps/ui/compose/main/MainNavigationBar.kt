@@ -1,6 +1,8 @@
 ﻿package app.gmaaps.ui.compose.main
 
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fastfood
@@ -64,220 +66,238 @@ fun MainNavigationBar(
         unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
     )
 
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        windowInsets = WindowInsets(0),
+    // Оборачиваем в Surface для создания "парящего" эффекта с закруглениями
+    androidx.compose.material3.Surface(
         modifier = modifier
-    ) {
-        // Treatment action button (opens bottom sheet) — hidden on an unpaired client (its bolus/carbs
-        // ride the Client-Control channel and would be dropped); always shown on a master.
-        if (masterOrPairedClient) {
-            NavigationBarItem(
-                selected = false,
-                onClick = onTreatmentClick,
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (quickWizardCount > 0) {
-                                Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
-                                    Text(text = quickWizardCount.toString())
-                                }
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Fastfood,
-                            contentDescription = stringResource(CoreUiStrings.treatments),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = stringResource(CoreUiStrings.treatments), textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Scenes/automation button — visible whenever scenes or automation items exist on a paired
-        // client (regardless of pump/loop/profile state). The badge counts only items the user can act
-        // on right now; gated items are visible inside the sheet, dimmed with reason.
-        if (masterOrPairedClient && automationTotal > 0) {
-            NavigationBarItem(
-                selected = false,
-                onClick = onAutomationClick,
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (automationCount > 0) {
-                                Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
-                                    Text(text = automationCount.toString())
-                                }
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = IcAutomation,
-                            contentDescription = stringResource(CoreUiStrings.scenes),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = stringResource(CoreUiStrings.scenes), textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Manage action button (opens bottom sheet)
-        NavigationBarItem(
-            selected = false,
-            onClick = onManageClick,
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.ManageAccounts,
-                    contentDescription = stringResource(CoreUiStrings.manage)
-                )
-            },
-            label = { Text(text = stringResource(CoreUiStrings.manage), textAlign = TextAlign.Center) },
-            colors = navColors
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp), // Отступы от краев экрана
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(32.dp), // Сильное закругление
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
+        tonalElevation = 2.dp, // Уменьшаем тень
+        shadowElevation = 2.dp,
+        // Добавляем тонкую рамку для эффекта "стекла"
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         )
-
-        // Pump setup (visible only when pump not initialized and has compose content)
-        if (pumpSetupPlugin != null) {
-            val label = pumpSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: pumpSetupPlugin.name
-            NavigationBarItem(
-                selected = false,
-                onClick = { onNavigate(NavigationRequest.Plugin(pumpSetupPlugin::class.simpleName.orEmpty())) },
-                icon = {
-                    BadgedBox(
-                        badge = { Badge { Text("!") } }
-                    ) {
-                        Icon(
-                            imageVector = pumpSetupPlugin.pluginDescription.icon ?: Pump,
-                            contentDescription = label,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = label, textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // BG source shortcut (visible when BG quality check reports FLAT or DOUBLED)
-        val bgIcon = bgSetupPlugin?.pluginDescription?.icon
-        if (bgSetupPlugin != null && bgIcon != null) {
-            val label = bgSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: bgSetupPlugin.name
-            NavigationBarItem(
-                selected = false,
-                onClick = { onNavigate(NavigationRequest.Plugin(bgSetupPlugin::class.simpleName.orEmpty())) },
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (bgQualityBadgeIcon != null) {
-                                Badge(containerColor = Color.Transparent) {
-                                    Icon(
-                                        imageVector = bgQualityBadgeIcon,
-                                        contentDescription = bgQualityBadgeDescription,
-                                        tint = bgQualityBadgeTint,
-                                        modifier = Modifier.size(16.dp)
-                                    )
+    ) {
+        NavigationBar(
+            containerColor = Color.Transparent, // Убираем стандартный фон, так как он теперь у Surface
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            windowInsets = WindowInsets(0),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            // ВСЕ ТВОИ NavigationBarItem ОСТАЮТСЯ БЕЗ ИЗМЕНЕНИЙ
+            // Просто скопируй их сюда
+            // Treatment action button (opens bottom sheet) — hidden on an unpaired client (its bolus/carbs
+            // ride the Client-Control channel and would be dropped); always shown on a master.
+            if (masterOrPairedClient) {
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onTreatmentClick,
+                    icon = {
+                        BadgedBox(
+                            badge = {
+                                if (quickWizardCount > 0) {
+                                    Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
+                                        Text(text = quickWizardCount.toString())
+                                    }
                                 }
-                            } else {
-                                Badge { Text("!") }
                             }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Fastfood,
+                                contentDescription = stringResource(CoreUiStrings.treatments),
+                                modifier = Modifier.size(24.dp)
+                            )
                         }
-                    ) {
-                        Icon(
-                            imageVector = bgIcon,
-                            contentDescription = label,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = label, textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Objectives progress (visible while any objective is not yet accomplished)
-        val objectivesIcon = objectivesSetupPlugin?.pluginDescription?.icon
-        if (objectivesSetupPlugin != null && objectivesIcon != null) {
-            val label = objectivesSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: objectivesSetupPlugin.name
-            NavigationBarItem(
-                selected = false,
-                onClick = { onNavigate(NavigationRequest.Plugin(objectivesSetupPlugin::class.simpleName.orEmpty())) },
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (objectivesProgressText != null) {
-                                Badge(
-                                    containerColor = AapsTheme.generalColors.statusWarning,
-                                    contentColor = Color.Black
-                                ) { Text(text = objectivesProgressText) }
-                            } else {
-                                Badge(
-                                    containerColor = AapsTheme.generalColors.statusWarning,
-                                    contentColor = Color.Black
-                                ) { Text("!") }
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = objectivesIcon,
-                            contentDescription = label,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = label, textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Loop accept action (visible only when AAPS has a pending suggestion in open loop)
-        if (loopActionAvailable) {
-            NavigationBarItem(
-                selected = false,
-                onClick = onLoopActionClick,
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
-                                Text(text = "1")
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PlayCircle,
-                            contentDescription = stringResource(UiStrings.loop_accept_nav_label),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = stringResource(UiStrings.loop_accept_nav_label), textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Permissions (visible only when some are missing)
-        if (permissionsMissing) {
-            NavigationBarItem(
-                selected = false,
-                onClick = onPermissionsClick,
-                icon = {
-                    BadgedBox(badge = { Badge() }) {
-                        Icon(
-                            imageVector = Icons.Default.GppMaybe,
-                            contentDescription = stringResource(UiStrings.permission_sheet_title),
-                        )
-                    }
-                },
-                label = { Text(text = stringResource(UiStrings.permission_nav_label), textAlign = TextAlign.Center) },
-                colors = navColors.copy(
-                    unselectedIconColor = MaterialTheme.colorScheme.error,
-                    unselectedTextColor = MaterialTheme.colorScheme.error,
+                    },
+                    label = { Text(text = stringResource(CoreUiStrings.treatments), textAlign = TextAlign.Center) },
+                    colors = navColors
                 )
+            }
+
+            // Scenes/automation button — visible whenever scenes or automation items exist on a paired
+            // client (regardless of pump/loop/profile state). The badge counts only items the user can act
+            // on right now; gated items are visible inside the sheet, dimmed with reason.
+            if (masterOrPairedClient && automationTotal > 0) {
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onAutomationClick,
+                    icon = {
+                        BadgedBox(
+                            badge = {
+                                if (automationCount > 0) {
+                                    Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
+                                        Text(text = automationCount.toString())
+                                    }
+                                }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = IcAutomation,
+                                contentDescription = stringResource(CoreUiStrings.scenes),
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    },
+                    label = { Text(text = stringResource(CoreUiStrings.scenes), textAlign = TextAlign.Center) },
+                    colors = navColors
+                )
+            }
+
+            // Manage action button (opens bottom sheet)
+            NavigationBarItem(
+                selected = false,
+                onClick = onManageClick,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Default.ManageAccounts,
+                        contentDescription = stringResource(CoreUiStrings.manage)
+                    )
+                },
+                label = { Text(text = stringResource(CoreUiStrings.manage), textAlign = TextAlign.Center) },
+                colors = navColors
             )
+
+            // Pump setup (visible only when pump not initialized and has compose content)
+            if (pumpSetupPlugin != null) {
+                val label = pumpSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: pumpSetupPlugin.name
+                NavigationBarItem(
+                    selected = false,
+                    onClick = { onNavigate(NavigationRequest.Plugin(pumpSetupPlugin::class.simpleName.orEmpty())) },
+                    icon = {
+                        BadgedBox(
+                            badge = { Badge { Text("!") } }
+                        ) {
+                            Icon(
+                                imageVector = pumpSetupPlugin.pluginDescription.icon ?: Pump,
+                                contentDescription = label,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    },
+                    label = { Text(text = label, textAlign = TextAlign.Center) },
+                    colors = navColors
+                )
+            }
+
+            // BG source shortcut (visible when BG quality check reports FLAT or DOUBLED)
+            val bgIcon = bgSetupPlugin?.pluginDescription?.icon
+            if (bgSetupPlugin != null && bgIcon != null) {
+                val label = bgSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: bgSetupPlugin.name
+                NavigationBarItem(
+                    selected = false,
+                    onClick = { onNavigate(NavigationRequest.Plugin(bgSetupPlugin::class.simpleName.orEmpty())) },
+                    icon = {
+                        BadgedBox(
+                            badge = {
+                                if (bgQualityBadgeIcon != null) {
+                                    Badge(containerColor = Color.Transparent) {
+                                        Icon(
+                                            imageVector = bgQualityBadgeIcon,
+                                            contentDescription = bgQualityBadgeDescription,
+                                            tint = bgQualityBadgeTint,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
+                                } else {
+                                    Badge { Text("!") }
+                                }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = bgIcon,
+                                contentDescription = label,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    },
+                    label = { Text(text = label, textAlign = TextAlign.Center) },
+                    colors = navColors
+                )
+            }
+
+            // Objectives progress (visible while any objective is not yet accomplished)
+            val objectivesIcon = objectivesSetupPlugin?.pluginDescription?.icon
+            if (objectivesSetupPlugin != null && objectivesIcon != null) {
+                val label = objectivesSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: objectivesSetupPlugin.name
+                NavigationBarItem(
+                    selected = false,
+                    onClick = { onNavigate(NavigationRequest.Plugin(objectivesSetupPlugin::class.simpleName.orEmpty())) },
+                    icon = {
+                        BadgedBox(
+                            badge = {
+                                if (objectivesProgressText != null) {
+                                    Badge(
+                                        containerColor = AapsTheme.generalColors.statusWarning,
+                                        contentColor = Color.Black
+                                    ) { Text(text = objectivesProgressText) }
+                                } else {
+                                    Badge(
+                                        containerColor = AapsTheme.generalColors.statusWarning,
+                                        contentColor = Color.Black
+                                    ) { Text("!") }
+                                }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = objectivesIcon,
+                                contentDescription = label,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    },
+                    label = { Text(text = label, textAlign = TextAlign.Center) },
+                    colors = navColors
+                )
+            }
+
+            // Loop accept action (visible only when AAPS has a pending suggestion in open loop)
+            if (loopActionAvailable) {
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onLoopActionClick,
+                    icon = {
+                        BadgedBox(
+                            badge = {
+                                Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
+                                    Text(text = "1")
+                                }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.PlayCircle,
+                                contentDescription = stringResource(UiStrings.loop_accept_nav_label),
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    },
+                    label = { Text(text = stringResource(UiStrings.loop_accept_nav_label), textAlign = TextAlign.Center) },
+                    colors = navColors
+                )
+            }
+
+            // Permissions (visible only when some are missing)
+            if (permissionsMissing) {
+                NavigationBarItem(
+                    selected = false,
+                    onClick = onPermissionsClick,
+                    icon = {
+                        BadgedBox(badge = { Badge() }) {
+                            Icon(
+                                imageVector = Icons.Default.GppMaybe,
+                                contentDescription = stringResource(UiStrings.permission_sheet_title),
+                            )
+                        }
+                    },
+                    label = { Text(text = stringResource(UiStrings.permission_nav_label), textAlign = TextAlign.Center) },
+                    colors = navColors.copy(
+                        unselectedIconColor = MaterialTheme.colorScheme.error,
+                        unselectedTextColor = MaterialTheme.colorScheme.error,
+                    )
+                )
+            }
         }
     }
 }

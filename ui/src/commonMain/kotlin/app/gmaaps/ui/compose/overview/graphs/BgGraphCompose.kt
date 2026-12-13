@@ -48,6 +48,7 @@ import com.patrykandpatrick.vico.compose.common.component.TextComponent
 import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
 import com.patrykandpatrick.vico.compose.common.data.ExtraStore
 import kotlin.concurrent.Volatile
+import androidx.compose.ui.unit.sp
 
 /** Series identifiers */
 /** Basal on BG graph — deprecated, now shown as flipped overlay on IOB graph. Set to true to restore. */
@@ -405,14 +406,19 @@ fun BgGraphCompose(
 
     val regularLine = remember(regularColor) {
         LineCartesianLayer.Line(
-            fill = LineCartesianLayer.LineFill.single(Fill(Color.Transparent)),
+            // Делаем линию белой для контраста
+            fill = LineCartesianLayer.LineFill.single(Fill(Color.White)),
+            stroke = LineCartesianLayer.LineStroke.Continuous(
+                thickness = 3.dp,
+                cap = StrokeCap.Round
+            ),
             areaFill = null,
             pointProvider = LineCartesianLayer.PointProvider.single(
                 LineCartesianLayer.Point(
                     component = ShapeComponent(
-                        fill = Fill(Color.Transparent),
+                        fill = Fill(Color.White),
                         shape = CircleShape,
-                        strokeFill = Fill(regularColor.copy(alpha = 0.3f)),
+                        strokeFill = Fill(Color.Black), // Черная обводка точек
                         strokeThickness = 1.dp
                     ),
                     size = 6.dp
@@ -569,7 +575,7 @@ fun BgGraphCompose(
     val inRangeBox = remember(lowMark, highMark, inRangeColor) {
         HorizontalBox(
             y = { lowMark..highMark },
-            box = ShapeComponent(fill = Fill(inRangeColor.copy(alpha = 0.2f))),
+            box = ShapeComponent(fill = Fill(inRangeColor.copy(alpha = 0.03f))),
             verticalAxisPosition = Axis.Position.Vertical.Start
         )
     }
@@ -628,15 +634,18 @@ fun BgGraphCompose(
                     style = TextStyle(color = MaterialTheme.colorScheme.onSurface),
                     minWidth = TextComponent.MinWidth.fixed(30.dp)
                 ),
-                guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)))
+                guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)))
             ),
             bottomAxis = HorizontalAxis.rememberBottom(
                 valueFormatter = timeFormatter,
                 itemPlacer = bottomAxisItemPlacer,
                 label = rememberTextComponent(
-                    style = TextStyle(color = MaterialTheme.colorScheme.onSurface)
+                    style = TextStyle(
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                        fontSize = 10.sp // Уменьшаем шрифт
+                    )
                 ),
-                guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)))
+                guideline = LineComponent(fill = Fill(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.15f)))
             ),
             decorations = decorations,
             getXStep = { _, _, _ -> 1.0 }

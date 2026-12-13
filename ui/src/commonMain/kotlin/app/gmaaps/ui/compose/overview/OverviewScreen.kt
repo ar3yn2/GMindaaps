@@ -285,7 +285,7 @@ fun OverviewScreen(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(paddingValues)
-                .padding(end = 16.dp, bottom = 72.dp + fabBottomOffset)
+                .padding(end = 16.dp, bottom = 12.dp + fabBottomOffset)
         )
     }
 
