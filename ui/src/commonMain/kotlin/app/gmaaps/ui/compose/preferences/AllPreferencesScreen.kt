@@ -1,4 +1,4 @@
-﻿package app.gmaaps.ui.compose.preferences
+package app.gmaaps.ui.compose.preferences
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -43,10 +43,7 @@ import app.gmaaps.core.ui.compose.preference.ProvidePreferenceTheme
 import app.gmaaps.core.ui.compose.preference.addPreferenceContent
 import app.gmaaps.core.ui.compose.preference.rememberPreferenceSectionState
 import app.gmaaps.core.ui.compose.preference.verticalScrollIndicators
-<<<<<<< HEAD
-=======
 import app.gmaaps.core.keys.BooleanKey
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.ui.compose.stringResource
 import app.gmaaps.ui.search.BuiltInSearchables
 import kotlinx.coroutines.launch
@@ -223,15 +220,11 @@ fun AllPreferencesScreen(
 
 
                     // AI Profile Analyzer settings
-                    addPreferenceContent(builtInSearchables.aiSettings, onShowMessage, sectionState)
                 }
             }
         }
     }
 }
 
-<<<<<<< HEAD
-=======
 
 
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-﻿package app.gmaaps.appshell.navigation
-=======
 package app.gmaaps.appshell.navigation
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import app.gmaaps.core.ui.compose.ScreenMode
 

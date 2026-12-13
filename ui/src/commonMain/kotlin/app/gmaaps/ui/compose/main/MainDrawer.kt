@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-﻿package app.gmaaps.ui.compose.main
-=======
 package app.gmaaps.ui.compose.main
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

@@ -108,7 +108,6 @@ kotlin {
                 implementation(libs.io.ktor.serialization.kotlinx.json)
                 implementation(libs.io.ktor.client.cio)
                 implementation(libs.io.ktor.client.core)
-                implementation(libs.io.ktor.client.okhttp)
             }
         }
 

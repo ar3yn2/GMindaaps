@@ -1,4 +1,4 @@
-﻿package app.gmaaps.profile.ai
+package app.gmaaps.profile.ai
 
 import kotlinx.serialization.Serializable
 
@@ -72,8 +72,5 @@ data class AiProfileConfig(
 }
 
 
-<<<<<<< HEAD
-=======
 
 
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7

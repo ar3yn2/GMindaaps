@@ -1,8 +1,4 @@
-﻿package app.gmaaps.profile.ai
-<<<<<<< HEAD
-
-=======
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
+package app.gmaaps.profile.ai
 import app.gmaaps.core.data.model.BS
 import app.gmaaps.core.data.model.CA
 import app.gmaaps.core.data.model.GV
@@ -132,40 +128,14 @@ class AiProfilePlugin(
             )
         }
 
-        val rawRecommendation = aiApiClient.generateRecommendation(
-            config, data, anomalyResult.getOrThrow()
-        )
-
-<<<<<<< HEAD
+        val anomalies = anomalyResult.getOrThrow()
         if (!anomalies.canRecommend()) {
-            aapsLogger.debug(LTag.APS, "$TAG: Anomalies detected: ${anomalies.getUserMessage()}")
             return AnalysisOutcome.Skipped(anomalies.getUserMessage() ?: "Has anomalies")
         }
-
         val rawRecommendation = aiApiClient.generateRecommendation(
-            apiConfig = config,
-            analysisResult = data,
-            anomalies = anomalies
+            config, data, anomalies
         )
 
-        if (rawRecommendation.isNoChange()) {
-            return AnalysisOutcome.Success(null)
-        }
-
-        aapsLogger.debug(LTag.APS, "$TAG: Raw recommendation: ISF=${rawRecommendation.isfShiftPercent}, basal=${rawRecommendation.basalShiftPercent}")
-
-        val simulationResult = simulateProfileChange(data, rawRecommendation)
-        
-        if (simulationResult.predictionBad) {
-            aapsLogger.debug(LTag.APS, "$TAG: Simulation failed: predicted glucose=${simulationResult.predictedAvgGlucose}")
-            val reducedConfidence = rawRecommendation.confidence * 0.5f
-            if (reducedConfidence < config.aggressiveness.minConfidenceThreshold()) {
-                return AnalysisOutcome.Skipped("Simulation: profile will get worse")
-            }
-        }
-
-        aapsLogger.debug(LTag.APS, "$TAG: AI recommendation: ISF=${rawRecommendation.isfShiftPercent}, basal=${rawRecommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
-=======
         if (rawRecommendation.isNoChange()) {
             return AnalysisOutcome.Success(null)
         }
@@ -183,7 +153,6 @@ class AiProfilePlugin(
             confidence = rawRecommendation.confidence,
             reason = "${rawRecommendation.reason} (simulated: avg BG=${simulation.predictedAvgGlucose.toInt()}, TDD=${simulation.estimatedTdd})"
         )
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
         aapsLogger.debug(LTag.APS, "$TAG: Recommendation: ISF ${recommendation.isfShiftPercent}, Basal ${recommendation.basalShiftPercent}, confidence=${rawRecommendation.confidence}")
 
@@ -286,13 +255,10 @@ class AiProfilePlugin(
     )
     
     private suspend fun getAnalysisDays(): Int { return configStore.getConfig().analysisDays }
-<<<<<<< HEAD
-=======
     override fun getPreferenceScreenContent() = null
 
     fun applyAndSuppress(isfShift: Float, basalShift: Float, suppressDays: Int) {
         suppressionManager.applyRecommendation(isfShift, basalShift, suppressDays)
     }
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 }
 

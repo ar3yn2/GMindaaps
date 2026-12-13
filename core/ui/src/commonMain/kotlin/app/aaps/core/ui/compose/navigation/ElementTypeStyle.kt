@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-﻿package app.gmaaps.core.ui.compose.navigation
-=======
 package app.gmaaps.core.ui.compose.navigation
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp

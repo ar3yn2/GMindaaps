@@ -1,5 +1,8 @@
-﻿package app.gmaaps.ui.search
+package app.gmaaps.ui.search
 
+import app.gmaaps.core.keys.BooleanNonKey
+import app.gmaaps.core.keys.StringNonKey
+import app.gmaaps.core.keys.IntNonKey
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Notifications
@@ -12,10 +15,7 @@ import app.gmaaps.core.interfaces.insulin.InsulinManager
 import app.gmaaps.core.interfaces.profile.ProfileFunction
 import app.gmaaps.core.interfaces.resources.TextResolver
 import app.gmaaps.core.keys.BooleanKey
-<<<<<<< HEAD
-=======
 import app.gmaaps.core.keys.interfaces.PreferenceItem
->>>>>>> c93fd3b4f5f5eee308f80b64dab9835dfa2783f7
 import app.gmaaps.core.keys.DoubleKey
 import app.gmaaps.core.keys.IntKey
 import app.gmaaps.core.keys.StringKey
@@ -354,21 +354,7 @@ class BuiltInSearchables(
     val aiSettings = PreferenceSubScreenDef(
         key = "ai_settings",
         title = CoreUiStrings.ai_profile_analyzer,
-        items = listOf<PreferenceItem>(
-            StringKey.AiApiUrl,
-            StringKey.AiApiKey,
-            StringKey.AiAggressiveness,
-            BooleanKey.AiProfileEnabled,
-            IntKey.AiAnalysisDays,
-            IntKey.AiSpikeThreshold,
-            IntKey.AiMaxSpikesPerDay,
-            IntKey.AiUpdateIntervalHours,
-            IntKey.AiAnalysisHours,
-            IntKey.AiMinCoveragePercent,
-            IntKey.AiSpikeLookbackMinutes,
-            IntKey.AiMinDataDays,
-            BooleanKey.AiAllowSameDayCorrection,
-        ),
+        items = emptyList(),
     )
 
     override fun getSearchableItems(): List<SearchableItem> = buildList {
@@ -395,7 +381,6 @@ class BuiltInSearchables(
         add(SearchableItem.Category(statusLightsPump))
         add(SearchableItem.Category(treatmentButtons))
         add(SearchableItem.Category(wizardSettings))
-        add(SearchableItem.Category(aiSettings))
         add(SearchableItem.Category(siteRotation))
     }
 }
