@@ -55,6 +55,16 @@ internal fun foodCandidate(scores: ByteArray): Int? {
     return best.takeIf { score > 128 && it in foodReferences }
 }
 
+// Accept a weaker suggestion only when two distinct crops independently
+// rank the same supported class first. The user must still confirm it.
+internal fun consistentFood(predictions: List<ByteArray>): Int? {
+    val votes = predictions.mapNotNull { scores ->
+        val best = scores.indices.maxByOrNull { scores[it].toInt() and 255 } ?: return@mapNotNull null
+        best.takeIf { it in foodReferences && (scores[it].toInt() and 255) >= 64 }
+    }
+    return votes.groupingBy { it }.eachCount().filterValues { it >= 2 }.keys.singleOrNull()
+}
+
 private const val SIDE = 224
 
 internal fun recognizeFood(context: Context, photo: File): Int? {
@@ -62,32 +72,39 @@ internal fun recognizeFood(context: Context, photo: File): Int? {
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         decoder.setTargetSampleSize((maxOf(info.size.width, info.size.height) + 1023) / 1024)
     }
-    val pixels = IntArray(SIDE * SIDE)
     try {
-        val size = minOf(bitmap.width, bitmap.height)
-        val crop = Bitmap.createBitmap(bitmap, (bitmap.width - size) / 2, (bitmap.height - size) / 2, size, size)
-        val scaled = Bitmap.createScaledBitmap(crop, SIDE, SIDE, true)
-        scaled.getPixels(pixels, 0, SIDE, 0, 0, SIDE, SIDE)
-        if (scaled !== crop) scaled.recycle()
-        if (crop !== bitmap) crop.recycle()
+        val model = context.resources.openRawResource(R.raw.food_efficientnet).use { stream ->
+            val bytes = stream.readBytes()
+            ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder()).apply {
+                put(bytes)
+                rewind()
+            }
+        }
+        Interpreter(model).use { interpreter ->
+            val predictions = mutableListOf<ByteArray>()
+            for (percent in listOf(100, 80, 60)) {
+                val size = (minOf(bitmap.width, bitmap.height) * percent / 100).coerceAtLeast(1)
+                val crop = Bitmap.createBitmap(bitmap, (bitmap.width - size) / 2, (bitmap.height - size) / 2, size, size)
+                val scaled = Bitmap.createScaledBitmap(crop, SIDE, SIDE, true)
+                val pixels = IntArray(SIDE * SIDE)
+                scaled.getPixels(pixels, 0, SIDE, 0, 0, SIDE, SIDE)
+                if (scaled !== crop) scaled.recycle()
+                if (crop !== bitmap) crop.recycle()
+                val input = ByteBuffer.allocateDirect(pixels.size * 3).order(ByteOrder.nativeOrder())
+                for (pixel in pixels) {
+                    input.put((pixel shr 16).toByte())
+                    input.put((pixel shr 8).toByte())
+                    input.put(pixel.toByte())
+                }
+                input.rewind()
+                val scores = ByteArray(1000)
+                interpreter.run(input, arrayOf(scores))
+                if (percent == 100) foodCandidate(scores)?.let { return it }
+                predictions.add(scores)
+            }
+            return consistentFood(predictions)
+        }
     } finally {
         bitmap.recycle()
     }
-    val input = ByteBuffer.allocateDirect(pixels.size * 3)
-    for (pixel in pixels) {
-        input.put((pixel shr 16).toByte())
-        input.put((pixel shr 8).toByte())
-        input.put(pixel.toByte())
-    }
-    input.rewind()
-    val model = context.resources.openRawResource(R.raw.food_efficientnet).use { stream ->
-        val bytes = stream.readBytes()
-        ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder()).apply {
-            put(bytes)
-            rewind()
-        }
-    }
-    val output = arrayOf(ByteArray(1000))
-    Interpreter(model).use { it.run(input, output) }
-    return foodCandidate(output[0])
 }

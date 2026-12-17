@@ -306,10 +306,10 @@
     <string name="product_scan">Камера · Калории и углеводы</string>
     <string name="product_energy">Ккал на 100 г или 100 мл (необязательно)</string>
     <string name="product_kcal">В порции %1$d ккал</string>
-    <string name="product_instructions">Поместите в центр кадра одно блюдо или снимите штрихкод целиком. Фото остаётся на устройстве. В Open Food Facts отправляется только номер штрихкода. Данные можно ввести вручную.</string>
+    <string name="product_instructions">В центре кадра должен быть один продукт без упаковки. Для упаковки снимите штрихкод или пищевую ценность. Фото остаются на устройстве. В Open Food Facts отправляется только номер товара при сканировании кода.</string>
     <string name="product_camera">Снять штрихкод</string>
-    <string name="product_error">Не удалось прочитать штрихкод. Повторите снимок или введите данные вручную.</string>
-    <string name="product_missing">Данных об углеводах нет. Введите значения с этикетки.</string>
+    <string name="product_error">Снимите штрихкод целиком крупным планом, без бликов. Можно также снять пищевую ценность.</string>
+    <string name="product_missing">Код прочитан, но в базе нет данных об углеводах. Снимите пищевую ценность или введите её вручную.</string>
     <string name="product_network">Open Food Facts недоступен. Введите данные с этикетки.</string>
     <string name="product_verify">Сверьте продукт и значения с этикеткой. Укажите порцию в тех же единицах, что на этикетке.</string>
     <string name="product_density">Углеводы (г) на 100 г или 100 мл</string>
@@ -328,7 +328,7 @@
     <string name="tbr_type_flag_superbolus">СБ</string>
     <string name="food_camera">Снять продукт или блюдо</string>
     <string name="food_error">Не удалось обработать фото еды. Повторите снимок или введите данные вручную.</string>
-    <string name="food_unknown">Нет уверенного совпадения. Снимите одно блюдо по центру кадра, используйте штрихкод или введите данные вручную.</string>
+    <string name="food_unknown">Нет совпадения. Попробуйте снять один продукт крупнее. Для упаковки снимите пищевую ценность или штрихкод.</string>
     <string name="food_verify">Это ваш продукт? Оценка USDA относится к сырым фруктам и овощам или конкретному рецепту блюда.</string>
     <string name="food_confirm">Выбрать «%1$s»</string>
     <string name="food_reject">Другой продукт · Ввести вручную</string>
@@ -336,4 +336,8 @@
     <string name="food_density">Углеводы на 100 г (г)</string>
     <string name="food_energy">Ккал на 100 г (необязательно)</string>
     <string name="food_portion">Масса порции (г)</string>
+    <string name="label_camera">Снять пищевую ценность на 100 г / мл</string>
+    <string name="label_missing">Снимите крупно русский текст с «на 100 г» или «на 100 мл» и строкой «Углеводы — … г». Либо введите данные вручную.</string>
+    <string name="label_verify">Проверьте цифры и запятую по этикетке. Значения должны относиться к 100 г или 100 мл.</string>
+    <string name="camera_error">Не удалось открыть камеру. Проверьте доступ к камере.</string>
 </resources>

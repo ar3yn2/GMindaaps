@@ -28,6 +28,7 @@ class CarbScannerTest {
         compose.onNodeWithContentDescription(context.getString(R.string.product_scan)).performClick()
         compose.onNodeWithText(context.getString(R.string.product_camera)).assertExists()
         compose.onNodeWithText(context.getString(R.string.food_camera)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.label_camera)).assertExists()
         compose.onNodeWithText(context.getString(R.string.product_density)).performTextInput("25")
         compose.onNodeWithText(context.getString(R.string.product_energy)).performTextInput("250")
         compose.onNodeWithText(context.getString(R.string.product_portion)).performTextInput("80")

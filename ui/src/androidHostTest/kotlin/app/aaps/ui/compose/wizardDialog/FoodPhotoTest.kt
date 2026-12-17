@@ -17,6 +17,12 @@ class FoodPhotoTest {
         assertNull(foodCandidate(scores))
     }
 
+    @Test fun moderatePredictionsMustAgreeAcrossCrops() {
+        fun prediction(index: Int) = ByteArray(1000).apply { this[index] = 90 }
+        assertNull(consistentFood(listOf(prediction(954), prediction(963), prediction(1))))
+        assertEquals(954, consistentFood(listOf(prediction(954), prediction(954), prediction(1))))
+    }
+
     @Test fun fruitUsesUnsignedScoreAndEdibleWeight() {
         val index = foodCandidate(ByteArray(1000).apply { this[954] = 245.toByte() })
         val food = foodReferences.getValue(requireNotNull(index))

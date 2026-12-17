@@ -58,12 +58,15 @@ internal actual fun ProductScannerAction() {
     if (open) ProductDialog(dismiss = { open = false })
 }
 
+private enum class ScanMode { FOOD, BARCODE, LABEL }
+
 @Composable
 private fun ProductDialog(maxCarbs: Int? = null, dismiss: () -> Unit, onCarbsChange: ((Double) -> Unit)? = null) {
     val context = LocalContext.current
     var path by rememberSaveable { mutableStateOf<String?>(null) }
-    var foodMode by rememberSaveable { mutableStateOf(false) }
-    var pendingFood by rememberSaveable { mutableStateOf(false) }
+    var mode by rememberSaveable { mutableStateOf(ScanMode.BARCODE) }
+    val foodMode = mode == ScanMode.FOOD
+    var pendingMode by rememberSaveable { mutableStateOf(ScanMode.BARCODE) }
     var candidate by rememberSaveable { mutableStateOf<Int?>(null) }
     var processing by rememberSaveable { mutableStateOf(false) }
     var code by rememberSaveable { mutableStateOf<String?>(null) }
@@ -75,7 +78,7 @@ private fun ProductDialog(maxCarbs: Int? = null, dismiss: () -> Unit, onCarbsCha
 
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
         if (success && path != null) {
-            foodMode = pendingFood
+            mode = pendingMode
             candidate = null
             processing = true
             density = ""
@@ -92,6 +95,17 @@ private fun ProductDialog(maxCarbs: Int? = null, dismiss: () -> Unit, onCarbsCha
     LaunchedEffect(processing) {
         if (!processing) return@LaunchedEffect
         try {
+            if (mode == ScanMode.LABEL) {
+                val photo = File(requireNotNull(path))
+                val label = withContext(Dispatchers.IO) { readLabel(context, photo) }
+                photo.delete()
+                path = null
+                density = label?.carbs.orEmpty()
+                energy = label?.kcal.orEmpty()
+                message = if (label == null) R.string.label_missing else R.string.label_verify
+                processing = false
+                return@LaunchedEffect
+            }
             if (foodMode) {
                 val photo = File(requireNotNull(path))
                 candidate = withContext(Dispatchers.IO) { recognizeFood(context, photo) }
@@ -123,6 +137,7 @@ private fun ProductDialog(maxCarbs: Int? = null, dismiss: () -> Unit, onCarbsCha
             path?.let { File(it).delete() }
             path = null
             message = when {
+                mode == ScanMode.LABEL -> R.string.label_missing
                 foodMode -> R.string.food_error
                 code == null -> R.string.product_error
                 else -> R.string.product_network
@@ -131,16 +146,16 @@ private fun ProductDialog(maxCarbs: Int? = null, dismiss: () -> Unit, onCarbsCha
         processing = false
     }
 
-    fun takePhoto(food: Boolean) {
+    fun takePhoto(scan: ScanMode) {
         try {
-            pendingFood = food
-            val photo = File.createTempFile(if (food) "food-" else "barcode-", ".jpg", context.cacheDir)
+            pendingMode = scan
+            val photo = File.createTempFile("scan-", ".jpg", context.cacheDir)
             path = photo.path
             camera.launch(FileProvider.getUriForFile(context, context.packageName + ".fileprovider", photo))
         } catch (_: Exception) {
             path?.let { File(it).delete() }
             path = null
-            message = if (food) R.string.food_error else R.string.product_error
+            message = R.string.camera_error
         }
     }
 
@@ -176,11 +191,14 @@ private fun ProductDialog(maxCarbs: Int? = null, dismiss: () -> Unit, onCarbsCha
                         }) { Text(stringResource(R.string.food_reject)) }
                     }
                 }
-                TextButton(enabled = path == null, onClick = { takePhoto(true) }) {
+                TextButton(enabled = path == null, onClick = { takePhoto(ScanMode.FOOD) }) {
                     Text(stringResource(R.string.food_camera))
                 }
-                TextButton(enabled = path == null, onClick = { takePhoto(false) }) {
+                TextButton(enabled = path == null, onClick = { takePhoto(ScanMode.BARCODE) }) {
                     Text(stringResource(R.string.product_camera))
+                }
+                TextButton(enabled = path == null, onClick = { takePhoto(ScanMode.LABEL) }) {
+                    Text(stringResource(R.string.label_camera))
                 }
                 if (candidate != null && name.isBlank()) return@Column
                 OutlinedTextField(

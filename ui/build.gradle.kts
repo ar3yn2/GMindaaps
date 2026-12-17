@@ -123,6 +123,7 @@ kotlin {
                 api(project.dependencies.platform(libs.androidx.compose.bom))
                 implementation(libs.androidx.activity.compose)
                 implementation(libs.com.google.zxing.core)
+                implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
                 implementation("org.tensorflow:tensorflow-lite:2.16.1")
                 api(libs.androidx.compose.runtime)
                 api(libs.androidx.lifecycle.runtime.compose)

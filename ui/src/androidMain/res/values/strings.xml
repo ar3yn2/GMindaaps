@@ -341,10 +341,10 @@
     <string name="product_scan">Camera · Calories and carbs</string>
     <string name="product_energy">kcal per 100 g or 100 ml (optional)</string>
     <string name="product_kcal">Portion: %1$d kcal</string>
-    <string name="product_instructions">Center one food in the frame or photograph a whole barcode. Food photos stay on this device. Only barcode numbers go to Open Food Facts. You can also enter values manually.</string>
+    <string name="product_instructions">Center one unpackaged food or scan a barcode or Russian nutrition label. Photos stay on this device. Only the product number is sent to Open Food Facts when scanning a barcode.</string>
     <string name="product_camera">Scan barcode</string>
-    <string name="product_error">Could not read the barcode. Try again or enter values manually.</string>
-    <string name="product_missing">No carbohydrate data found. Enter the label values.</string>
+    <string name="product_error">Take a close-up of the entire barcode without glare or scan the nutrition label.</string>
+    <string name="product_missing">Code read, but no carb data found. Scan the nutrition label or enter the values.</string>
     <string name="product_network">Open Food Facts unavailable. Enter the label values.</string>
     <string name="product_verify">Check the product and values against the label. Use g or ml to match the label.</string>
     <string name="product_density">Carbs (g) per 100 g or 100 ml</string>
@@ -355,7 +355,7 @@
     <string name="product_title">Calories and carbs</string>
     <string name="food_camera">Photograph food</string>
     <string name="food_error">Could not process the food photo. Retry or enter values manually.</string>
-    <string name="food_unknown">No reliable match. Center one food, try a barcode or enter values manually.</string>
+    <string name="food_unknown">No match. Move closer to one food or scan the nutrition label or barcode.</string>
     <string name="food_verify">Does the food match? USDA values are estimates for raw produce or one specific recipe.</string>
     <string name="food_confirm">Use %1$s</string>
     <string name="food_reject">Different food · Enter manually</string>
@@ -363,4 +363,8 @@
     <string name="food_density">Carbs per 100 g (g)</string>
     <string name="food_energy">kcal per 100 g (optional)</string>
     <string name="food_portion">Portion weight (g)</string>
+    <string name="label_camera">Scan Russian nutrition label per 100 g / ml</string>
+    <string name="label_missing">Include “на 100 г” or “на 100 мл” and “Углеводы — … г” in a close-up, or enter values manually.</string>
+    <string name="label_verify">Check the digits and decimal point against the label. Values must be per 100 g or 100 ml.</string>
+    <string name="camera_error">Could not open the camera. Check camera access.</string>
 </resources>

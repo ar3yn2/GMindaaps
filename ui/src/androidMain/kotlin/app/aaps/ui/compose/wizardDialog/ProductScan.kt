@@ -6,7 +6,7 @@ import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.NotFoundException
-import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import org.json.JSONObject
 import java.io.File
@@ -15,37 +15,83 @@ import java.math.RoundingMode
 import java.net.HttpURLConnection
 import java.net.URL
 
-internal fun decodeProductCode(width: Int, height: Int, pixels: IntArray): String? {
-    val bitmap = BinaryBitmap(HybridBinarizer(RGBLuminanceSource(width, height, pixels)))
+// GS1 AI 01 contains a GTIN-14. Never send serial numbers or verification data.
+internal fun markingCode(payload: String): String? {
+    val digits = payload.removePrefix("]d2").removePrefix("\u001d")
+    if (!digits.startsWith("01") || digits.length < 16) return null
+    val gtin = digits.substring(2, 16)
+    if (!gtin.startsWith('0') || !gtin.all { it in '0'..'9' }) return null
+    val sum = gtin.indices.sumOf { gtin[it].digitToInt() * (if (it % 2 == 0) 3 else 1) }
+    return gtin.drop(1).takeIf { sum % 10 == 0 }
+}
+
+private fun luminance(pixel: Int): Byte =
+    (((pixel shr 16 and 255) + (pixel shr 7 and 510) + (pixel and 255)) shr 2).toByte()
+
+internal fun decodeProductCode(width: Int, height: Int, pixels: IntArray): String? =
+    decodeFrame(width, height, ByteArray(pixels.size) { luminance(pixels[it]) })
+
+private fun decodeFrame(width: Int, height: Int, gray: ByteArray): String? {
     val formats = listOf(BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A)
-    return try {
-        MultiFormatReader().decode(bitmap, mapOf(
-            DecodeHintType.POSSIBLE_FORMATS to formats,
-            DecodeHintType.TRY_HARDER to true
-        )).text
-    } catch (_: NotFoundException) {
-        null
+    fun read(w: Int, h: Int, data: ByteArray, matrix: Boolean = false): String? {
+        val source = PlanarYUVLuminanceSource(data, w, h, 0, 0, w, h, false)
+        return try {
+            val result = MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(source)), mapOf(
+                DecodeHintType.POSSIBLE_FORMATS to if (matrix) listOf(BarcodeFormat.DATA_MATRIX) else formats,
+                DecodeHintType.TRY_HARDER to true
+            ))
+            if (matrix) markingCode(result.text) else result.text
+        } catch (_: NotFoundException) {
+            null
+        }
     }
+
+    read(width, height, gray)?.let { return it }
+    // Sample scan lines across the picture instead of rotating a second full-size bitmap.
+    for (slope in listOf(0.0, 0.36, -0.36, 0.84, -0.84)) {
+        for (vertical in listOf(true, false)) {
+            if (!vertical && slope == 0.0) continue
+            val w = if (vertical) height else width
+            val h = if (vertical) width else height
+            val offsets = IntArray(w) { ((it - w / 2) * slope).toInt() }
+            val rows = 128
+            val samples = ByteArray(rows * w)
+            for (row in 0 until rows) {
+                val center = row * h / rows
+                for (x in 0 until w) {
+                    val y = center + offsets[x]
+                    samples[row * w + x] = when {
+                        y !in 0 until h -> -1
+                        vertical -> gray[x * width + y]
+                        else -> gray[y * width + x]
+                    }
+                }
+            }
+            read(w, rows, samples)?.let { return it }
+        }
+    }
+    return read(width, height, gray, matrix = true)
 }
 
 internal fun readProductCode(photo: File): String? {
     val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(photo)) { decoder, info, _ ->
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         val size = info.size
-        decoder.setTargetSampleSize((maxOf(size.width, size.height) + 2047) / 2048)
+        decoder.setTargetSampleSize((maxOf(size.width, size.height) + 4095) / 4096)
     }
-    return try {
-        // ZXing's RGB source cannot rotate. Try both orientations for vertical barcodes.
-        val w = bitmap.width
-        val h = bitmap.height
-        val pixels = IntArray(w * h)
-        bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
-        decodeProductCode(w, h, pixels) ?: decodeProductCode(h, w, IntArray(pixels.size) { i ->
-            pixels[(h - 1 - i % h) * w + i / h]
-        })
+    val w = bitmap.width
+    val h = bitmap.height
+    val gray = ByteArray(w * h)
+    try {
+        val row = IntArray(w)
+        for (y in 0 until h) {
+            bitmap.getPixels(row, 0, w, 0, y, w, 1)
+            for (x in row.indices) gray[y * w + x] = luminance(row[x])
+        }
     } finally {
         bitmap.recycle()
     }
+    return decodeFrame(w, h, gray)
 }
 
 internal data class Product(val name: String, val carbs: String, val kcal: String = "")
@@ -61,14 +107,14 @@ internal fun parseProduct(body: String, code: String): Product? {
     val kcal = nutrients.optString("energy-kcal_100g").toBigDecimalOrNull()
         ?.takeIf { it.scale() in -6..12 && it in BigDecimal.ZERO..BigDecimal(1000) }
     return Product(
-        product.optString("product_name").take(120),
+        product.optString("product_name_ru").ifBlank { product.optString("product_name") }.take(120),
         value.stripTrailingZeros().toPlainString(),
         kcal?.stripTrailingZeros()?.toPlainString().orEmpty()
     )
 }
 
 internal fun lookupProduct(code: String): Product? {
-    val url = URL("https://world.openfoodfacts.org/api/v2/product/$code.json?fields=code,product_name,nutriments")
+    val url = URL("https://world.openfoodfacts.org/api/v2/product/$code.json?fields=code,product_name_ru,product_name,nutriments")
     val connection = url.openConnection() as HttpURLConnection
     return try {
         connection.connectTimeout = 8000
