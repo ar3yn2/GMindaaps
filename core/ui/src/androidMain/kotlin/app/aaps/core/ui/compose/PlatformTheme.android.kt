@@ -1,27 +1,34 @@
-﻿package app.gmaaps.core.ui.compose
+package app.gmaaps.core.ui.compose
 
-import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import android.text.format.DateFormat
-import androidx.activity.compose.LocalActivity
+import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.SideEffect
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowInsetsControllerCompat
 
+actual fun dynamicColorsAvailable(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+@Composable
+actual fun dynamicColorScheme(): androidx.compose.material3.ColorScheme? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+    val context = LocalContext.current
+    val uiMode = context.resources.configuration.uiMode
+    val isDark = (uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    return if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+}
+
 @Composable
 actual fun SystemBarAppearance(isDark: Boolean) {
     val view = LocalView.current
-    // LocalActivity rather than `view.context as Activity`: that cast is unchecked, and the view's
-    // context is usually a ContextWrapper, so it would throw rather than return null. Skipping the
-    // bar styling is the right fallback - there is no window to style.
-    val activity = LocalActivity.current
+    val activity = LocalActivity.current as? AppCompatActivity
     if (!view.isInEditMode && activity != null) {
-        SideEffect {
+        androidx.compose.runtime.SideEffect {
             val controller = WindowInsetsControllerCompat(activity.window, view)
             controller.isAppearanceLightStatusBars = !isDark
             controller.isAppearanceLightNavigationBars = !isDark
@@ -37,19 +44,17 @@ actual fun isLandscape(): Boolean =
     LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
 @Composable
-actual fun is24HourClock(): Boolean = DateFormat.is24HourFormat(LocalContext.current)
+actual fun is24HourClock(): Boolean {
+    val context = LocalContext.current
+    return android.text.format.DateFormat.is24HourFormat(context)
+}
 
 @Composable
 actual fun LockPortraitOrientation() {
-    // LocalActivity, not a cast of LocalContext: that context is usually a ContextWrapper, where
-    // `as? AppCompatActivity` is null.
     val activity = LocalActivity.current as? AppCompatActivity
-    DisposableEffect(Unit) {
+    androidx.compose.runtime.DisposableEffect(Unit) {
         val originalOrientation = activity?.requestedOrientation
-        activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        onDispose {
-            activity?.requestedOrientation = originalOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-        }
+        activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        onDispose { activity?.requestedOrientation = originalOrientation ?: android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
     }
 }
-

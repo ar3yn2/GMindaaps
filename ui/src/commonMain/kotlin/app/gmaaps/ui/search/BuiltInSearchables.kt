@@ -88,6 +88,7 @@ class BuiltInSearchables(
                 },
                 BooleanKey.OverviewKeepScreenOn,
                 BooleanKey.GeneralOLED,
+                BooleanKey.GeneralDynamicColors,
                 StringKey.GeneralPatientName,
             ),
             icon = Icons.Default.Settings

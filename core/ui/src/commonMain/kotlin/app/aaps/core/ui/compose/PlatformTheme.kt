@@ -1,9 +1,9 @@
-﻿package app.gmaaps.core.ui.compose
+package app.gmaaps.core.ui.compose
 
 import androidx.compose.runtime.Composable
 
 /**
- * Keeps the system bar icons legible against the bar scrims, which use `colorScheme.surface`.
+ * Keeps the system bar icons legible against the bar scrims, which use colorScheme.surface.
  *
  * Platform specific because the two platforms do not even agree on what a system bar is: Android
  * flips light/dark icon appearance on the window, and this must react without recreating the
@@ -53,3 +53,21 @@ expect fun is24HourClock(): Boolean
 @Composable
 expect fun LockPortraitOrientation()
 
+/**
+ * Whether Dynamic Colors (Material You) is available on this platform.
+ *
+ * Returns 	rue when the runtime can derive a color scheme from the wallpaper, e.g. Android 12+
+ * with Material 3. On iOS / desktop it returns false and the app falls back to its hardcoded
+ * light/dark schemes.
+ */
+expect fun dynamicColorsAvailable(): Boolean
+
+/**
+ * Derive a color scheme from the wallpaper (Material You) when available, otherwise return 
+ull.
+ *
+ * Call this once during theme setup; the returned [androidx.compose.material3.ColorScheme] replaces
+ * the hardcoded light/dark schemes on platforms that support Dynamic Colors.
+ */
+@Composable
+expect fun dynamicColorScheme(): androidx.compose.material3.ColorScheme?

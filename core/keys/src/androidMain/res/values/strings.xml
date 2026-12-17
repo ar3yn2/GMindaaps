@@ -461,4 +461,6 @@
     <string name="pref_summary_oled">Use true black backgrounds on OLED displays</string>
     <string name="pref_units_mgdl">mg/dL</string>
     <string name="pref_units_mmol">mmol/L</string>
+    <string name="pref_title_dynamic_colors">Dynamic Material You</string>
+    <string name="pref_summary_dynamic_colors">Use wallpaper-derived colors (Material You)</string>
 </resources>

@@ -1,4 +1,4 @@
-﻿import kotlin.math.min
+import kotlin.math.min
 
 plugins {
     id("kmp-test-defaults")
