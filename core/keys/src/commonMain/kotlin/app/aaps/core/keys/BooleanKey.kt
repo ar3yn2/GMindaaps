@@ -35,6 +35,12 @@ enum class BooleanKey(
         title = KeysStrings.pref_title_oled,
         summary = KeysStrings.pref_summary_oled
     ),
+
+    GeneralDynamicColors(
+        key = "dynamic_colors", defaultValue = true,
+        title = KeysStrings.pref_title_dynamic_colors,
+        summary = KeysStrings.pref_summary_dynamic_colors
+    ),
     GeneralInsulinConcentration(
         key = "insulin_concentration_enabled", defaultValue = false, title = KeysStrings.pref_title_insulin_concentration, summary = KeysStrings.pref_summary_insulin_concentration,
         defaultedBySM = true,
