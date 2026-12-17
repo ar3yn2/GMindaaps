@@ -42,6 +42,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme.Launcher">
         <profileable android:shell="true" />
+        <!-- Support high refresh rate displays (120Hz+) on Android 12+ -->
+        <meta-data android:name="android.window.SUPPORTS_DISPLAY_CALLBACK" android:value="true" />
 
         <!-- Samsung One UI 7+ shows the persistent notification in its own "Live Notifications"
              drawer section and lock-screen "Now Bar" through a proprietary mechanism, separate
